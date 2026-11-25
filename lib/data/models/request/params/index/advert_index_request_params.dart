@@ -2,30 +2,7 @@ import 'package:megaladon/data/models/dictionary/category_model.dart';
 import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/data/models/request/index_period_enum.dart';
-import 'package:megaladon/generated/l10n/app_localizations.dart';
-
-enum AdvertIndexSort {
-  newest('new'),
-  oldest('old'),
-  priceAsc('price_asc'),
-  priceDesc('price_desc');
-
-  const AdvertIndexSort(this.apiName);
-  final String apiName;
-
-  String localize(AppLocalizations l10n) {
-    switch (this) {
-      case AdvertIndexSort.newest:
-        return l10n.sort_newest;
-      case AdvertIndexSort.oldest:
-        return l10n.sort_oldest;
-      case AdvertIndexSort.priceAsc:
-        return l10n.sort_cheap;
-      case AdvertIndexSort.priceDesc:
-        return l10n.sort_expensive;
-    }
-  }
-}
+import 'package:megaladon/data/models/request/market_index_sort.dart';
 
 class AdvertIndexRequestParams {
   const AdvertIndexRequestParams(
@@ -40,7 +17,7 @@ class AdvertIndexRequestParams {
       this.category,
       this.city,
       this.withPhoto = false,
-      this.sort = AdvertIndexSort.newest,
+      this.sort = MarketIndexSort.newest,
       this.userId});
   final int startRow;
   final int rowsPerPage;
@@ -55,7 +32,7 @@ class AdvertIndexRequestParams {
   final CategoryModel? category;
   final CityModel? city;
   final bool withPhoto;
-  final AdvertIndexSort sort;
+  final MarketIndexSort sort;
 
   /// Фильтр по автору. Используется публичной страницей пользователя;
   /// в обычной выдаче торговой площадки не задаётся.
@@ -117,7 +94,7 @@ class AdvertIndexRequestParams {
           required int? priceMax,
           required IndexPeriod last,
           required bool withPhoto,
-          required AdvertIndexSort sort}) =>
+          required MarketIndexSort sort}) =>
       AdvertIndexRequestParams(
           rowsPerPage: rowsPerPage,
           desc: desc,

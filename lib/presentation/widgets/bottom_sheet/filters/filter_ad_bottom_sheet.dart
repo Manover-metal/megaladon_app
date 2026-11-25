@@ -1,3 +1,4 @@
+import 'package:megaladon/data/models/request/market_index_sort.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +34,7 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
   late CategoryPickerController _categoryController;
   late CityPickerController _cityController;
   late bool _withPhoto;
-  late AdvertIndexSort _sort;
+  late MarketIndexSort _sort;
 
   void _back() {
     final adverts = context.read<AdvertScreenMainCubit>();
@@ -71,7 +72,7 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
     _cityController.value = null;
     setState(() {
       _withPhoto = false;
-      _sort = AdvertIndexSort.newest;
+      _sort = MarketIndexSort.newest;
     });
   }
 
@@ -170,7 +171,7 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: AdvertIndexSort.values
+              children: MarketIndexSort.values
                   .map((sort) => ChoiceChip(
                         label: Text(sort.localize(l10n)),
                         selected: _sort == sort,

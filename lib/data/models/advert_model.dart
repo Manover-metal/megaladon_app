@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:megaladon/core/utils/parser.dart';
 import 'package:megaladon/data/models/dictionary/category_model.dart';
 import 'package:megaladon/data/models/dictionary/advert_type.dart';
+import 'package:megaladon/data/models/dictionary/moderation_status.dart';
 import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/data/models/dictionary/file_model.dart';
 import 'package:megaladon/data/models/user_model.dart';
@@ -19,7 +20,7 @@ class AdvertModel extends Equatable {
       this.user,
       this.createdAt,
       this.type = AdvertType.advert,
-      this.status = AdvertStatus.active,
+      this.status = ModerationStatus.active,
       this.rejectReason});
 
   factory AdvertModel.fromJsonAll(Map<String, dynamic> data) => AdvertModel(
@@ -42,7 +43,7 @@ class AdvertModel extends Equatable {
       // пор поле терялось здесь, и дату публикации показать было неоткуда.
       createdAt: Parser.toDate(data['created_at']),
       type: AdvertType.parse(data['type'] as String?),
-      status: AdvertStatus.parse(data['status']),
+      status: ModerationStatus.parse(data['status']),
       rejectReason: data['reject_reason'] as String?);
 
   final int id;
@@ -59,9 +60,9 @@ class AdvertModel extends Equatable {
   final String? createdAt;
   final AdvertType type;
 
-  /// Модерация. Публичная лента отдаёт только [AdvertStatus.active]; остальные
+  /// Модерация. Публичная лента отдаёт только [ModerationStatus.active]; остальные
   /// статусы автор видит в «Моих объявлениях» и в карточке.
-  final AdvertStatus status;
+  final ModerationStatus status;
   final String? rejectReason;
 
   /// Цена с разделителями разрядов; `null`, если цену не указали — тогда
@@ -93,17 +94,3 @@ class AdvertModel extends Equatable {
 }
 
 /// Статусы модерации объявления: те же коды, что у заказов на бэкенде.
-enum AdvertStatus {
-  moderate(1),
-  active(2),
-  rejected(3);
-
-  const AdvertStatus(this.code);
-  final int code;
-
-  static AdvertStatus parse(Object? raw) {
-    final code = raw is int ? raw : int.tryParse('$raw');
-    return AdvertStatus.values
-        .firstWhere((s) => s.code == code, orElse: () => AdvertStatus.active);
-  }
-}

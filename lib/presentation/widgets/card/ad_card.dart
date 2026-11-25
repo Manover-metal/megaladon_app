@@ -1,3 +1,4 @@
+import 'package:megaladon/data/models/dictionary/moderation_status.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -76,8 +77,8 @@ class AdCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (showStatus &&
-                          advert.status != AdvertStatus.active) ...[
-                        AdvertStatusChip(advert: advert),
+                          advert.status != ModerationStatus.active) ...[
+                        ModerationStatusChip(advert: advert),
                         const SizedBox(height: 6),
                       ],
                       Text(
@@ -163,15 +164,15 @@ class _Thumb extends StatelessWidget {
 
 /// Чип «На проверке» / «Отклонено». Отклонение красным: автору нужно
 /// открыть карточку и прочитать причину.
-class AdvertStatusChip extends StatelessWidget {
-  const AdvertStatusChip({required this.advert, super.key});
+class ModerationStatusChip extends StatelessWidget {
+  const ModerationStatusChip({required this.advert, super.key});
   final AdvertModel advert;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final rejected = advert.status == AdvertStatus.rejected;
+    final rejected = advert.status == ModerationStatus.rejected;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

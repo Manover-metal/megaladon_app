@@ -1,3 +1,4 @@
+import 'package:megaladon/data/models/dictionary/moderation_status.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -216,7 +217,7 @@ class _AdvertBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (advert.status != AdvertStatus.active) ...[
+          if (advert.status != ModerationStatus.active) ...[
             _ModerationBanner(advert: advert),
             const SizedBox(height: 12),
           ],
@@ -290,7 +291,7 @@ class _ModerationBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final rejected = advert.status == AdvertStatus.rejected;
+    final rejected = advert.status == ModerationStatus.rejected;
     final color = rejected ? scheme.error : scheme.secondary;
     final reason = advert.rejectReason;
     return Container(
