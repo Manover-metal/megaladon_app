@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:megaladon/data/models/advert_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/routing/router.dart';
+import 'package:megaladon/presentation/widgets/card/moderation_status_chip.dart';
 
 /// Объявление в ленте маркетплейса. Фотография занимает
 /// квадрат слева: раньше она растягивалась на треть высоты экрана, и в ленту
@@ -150,37 +151,6 @@ class _Thumb extends StatelessWidget {
               Icon(Icons.image_outlined, color: scheme.secondary),
           errorWidget: (_, __, ___) =>
               Icon(Icons.broken_image_outlined, color: scheme.secondary),
-        ),
-      ),
-    );
-  }
-}
-
-/// Чип «На проверке» / «Отклонено». Отклонение красным: автору нужно
-/// открыть карточку и прочитать причину.
-class ModerationStatusChip extends StatelessWidget {
-  const ModerationStatusChip({required this.status, super.key});
-  final ModerationStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final l10n = AppLocalizations.of(context)!;
-    final rejected = status == ModerationStatus.rejected;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color:
-            rejected ? scheme.error.withValues(alpha: 0.12) : scheme.onTertiary,
-        borderRadius: BorderRadius.circular(100),
-      ),
-      child: Text(
-        rejected ? l10n.advertStatusRejected : l10n.advertStatusModerate,
-        style: TextStyle(
-          fontSize: 12,
-          height: 1.2,
-          fontWeight: FontWeight.w600,
-          color: rejected ? scheme.error : scheme.secondary,
         ),
       ),
     );

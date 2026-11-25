@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:megaladon/data/models/service_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/routing/router.dart';
-import 'package:megaladon/presentation/widgets/card/ad_card.dart';
+import 'package:megaladon/presentation/widgets/card/moderation_status_chip.dart';
 
-/// Услуга в ленте маркетплейса, по образцу [AdCard]: фотография квадратом
+/// Услуга в ленте маркетплейса: фотография квадратом
 /// слева, без фото текст занимает всю ширину.
 class ServiceCard extends StatelessWidget {
   const ServiceCard(

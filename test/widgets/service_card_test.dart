@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:megaladon/data/models/service_model.dart';
@@ -40,5 +42,11 @@ void main() {
     await _pumpCard(tester, _service());
     expect(find.text('Токарные работы'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test('карточка услуги не импортирует код объявлений', () {
+    final source = File('lib/presentation/widgets/card/service_card.dart')
+        .readAsStringSync();
+    expect(source, isNot(contains('ad_card.dart')));
   });
 }
