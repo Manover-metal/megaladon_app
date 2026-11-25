@@ -1,0 +1,67 @@
+part of 'service_create_form_cubit.dart';
+
+class ServiceCreateFormState extends Equatable {
+  const ServiceCreateFormState(
+      {this.status = false,
+      this.description = const DescriptionFormModel.pure(),
+      this.title = const TitleFormModel.pure(),
+      this.category = const AdvertCategoryFormModel.pure(),
+      this.city = const CityFormModel.pure(),
+      this.countTry = 0,
+      this.price = const PriceFormModel.pure(false),
+      this.phone = const PhoneFormModel.pure(),
+      this.media = const [],
+      this.formState = EnumFormState.filled,
+      this.error});
+  final bool status;
+  final DescriptionFormModel description;
+  final TitleFormModel title;
+  final PriceFormModel price;
+  final AdvertCategoryFormModel category;
+  final CityFormModel city;
+  final PhoneFormModel phone;
+  final int countTry;
+  final EnumFormState formState;
+  final List<PlatformFile> media;
+  final ErrorModel? error;
+
+  @override
+  List<Object?> get props => [
+        status,
+        description,
+        price,
+        title,
+        category,
+        city,
+        countTry,
+        formState,
+        phone,
+        media,
+        error
+      ];
+
+  ServiceCreateFormState copyWith(
+          {bool? status,
+          DescriptionFormModel? description,
+          TitleFormModel? title,
+          AdvertCategoryFormModel? category,
+          CityFormModel? city,
+          int? countTry,
+          PriceFormModel? price,
+          PhoneFormModel? phone,
+          List<PlatformFile>? media,
+          EnumFormState? formState,
+          ErrorModel? error}) =>
+      ServiceCreateFormState(
+          status: status ?? this.status,
+          description: description ?? this.description,
+          title: title ?? this.title,
+          category: category ?? this.category,
+          city: city ?? this.city,
+          price: price ?? this.price,
+          countTry: countTry ?? this.countTry,
+          formState: formState ?? this.formState,
+          phone: phone ?? this.phone,
+          media: media ?? this.media,
+          error: error ?? this.error);
+}
