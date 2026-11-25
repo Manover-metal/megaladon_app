@@ -1,19 +1,20 @@
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:megaladon/data/models/advert_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/error_model.dart';
-import 'package:megaladon/data/models/request/params/index/advert_index_request_params.dart';
-import 'package:megaladon/data/repositories/advert_repository.dart';
+import 'package:megaladon/data/models/request/params/index/service_index_request_params.dart';
+import 'package:megaladon/data/models/service_model.dart';
+import 'package:megaladon/data/repositories/service_repository.dart';
 
 part 'service_screen_main_state.dart';
 
 class ServiceScreenMainCubit extends Cubit<ServiceScreenMainState> {
-  ServiceScreenMainCubit() : super(const ServiceScreenMainState());
-  final AdvertRepository _repository = AdvertRepository();
+  ServiceScreenMainCubit({ServiceRepository? repository})
+      : _repository = repository ?? ServiceRepository(),
+        super(const ServiceScreenMainState());
+  final ServiceRepository _repository;
 
-  Future fetch({AdvertIndexRequestParams? params}) async {
+  Future<void> fetch({ServiceIndexRequestParams? params}) async {
     if (state.status == ServiceScreenMainStatus.loading && state.error == null)
       return;
 
@@ -25,9 +26,7 @@ class ServiceScreenMainCubit extends Cubit<ServiceScreenMainState> {
       params: mainParams,
     ));
 
-    return await _repository
-        .index(mainParams, AdvertType.service)
-        .then((value) {
+    return await _repository.index(mainParams).then((value) {
       if (mainParams.startRow == 0) {
         emit(state.copyWith(
             services: value,
@@ -41,9 +40,7 @@ class ServiceScreenMainCubit extends Cubit<ServiceScreenMainState> {
             params: mainParams,
             stock: value.length < mainParams.rowsPerPage));
       }
-    }).catchError((error, stackTrace) {
-      print(error);
-      print(stackTrace);
+    }).catchError((Object error) {
       if (error is DioException) {
         emit(state.copyWith(
             status: ServiceScreenMainStatus.error,
@@ -55,7 +52,7 @@ class ServiceScreenMainCubit extends Cubit<ServiceScreenMainState> {
     });
   }
 
-  void changeParams(AdvertIndexRequestParams params) {
+  void changeParams(ServiceIndexRequestParams params) {
     emit(state.copyWith(params: params.copyWith(startRow: 0)));
   }
 

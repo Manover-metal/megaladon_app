@@ -7,14 +7,14 @@ class ServiceScreenMyState extends Equatable {
     this.status = ServiceScreenMyStatus.success,
     this.services = const [],
     this.error,
-    this.params = const AdvertIndexRequestParams(),
+    this.params = const ServiceIndexRequestParams(),
     this.stock = false,
   });
 
   final ServiceScreenMyStatus status;
-  final List<AdvertModel> services;
+  final List<ServiceModel> services;
   final ErrorModel? error;
-  final AdvertIndexRequestParams params;
+  final ServiceIndexRequestParams params;
   final bool stock;
 
   @override
@@ -22,9 +22,9 @@ class ServiceScreenMyState extends Equatable {
 
   ServiceScreenMyState copyWith({
     ServiceScreenMyStatus? status,
-    List<AdvertModel>? services,
+    List<ServiceModel>? services,
     ErrorModel? error,
-    AdvertIndexRequestParams? params,
+    ServiceIndexRequestParams? params,
     bool? stock,
   }) =>
       ServiceScreenMyState(

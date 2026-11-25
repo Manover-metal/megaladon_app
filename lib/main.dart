@@ -61,6 +61,10 @@ import 'package:megaladon/logic/screens/profile/delete_account/delete_account_cu
 import 'package:megaladon/logic/screens/profile/profile_screen_cubit.dart';
 import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
 import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.dart';
+import 'package:megaladon/logic/screens/service/details/service_screen_details_cubit.dart';
+import 'package:megaladon/logic/screens/service/delete/service_delete_cubit.dart';
+import 'package:megaladon/logic/form/create/service/service_create_form_cubit.dart';
+import 'package:megaladon/logic/form/update/service/service_update_form_cubit.dart';
 import 'package:megaladon/logic/screens/service/my/service_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/store/details/store_screen_details_cubit.dart';
 import 'package:megaladon/logic/screens/store/main/store_screen_main_cubit.dart';
@@ -182,6 +186,15 @@ class App extends StatelessWidget {
                       context.read<AdUpdateFormCubit>())),
               BlocProvider<ServiceScreenMainCubit>(
                   create: (context) => ServiceScreenMainCubit()),
+              BlocProvider<ServiceUpdateFormCubit>(
+                  create: (context) => ServiceUpdateFormCubit(authBloc)),
+              BlocProvider<ServiceScreenDetailsCubit>(
+                  create: (context) => ServiceScreenDetailsCubit(
+                      context.read<ServiceUpdateFormCubit>())),
+              BlocProvider<ServiceDeleteCubit>(
+                  create: (context) => ServiceDeleteCubit()),
+              BlocProvider<ServiceCreateFormCubit>(
+                  create: (context) => ServiceCreateFormCubit(authBloc)),
               BlocProvider<StoreScreenMainCubit>(
                   create: (context) => StoreScreenMainCubit()),
               BlocProvider<StoreScreenDetailsCubit>(
