@@ -78,7 +78,7 @@ class AdCard extends StatelessWidget {
                     children: [
                       if (showStatus &&
                           advert.status != ModerationStatus.active) ...[
-                        ModerationStatusChip(advert: advert),
+                        ModerationStatusChip(status: advert.status),
                         const SizedBox(height: 6),
                       ],
                       Text(
@@ -165,14 +165,14 @@ class _Thumb extends StatelessWidget {
 /// Чип «На проверке» / «Отклонено». Отклонение красным: автору нужно
 /// открыть карточку и прочитать причину.
 class ModerationStatusChip extends StatelessWidget {
-  const ModerationStatusChip({required this.advert, super.key});
-  final AdvertModel advert;
+  const ModerationStatusChip({required this.status, super.key});
+  final ModerationStatus status;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final rejected = advert.status == ModerationStatus.rejected;
+    final rejected = status == ModerationStatus.rejected;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

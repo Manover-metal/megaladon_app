@@ -5,9 +5,12 @@ import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/order_model.dart';
 import 'package:megaladon/data/models/request/params/index/advert_index_request_params.dart';
 import 'package:megaladon/data/models/request/params/index/order_index_request_params.dart';
+import 'package:megaladon/data/models/request/params/index/service_index_request_params.dart';
+import 'package:megaladon/data/models/service_model.dart';
 import 'package:megaladon/data/models/user_model.dart';
 import 'package:megaladon/data/repositories/advert_repository.dart';
 import 'package:megaladon/data/repositories/order_repository.dart';
+import 'package:megaladon/data/repositories/service_repository.dart';
 import 'package:megaladon/data/repositories/user_repository.dart';
 
 part 'user_profile_state.dart';
@@ -21,15 +24,18 @@ class UserProfileCubit extends Cubit<UserProfileState> {
     UserRepository? userRepository,
     AdvertRepository? advertRepository,
     OrderRepository? orderRepository,
+    ServiceRepository? serviceRepository,
   })  : _userRepository = userRepository ?? UserRepository(),
         _advertRepository = advertRepository ?? AdvertRepository(),
         _orderRepository = orderRepository ?? OrderRepository(),
+        _serviceRepository = serviceRepository ?? ServiceRepository(),
         super(const UserProfileState());
 
   final int userId;
   final UserRepository _userRepository;
   final AdvertRepository _advertRepository;
   final OrderRepository _orderRepository;
+  final ServiceRepository _serviceRepository;
 
   Future<void> loadProfile() async {
     emit(state.copyWith(profileStatus: LoadStatus.loading));
@@ -59,10 +65,8 @@ class UserProfileCubit extends Cubit<UserProfileState> {
               adverts: list, tabStatus: _withStatus(tab, LoadStatus.success)));
           break;
         case UserProfileTab.services:
-          final list = await _advertRepository.index(
-              AdvertIndexRequestParams(
-                  userId: userId, type: AdvertType.service),
-              AdvertType.service);
+          final list = await _serviceRepository
+              .index(ServiceIndexRequestParams(userId: userId));
           emit(state.copyWith(
               services: list, tabStatus: _withStatus(tab, LoadStatus.success)));
           break;

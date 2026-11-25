@@ -2,9 +2,7 @@ import 'package:megaladon/data/models/request/market_index_sort.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:megaladon/data/models/dictionary/category_model.dart';
 import 'package:megaladon/data/models/request/index_period_enum.dart';
-import 'package:megaladon/data/models/request/params/index/advert_index_request_params.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/advert/main/advert_screen_main_cubit.dart';
 import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.dart';
@@ -40,25 +38,36 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
     final adverts = context.read<AdvertScreenMainCubit>();
     final services = context.read<ServiceScreenMainCubit>();
     final isService = widget.kind == CategoryKind.service;
-    AdvertIndexRequestParams withFilters(CategoryModel? category) =>
-        adverts.state.params.withFilters(
-          query: _queryController.text,
-          category: category,
-          city: _cityController.value,
-          priceMin: int.tryParse(_fromController.text),
-          priceMax: int.tryParse(_beforeController.text),
-          last: _indexPeriodPickerController.value,
-          withPhoto: _withPhoto,
-          sort: _sort,
-        );
-    // Объявления и услуги фильтруются одной шторкой; тип каждой ленте
-    // подставляет AdvertRepository.index. Категория — из дерева открытой
-    // вкладки, у другой ленты остаётся своя.
-    adverts.changeParams(withFilters(
-        isService ? adverts.state.params.category : _categoryController.value));
-    services.changeParams(withFilters(isService
-        ? _categoryController.value
-        : services.state.params.category));
+    final query = _queryController.text;
+    final city = _cityController.value;
+    final priceMin = int.tryParse(_fromController.text);
+    final priceMax = int.tryParse(_beforeController.text);
+    final last = _indexPeriodPickerController.value;
+    // Объявления и услуги фильтруются одной шторкой. Категория — из дерева
+    // открытой вкладки, у другой ленты остаётся своя.
+    adverts.changeParams(adverts.state.params.withFilters(
+      query: query,
+      category:
+          isService ? adverts.state.params.category : _categoryController.value,
+      city: city,
+      priceMin: priceMin,
+      priceMax: priceMax,
+      last: last,
+      withPhoto: _withPhoto,
+      sort: _sort,
+    ));
+    services.changeParams(services.state.params.withFilters(
+      query: query,
+      category: isService
+          ? _categoryController.value
+          : services.state.params.category,
+      city: city,
+      priceMin: priceMin,
+      priceMax: priceMax,
+      last: last,
+      withPhoto: _withPhoto,
+      sort: _sort,
+    ));
 
     context.router.pop(true);
   }

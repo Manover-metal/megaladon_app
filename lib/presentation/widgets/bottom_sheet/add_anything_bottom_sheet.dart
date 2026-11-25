@@ -13,8 +13,12 @@ import 'package:megaladon/presentation/widgets/text/title.dart';
 class AddAnythingBottomSheet extends StatelessWidget {
   const AddAnythingBottomSheet({super.key});
 
-  Null Function() _createAdvert(BuildContext context, AdvertType type) => () {
-        context.router.navigate(CreateAdRoute(type: type));
+  Null Function() _createAdvert(BuildContext context) => () {
+        context.router.navigate(CreateAdRoute(type: AdvertType.advert));
+      };
+
+  Null Function() _createService(BuildContext context) => () {
+        context.router.navigate(const CreateServiceRoute());
       };
 
   Null Function() _createOrder(BuildContext context) => () {
@@ -43,13 +47,12 @@ class AddAnythingBottomSheet extends StatelessWidget {
                                   state.user?.store != null,
                               child: ElevatedButtonApp(
                                 text: AppLocalizations.of(context)!.service,
-                                onPressed:
-                                    _createAdvert(context, AdvertType.service),
+                                onPressed: _createService(context),
                               ),
                             )),
                     ElevatedButtonApp(
                       text: AppLocalizations.of(context)!.ad,
-                      onPressed: _createAdvert(context, AdvertType.advert),
+                      onPressed: _createAdvert(context),
                     ),
                     ElevatedButtonApp(
                       text: AppLocalizations.of(context)!.order2,

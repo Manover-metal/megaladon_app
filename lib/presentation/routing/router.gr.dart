@@ -129,6 +129,22 @@ class _$AppRouter extends RootStackRouter {
         ),
       );
     },
+    CreateServiceRoute.name: (routeData) {
+      return MaterialPageX<dynamic>(
+        routeData: routeData,
+        child: const CreateServiceScreen(),
+      );
+    },
+    UpdateServiceRoute.name: (routeData) {
+      final args = routeData.argsAs<UpdateServiceRouteArgs>();
+      return MaterialPageX<dynamic>(
+        routeData: routeData,
+        child: UpdateServiceScreen(
+          service: args.service,
+          key: args.key,
+        ),
+      );
+    },
     UpdateOrderRoute.name: (routeData) {
       final args = routeData.argsAs<UpdateOrderRouteArgs>();
       return MaterialPageX<dynamic>(
@@ -298,6 +314,16 @@ class _$AppRouter extends RootStackRouter {
       return MaterialPageX<dynamic>(
         routeData: routeData,
         child: DetailsAdScreen(
+          id: args.id,
+          key: args.key,
+        ),
+      );
+    },
+    DetailsServiceRoute.name: (routeData) {
+      final args = routeData.argsAs<DetailsServiceRouteArgs>();
+      return MaterialPageX<dynamic>(
+        routeData: routeData,
+        child: DetailsServiceScreen(
           id: args.id,
           key: args.key,
         ),
@@ -494,6 +520,11 @@ class _$AppRouter extends RootStackRouter {
                   parent: AdRouter.name,
                 ),
                 RouteConfig(
+                  DetailsServiceRoute.name,
+                  path: 'details-service-screen',
+                  parent: AdRouter.name,
+                ),
+                RouteConfig(
                   MyAdsRoute.name,
                   path: 'my-ads-screen',
                   parent: AdRouter.name,
@@ -638,6 +669,16 @@ class _$AppRouter extends RootStackRouter {
         RouteConfig(
           UpdateAdRoute.name,
           path: '/update-ad-screen',
+          guards: [authGuard],
+        ),
+        RouteConfig(
+          CreateServiceRoute.name,
+          path: '/create-service-screen',
+          guards: [authGuard],
+        ),
+        RouteConfig(
+          UpdateServiceRoute.name,
+          path: '/update-service-screen',
           guards: [authGuard],
         ),
         RouteConfig(
@@ -964,6 +1005,52 @@ class UpdateAdRouteArgs {
   @override
   String toString() {
     return 'UpdateAdRouteArgs{advert: $advert, type: $type, key: $key}';
+  }
+}
+
+/// generated route for
+/// [CreateServiceScreen]
+class CreateServiceRoute extends PageRouteInfo<void> {
+  const CreateServiceRoute()
+      : super(
+          CreateServiceRoute.name,
+          path: '/create-service-screen',
+        );
+
+  static const String name = 'CreateServiceRoute';
+}
+
+/// generated route for
+/// [UpdateServiceScreen]
+class UpdateServiceRoute extends PageRouteInfo<UpdateServiceRouteArgs> {
+  UpdateServiceRoute({
+    required ServiceModel service,
+    Key? key,
+  }) : super(
+          UpdateServiceRoute.name,
+          path: '/update-service-screen',
+          args: UpdateServiceRouteArgs(
+            service: service,
+            key: key,
+          ),
+        );
+
+  static const String name = 'UpdateServiceRoute';
+}
+
+class UpdateServiceRouteArgs {
+  const UpdateServiceRouteArgs({
+    required this.service,
+    this.key,
+  });
+
+  final ServiceModel service;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'UpdateServiceRouteArgs{service: $service, key: $key}';
   }
 }
 
@@ -1457,6 +1544,40 @@ class DetailsAdRouteArgs {
   @override
   String toString() {
     return 'DetailsAdRouteArgs{id: $id, key: $key}';
+  }
+}
+
+/// generated route for
+/// [DetailsServiceScreen]
+class DetailsServiceRoute extends PageRouteInfo<DetailsServiceRouteArgs> {
+  DetailsServiceRoute({
+    required int id,
+    Key? key,
+  }) : super(
+          DetailsServiceRoute.name,
+          path: 'details-service-screen',
+          args: DetailsServiceRouteArgs(
+            id: id,
+            key: key,
+          ),
+        );
+
+  static const String name = 'DetailsServiceRoute';
+}
+
+class DetailsServiceRouteArgs {
+  const DetailsServiceRouteArgs({
+    required this.id,
+    this.key,
+  });
+
+  final int id;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DetailsServiceRouteArgs{id: $id, key: $key}';
   }
 }
 

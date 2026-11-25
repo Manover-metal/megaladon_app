@@ -7,6 +7,7 @@ import 'package:megaladon/logic/screens/service/my/service_screen_my_cubit.dart'
 import 'package:megaladon/presentation/screens/orders/list_my_orders_screen.dart';
 import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_ad_my_bottom_sheet.dart';
 import 'package:megaladon/presentation/widgets/card/ad_card.dart';
+import 'package:megaladon/presentation/widgets/card/service_card.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/message/error_message.dart';
 import 'package:megaladon/presentation/widgets/message/stock_message.dart';
@@ -174,8 +175,8 @@ class _MyAdsScreenState extends State<MyAdsScreen>
                           builder: (context, state) => Column(
                             children: [
                               ...state.services
-                                  .map((advert) =>
-                                      AdCard(advert: advert, showStatus: true))
+                                  .map((s) =>
+                                      ServiceCard(service: s, showStatus: true))
                                   .toList(),
                               if (state.status == ServiceScreenMyStatus.loading)
                                 const Loader(padding: 10)

@@ -5,7 +5,7 @@ import 'package:megaladon/data/models/user_model.dart';
 enum ReportReason { spam, abuse, inappropriate, fake, other }
 
 /// На что жалуются.
-enum ReportTarget { user, order, advert, message, store }
+enum ReportTarget { user, order, advert, service, message, store }
 
 /// Жалобы и блокировки: POST /reports, /blocks.
 class SafetyRepository {

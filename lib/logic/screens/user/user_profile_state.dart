@@ -22,7 +22,7 @@ class UserProfileState extends Equatable {
   final Map<UserProfileTab, LoadStatus> tabStatus;
 
   final List<AdvertModel> adverts;
-  final List<AdvertModel> services;
+  final List<ServiceModel> services;
   final List<OrderModel> orders;
 
   LoadStatus statusOf(UserProfileTab tab) =>
@@ -33,7 +33,7 @@ class UserProfileState extends Equatable {
     UserModel? user,
     Map<UserProfileTab, LoadStatus>? tabStatus,
     List<AdvertModel>? adverts,
-    List<AdvertModel>? services,
+    List<ServiceModel>? services,
     List<OrderModel>? orders,
   }) =>
       UserProfileState(

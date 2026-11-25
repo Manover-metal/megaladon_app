@@ -12,6 +12,7 @@ import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/card/ad_card.dart';
 import 'package:megaladon/presentation/widgets/card/order_card.dart';
+import 'package:megaladon/presentation/widgets/card/service_card.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/review/user_reviews_section.dart';
@@ -139,7 +140,7 @@ class _UserProfileViewState extends State<_UserProfileView> {
         context,
         tab: UserProfileTab.services,
         title: l10n.userProfileTabServices,
-        items: state.services.map((a) => AdCard(advert: a)).toList(),
+        items: state.services.map((s) => ServiceCard(service: s)).toList(),
         total: state.services.length,
       ),
       _sectionFor(

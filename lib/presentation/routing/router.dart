@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:megaladon/data/models/advert_model.dart';
+import 'package:megaladon/data/models/service_model.dart';
 import 'package:megaladon/data/models/chat/chat_model.dart';
 import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/dictionary/subscribe_model.dart';
@@ -9,6 +10,7 @@ import 'package:megaladon/presentation/routing/guards/auth_guard.dart';
 import 'package:megaladon/presentation/screens/ads/details_ad_screen.dart';
 import 'package:megaladon/presentation/screens/ads/my_ads_screen.dart';
 import 'package:megaladon/presentation/screens/ads/trading_ads_screen.dart';
+import 'package:megaladon/presentation/screens/services/details_service_screen.dart';
 import 'package:megaladon/presentation/screens/auth/forgot_password_screen.dart';
 import 'package:megaladon/presentation/screens/auth/login_screen.dart';
 import 'package:megaladon/presentation/screens/auth/register/register_executor_screen.dart';
@@ -22,6 +24,8 @@ import 'package:megaladon/presentation/screens/executor/executor_details_screen.
 import 'package:megaladon/presentation/screens/executor/list_my_executors_screen.dart';
 import 'package:megaladon/presentation/screens/forms/ad/create_ad_screen.dart';
 import 'package:megaladon/presentation/screens/forms/ad/update_ad_screen.dart';
+import 'package:megaladon/presentation/screens/forms/service/create_service_screen.dart';
+import 'package:megaladon/presentation/screens/forms/service/update_service_screen.dart';
 import 'package:megaladon/presentation/screens/forms/executor/change_executor_screen.dart';
 import 'package:megaladon/presentation/screens/forms/offer/create_offer_screen.dart';
 import 'package:megaladon/presentation/screens/forms/order/create_order_screen.dart';
@@ -69,6 +73,7 @@ const List<AutoRoute> profile = [
 const List<AutoRoute> ad = [
   AutoRoute(page: TradingAdsScreen, path: ''),
   AutoRoute(page: DetailsAdScreen),
+  AutoRoute(page: DetailsServiceScreen),
   AutoRoute(page: MyAdsScreen, guards: [AuthGuard]),
   // Страница публичная, гварда нет. Дублируется в ветке order — переход
   // идёт и с детального экрана объявления, и с детального экрана заказа.
@@ -107,6 +112,8 @@ const List<AutoRoute> form = [
   AutoRoute(page: CreateAdScreen, guards: [AuthGuard]),
   AutoRoute(page: CreateOrderScreen, guards: [AuthGuard]),
   AutoRoute(page: UpdateAdScreen, guards: [AuthGuard]),
+  AutoRoute(page: CreateServiceScreen, guards: [AuthGuard]),
+  AutoRoute(page: UpdateServiceScreen, guards: [AuthGuard]),
   AutoRoute(page: UpdateOrderScreen, guards: [AuthGuard]),
   AutoRoute(page: CreateOfferScreen, guards: [AuthGuard]),
   AutoRoute(page: ChangePasswordScreen, guards: [AuthGuard]),

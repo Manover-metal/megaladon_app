@@ -7,6 +7,7 @@ import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.d
 import 'package:megaladon/presentation/screens/orders/list_my_orders_screen.dart';
 import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_ad_bottom_sheet.dart';
 import 'package:megaladon/presentation/widgets/card/ad_card.dart';
+import 'package:megaladon/presentation/widgets/card/service_card.dart';
 import 'package:megaladon/presentation/widgets/form/picker/dictionary/category_picker.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/message/error_message.dart';
@@ -174,7 +175,7 @@ class _TradingAdsScreenState extends State<TradingAdsScreen>
                           builder: (context, state) => Column(
                             children: [
                               ...state.services
-                                  .map((advert) => AdCard(advert: advert))
+                                  .map((s) => ServiceCard(service: s))
                                   .toList(),
                               if (state.status ==
                                   ServiceScreenMainStatus.loading)

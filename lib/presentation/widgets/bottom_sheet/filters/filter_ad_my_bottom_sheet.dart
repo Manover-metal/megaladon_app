@@ -32,7 +32,13 @@ class _FilterMyAdBottomSheetState extends State<FilterMyAdBottomSheet> {
       last: _indexPeriodPickerController.value,
     );
     context.read<AdvertScreenMyCubit>().changeParams(newParams);
-    context.read<ServiceScreenMyCubit>().changeParams(newParams);
+    final services = context.read<ServiceScreenMyCubit>();
+    services.changeParams(services.state.params.copyWith(
+      startRow: 0,
+      priceMin: from,
+      priceMax: before,
+      last: _indexPeriodPickerController.value,
+    ));
     context.router.pop(true);
   }
 
