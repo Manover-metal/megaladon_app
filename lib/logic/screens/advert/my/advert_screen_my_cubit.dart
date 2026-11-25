@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:megaladon/data/models/advert_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/error_model.dart';
 import 'package:megaladon/data/models/request/params/index/advert_index_request_params.dart';
 import 'package:megaladon/data/repositories/advert_repository.dart';
@@ -36,11 +35,7 @@ class AdvertScreenMyCubit extends Cubit<AdvertScreenMyState> {
         error: null,
         adverts: state.adverts));
 
-    return await _repository
-        .indexMy(mainParams.copyWith(
-      type: AdvertType.advert,
-    ))
-        .then((value) {
+    return await _repository.indexMy(mainParams.copyWith()).then((value) {
       if (mainParams.startRow == 0) {
         emit(state.copyWith(
             adverts: value,

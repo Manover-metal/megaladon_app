@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 import 'package:megaladon/core/image/platform_file.dart';
 import 'package:formz/formz.dart';
 import 'package:megaladon/data/models/dictionary/category_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/data/models/enum_form_state.dart';
 import 'package:megaladon/data/models/error_model.dart';
@@ -33,7 +32,6 @@ class AdUpdateFormCubit extends Cubit<AdUpdateFormState> {
     required CategoryModel? category,
     required String phone,
     required List<PlatformFile> media,
-    required AdvertType type,
   }) {
     var titleForm = TitleFormModel.dirty(title);
     var priceForm = PriceFormModel.dirty(price, false);
@@ -60,8 +58,7 @@ class AdUpdateFormCubit extends Cubit<AdUpdateFormState> {
         category: categoryForm,
         price: priceForm,
         media: media,
-        phone: phoneForm,
-        type: type);
+        phone: phoneForm);
     emit(stateNew);
     return stateNew.status;
   }
@@ -91,7 +88,6 @@ class AdUpdateFormCubit extends Cubit<AdUpdateFormState> {
               cityId: state.city.value!,
               additionalPhone: state.phone.value,
               media: files,
-              type: state.type,
             ))
         .then((value) {
       emit(state.copyWith(formState: EnumFormState.success));

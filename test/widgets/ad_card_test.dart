@@ -4,12 +4,10 @@ import 'package:megaladon/data/models/advert_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/widgets/card/ad_card.dart';
 
-AdvertModel _advert({int? price, String type = 'service'}) =>
-    AdvertModel.fromJsonAll({
+AdvertModel _advert({int? price}) => AdvertModel.fromJsonAll({
       'id': 1,
       'title': 'Токарные работы',
       'description': 'Описание',
-      'type': type,
       'price': price,
     });
 
@@ -28,20 +26,15 @@ bool _hasPriceText(WidgetTester tester) => tester
     .any((text) => text.data?.contains('₸') ?? false);
 
 void main() {
-  testWidgets('услуга с ценой показывает стартовую цену', (tester) async {
+  testWidgets('объявление с ценой показывает цену без «от»', (tester) async {
     await _pumpCard(tester, _advert(price: 20000));
 
-    expect(find.text('от 20 000 ₸'), findsOneWidget);
+    expect(_hasPriceText(tester), isTrue);
+    expect(find.textContaining('от '), findsNothing);
   });
 
-  testWidgets('услуга без цены не показывает строку цены', (tester) async {
+  testWidgets('без цены строки цены нет', (tester) async {
     await _pumpCard(tester, _advert());
-
-    expect(_hasPriceText(tester), isFalse);
-  });
-
-  testWidgets('объявление без цены не показывает строку цены', (tester) async {
-    await _pumpCard(tester, _advert(type: 'advert'));
 
     expect(_hasPriceText(tester), isFalse);
   });

@@ -2,7 +2,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:megaladon/core/dio/index.dart';
 import 'package:megaladon/data/models/dictionary/category_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/logic/auth/auth_bloc.dart';
 import 'package:megaladon/logic/form/create/ad/ad_create_form_cubit.dart';
@@ -29,7 +28,6 @@ void main() {
         category: category,
         phone: '',
         media: const [],
-        type: AdvertType.service,
       );
 
   bool checkUpdate({required int? price}) =>
@@ -41,7 +39,6 @@ void main() {
         category: category,
         phone: '',
         media: const [],
-        type: AdvertType.advert,
       );
 
   test('создание объявления проходит без цены', () {

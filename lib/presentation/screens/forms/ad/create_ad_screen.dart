@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:megaladon/core/icons/icons.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/enum_form_state.dart';
 import 'package:megaladon/data/models/form/localizable_error.dart';
 import 'package:megaladon/data/models/form/price_editing_controller.dart';
@@ -12,8 +11,6 @@ import 'package:megaladon/logic/form/create/ad/ad_create_form_cubit.dart';
 import 'package:megaladon/logic/screens/advert/main/advert_screen_main_cubit.dart';
 import 'package:megaladon/logic/screens/advert/my/advert_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/orders/my/order_screen_my_cubit.dart';
-import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.dart';
-import 'package:megaladon/logic/screens/service/my/service_screen_my_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
@@ -29,9 +26,7 @@ import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 
 class CreateAdScreen extends StatefulWidget {
-  const CreateAdScreen({required this.type, super.key});
-
-  final AdvertType type;
+  const CreateAdScreen({super.key});
 
   @override
   State<CreateAdScreen> createState() => _CreateAdScreenState();
@@ -65,8 +60,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
         category: _advertCategoryController.value,
         city: _cityController.value,
         phone: _phoneController.value.text,
-        media: _imageController.value,
-        type: widget.type);
+        media: _imageController.value);
   }
 
   dynamic _listenerForm(BuildContext context, AdCreateFormState state) {
@@ -84,13 +78,8 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
     }
     if (state.formState == EnumFormState.success) {
       context.read<OrderScreenMyCubit>().refresh();
-      if (state.type == AdvertType.service) {
-        context.read<ServiceScreenMainCubit>().fetch();
-        context.read<ServiceScreenMyCubit>().fetch();
-      } else {
-        context.read<AdvertScreenMainCubit>().fetch();
-        context.read<AdvertScreenMyCubit>().fetch();
-      }
+      context.read<AdvertScreenMainCubit>().fetch();
+      context.read<AdvertScreenMyCubit>().fetch();
       context.router
           .popUntil((route) => route.settings.name == InitialRouter.name);
       context.router.navigate(const InitialRouter(children: [
@@ -136,10 +125,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: HeaderAppBar(
-            isBack: true,
-            title: widget.type == AdvertType.advert
-                ? AppLocalizations.of(context)!.creating_an_ad
-                : AppLocalizations.of(context)!.creating_an_service),
+            isBack: true, title: AppLocalizations.of(context)!.creating_an_ad),
         body: SingleChildScrollView(
           child: SafeArea(
             top: false,
@@ -160,9 +146,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
                                     ?.localize(AppLocalizations.of(context)!),
                               ),
                               CategoryPicker(
-                                  kind: widget.type == AdvertType.service
-                                      ? CategoryKind.service
-                                      : CategoryKind.advert,
+                                  kind: CategoryKind.advert,
                                   label: AppLocalizations.of(context)!
                                       .select_a_category,
                                   controller: _advertCategoryController,
@@ -208,19 +192,11 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
                                           .surface),
                                   onPressed: () {},
                                 )
-                              else if (widget.type == AdvertType.advert)
+                              else
                                 ElevatedButtonApp(
                                   text: AppLocalizations.of(context)!.create_ad,
                                   onPressed: _create,
-                                )
-                              else if (widget.type == AdvertType.service)
-                                ElevatedButtonApp(
-                                  text: AppLocalizations.of(context)!
-                                      .create_service,
-                                  onPressed: _create,
-                                )
-                              else
-                                Container(),
+                                ),
                             ],
                           )),
                   OutlinedButtonApp(

@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:megaladon/core/utils/parser.dart';
 import 'package:megaladon/data/models/dictionary/category_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/dictionary/moderation_status.dart';
 import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/data/models/dictionary/file_model.dart';
@@ -19,7 +18,6 @@ class AdvertModel extends Equatable {
       this.media = const [],
       this.user,
       this.createdAt,
-      this.type = AdvertType.advert,
       this.status = ModerationStatus.active,
       this.rejectReason});
 
@@ -42,7 +40,6 @@ class AdvertModel extends Equatable {
       // Бэкенд отдаёт created_at и в списке, и в детальном ответе — до сих
       // пор поле терялось здесь, и дату публикации показать было неоткуда.
       createdAt: Parser.toDate(data['created_at']),
-      type: AdvertType.parse(data['type'] as String?),
       status: ModerationStatus.parse(data['status']),
       rejectReason: data['reject_reason'] as String?);
 
@@ -58,7 +55,6 @@ class AdvertModel extends Equatable {
 
   /// Уже в виде `dd.MM.yyyy`; null, если дата не пришла или не разобралась.
   final String? createdAt;
-  final AdvertType type;
 
   /// Модерация. Публичная лента отдаёт только [ModerationStatus.active]; остальные
   /// статусы автор видит в «Моих объявлениях» и в карточке.
@@ -87,7 +83,6 @@ class AdvertModel extends Equatable {
         additionalPhone,
         media,
         createdAt,
-        type,
         status,
         rejectReason
       ];

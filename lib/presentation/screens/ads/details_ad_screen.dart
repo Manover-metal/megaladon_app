@@ -3,7 +3,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/data/models/advert_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/repositories/safety_repository.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/advert/delete/advert_delete_cubit.dart';
@@ -89,8 +88,7 @@ class _DetailsAdScreenState extends State<DetailsAdScreen> {
               ));
 
   Null Function() _toUpdate(AdvertModel advert) => () {
-        context.router
-            .navigate(UpdateAdRoute(advert: advert, type: advert.type));
+        context.router.navigate(UpdateAdRoute(advert: advert));
       };
 
   Null Function() _toDelete(AdvertModel advert, BuildContext context) => () {
@@ -142,9 +140,7 @@ class _DetailsAdScreenState extends State<DetailsAdScreen> {
                     return HeaderAppBar(
                       isBack: true,
                       compactTitle: true,
-                      title: state.advert.type == AdvertType.advert
-                          ? AppLocalizations.of(context)!.ad
-                          : AppLocalizations.of(context)!.service,
+                      title: AppLocalizations.of(context)!.ad,
                       onTrailing: _isOwner(authState, state.advert)
                           ? _onTrailing(state.advert)
                           : canReport
@@ -209,7 +205,6 @@ class _AdvertBody extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final isService = advert.type == AdvertType.service;
     final media = advert.media.where((file) => file.active).toList();
 
     return SingleChildScrollView(
@@ -223,7 +218,7 @@ class _AdvertBody extends StatelessWidget {
           ],
           Row(
             children: [
-              _TypeChip(isService: isService),
+              const _TypeChip(),
               const Spacer(),
               if (advert.createdAt != null)
                 Text(
@@ -243,7 +238,7 @@ class _AdvertBody extends StatelessWidget {
             ),
           ),
           SizedBox(height: gap),
-          _SummaryCard(advert: advert, isService: isService),
+          _SummaryCard(advert: advert),
           if (advert.description.isNotEmpty) ...[
             SizedBox(height: gap),
             ContentSection(
@@ -273,7 +268,7 @@ class _AdvertBody extends StatelessWidget {
           ),
           if (advert.user != null) ...[
             SizedBox(height: gap),
-            _Author(advert: advert, isService: isService),
+            _Author(advert: advert),
           ],
         ],
       ),
@@ -325,8 +320,7 @@ class _ModerationBanner extends StatelessWidget {
 }
 
 class _TypeChip extends StatelessWidget {
-  const _TypeChip({required this.isService});
-  final bool isService;
+  const _TypeChip();
 
   @override
   Widget build(BuildContext context) {
@@ -343,7 +337,7 @@ class _TypeChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
       ),
       child: Text(
-        isService ? l10n.service : l10n.ad,
+        l10n.ad,
         style: TextStyle(
           fontSize: 12,
           height: 1.2,
@@ -358,9 +352,8 @@ class _TypeChip extends StatelessWidget {
 /// Цена крупно, под ней категория, город и дата публикации парами
 /// «ключ → значение» — как в сводке заказа.
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.advert, required this.isService});
+  const _SummaryCard({required this.advert});
   final AdvertModel advert;
-  final bool isService;
 
   @override
   Widget build(BuildContext context) {
@@ -379,11 +372,7 @@ class _SummaryCard extends StatelessWidget {
     // цена стартовая. Цена необязательна — без неё карточка начинается сразу
     // с характеристик, поэтому и разделитель над ними не нужен.
     final amount = advert.priceFormatted;
-    final price = amount == null
-        ? null
-        : isService
-            ? l10n.priceFromAmount(amount)
-            : l10n.priceAmount(amount);
+    final price = amount == null ? null : l10n.priceAmount(amount);
 
     return CardBox(
       child: Column(
@@ -437,9 +426,8 @@ class _SummaryCard extends StatelessWidget {
 }
 
 class _Author extends StatelessWidget {
-  const _Author({required this.advert, required this.isService});
+  const _Author({required this.advert});
   final AdvertModel advert;
-  final bool isService;
 
   @override
   Widget build(BuildContext context) =>
@@ -453,7 +441,7 @@ class _Author extends StatelessWidget {
           final openable = !author.isDeleted && author.id != stateUser.user?.id;
 
           return ContentSection(
-            title: isService ? l10n.executorLabel : l10n.sellerLabel,
+            title: l10n.sellerLabel,
             child: UserTile(
               user: author,
               onTap: openable

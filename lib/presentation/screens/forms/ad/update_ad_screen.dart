@@ -5,7 +5,6 @@ import 'package:formz/formz.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:megaladon/core/icons/icons.dart';
 import 'package:megaladon/data/models/advert_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/enum_form_state.dart';
 import 'package:megaladon/data/models/form/localizable_error.dart';
 import 'package:megaladon/data/models/form/price_editing_controller.dart';
@@ -27,9 +26,8 @@ import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 
 class UpdateAdScreen extends StatefulWidget {
-  const UpdateAdScreen({required this.advert, required this.type, super.key});
+  const UpdateAdScreen({required this.advert, super.key});
   final AdvertModel advert;
-  final AdvertType type;
 
   @override
   State<UpdateAdScreen> createState() => _UpdateAdScreenState();
@@ -64,7 +62,6 @@ class _UpdateAdScreenState extends State<UpdateAdScreen> {
       city: _cityController.value,
       phone: _phoneController.value.text,
       media: _imageController.value,
-      type: widget.type,
     );
   }
 
@@ -135,10 +132,7 @@ class _UpdateAdScreenState extends State<UpdateAdScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: HeaderAppBar(
-            isBack: true,
-            title: widget.type == AdvertType.advert
-                ? AppLocalizations.of(context)!.edit_ad
-                : AppLocalizations.of(context)!.editService),
+            isBack: true, title: AppLocalizations.of(context)!.edit_ad),
         body: SingleChildScrollView(
           child: SafeArea(
             top: false,
@@ -159,9 +153,7 @@ class _UpdateAdScreenState extends State<UpdateAdScreen> {
                                     ?.localize(AppLocalizations.of(context)!),
                               ),
                               CategoryPicker(
-                                  kind: widget.type == AdvertType.service
-                                      ? CategoryKind.service
-                                      : CategoryKind.advert,
+                                  kind: CategoryKind.advert,
                                   label: AppLocalizations.of(context)!
                                       .select_a_category,
                                   controller: _advertCategoryController,

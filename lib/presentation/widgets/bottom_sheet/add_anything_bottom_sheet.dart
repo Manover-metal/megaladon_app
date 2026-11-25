@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/auth/auth_bloc.dart';
 import 'package:megaladon/logic/screens/profile/profile_screen_cubit.dart';
@@ -14,7 +13,7 @@ class AddAnythingBottomSheet extends StatelessWidget {
   const AddAnythingBottomSheet({super.key});
 
   Null Function() _createAdvert(BuildContext context) => () {
-        context.router.navigate(CreateAdRoute(type: AdvertType.advert));
+        context.router.navigate(const CreateAdRoute());
       };
 
   Null Function() _createService(BuildContext context) => () {

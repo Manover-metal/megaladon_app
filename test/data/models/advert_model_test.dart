@@ -5,7 +5,6 @@ Map<String, dynamic> _json(Map<String, dynamic> extra) => {
       'id': 1,
       'title': 'Токарные работы',
       'description': 'Описание',
-      'type': 'service',
       ...extra,
     };
 

@@ -103,13 +103,9 @@ class _$AppRouter extends RootStackRouter {
       );
     },
     CreateAdRoute.name: (routeData) {
-      final args = routeData.argsAs<CreateAdRouteArgs>();
       return MaterialPageX<dynamic>(
         routeData: routeData,
-        child: CreateAdScreen(
-          type: args.type,
-          key: args.key,
-        ),
+        child: const CreateAdScreen(),
       );
     },
     CreateOrderRoute.name: (routeData) {
@@ -124,7 +120,6 @@ class _$AppRouter extends RootStackRouter {
         routeData: routeData,
         child: UpdateAdScreen(
           advert: args.advert,
-          type: args.type,
           key: args.key,
         ),
       );
@@ -925,36 +920,14 @@ class VerifyRouteArgs {
 
 /// generated route for
 /// [CreateAdScreen]
-class CreateAdRoute extends PageRouteInfo<CreateAdRouteArgs> {
-  CreateAdRoute({
-    required AdvertType type,
-    Key? key,
-  }) : super(
+class CreateAdRoute extends PageRouteInfo<void> {
+  const CreateAdRoute()
+      : super(
           CreateAdRoute.name,
           path: '/create-ad-screen',
-          args: CreateAdRouteArgs(
-            type: type,
-            key: key,
-          ),
         );
 
   static const String name = 'CreateAdRoute';
-}
-
-class CreateAdRouteArgs {
-  const CreateAdRouteArgs({
-    required this.type,
-    this.key,
-  });
-
-  final AdvertType type;
-
-  final Key? key;
-
-  @override
-  String toString() {
-    return 'CreateAdRouteArgs{type: $type, key: $key}';
-  }
 }
 
 /// generated route for
@@ -974,14 +947,12 @@ class CreateOrderRoute extends PageRouteInfo<void> {
 class UpdateAdRoute extends PageRouteInfo<UpdateAdRouteArgs> {
   UpdateAdRoute({
     required AdvertModel advert,
-    required AdvertType type,
     Key? key,
   }) : super(
           UpdateAdRoute.name,
           path: '/update-ad-screen',
           args: UpdateAdRouteArgs(
             advert: advert,
-            type: type,
             key: key,
           ),
         );
@@ -992,19 +963,16 @@ class UpdateAdRoute extends PageRouteInfo<UpdateAdRouteArgs> {
 class UpdateAdRouteArgs {
   const UpdateAdRouteArgs({
     required this.advert,
-    required this.type,
     this.key,
   });
 
   final AdvertModel advert;
 
-  final AdvertType type;
-
   final Key? key;
 
   @override
   String toString() {
-    return 'UpdateAdRouteArgs{advert: $advert, type: $type, key: $key}';
+    return 'UpdateAdRouteArgs{advert: $advert, key: $key}';
   }
 }
 

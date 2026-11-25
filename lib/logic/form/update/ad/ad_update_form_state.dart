@@ -14,7 +14,6 @@ class AdUpdateFormState extends Equatable {
       this.phone = const PhoneFormModel.pure(),
       this.formState = EnumFormState.filled,
       this.media = const [],
-      this.type = AdvertType.advert,
       this.error});
   final bool status;
   final DescriptionFormModel description;
@@ -25,7 +24,6 @@ class AdUpdateFormState extends Equatable {
   final PhoneFormModel phone;
   final int countTry;
   final EnumFormState formState;
-  final AdvertType type;
   final List<PlatformFile> media;
   final ErrorModel? error;
 
@@ -56,7 +54,6 @@ class AdUpdateFormState extends Equatable {
     PhoneFormModel? phone,
     EnumFormState? formState,
     List<PlatformFile>? media,
-    AdvertType? type,
     ErrorModel? error,
   }) =>
       AdUpdateFormState(
@@ -69,7 +66,6 @@ class AdUpdateFormState extends Equatable {
           phone: phone ?? this.phone,
           countTry: countTry ?? this.countTry,
           formState: formState ?? this.formState,
-          type: type ?? this.type,
           media: media ?? this.media,
           error: error ?? this.error);
 }

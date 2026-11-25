@@ -3,11 +3,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:megaladon/data/models/advert_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 
-/// Позиция в ленте маркетплейса — и товар, и услуга. Фотография занимает
+/// Объявление в ленте маркетплейса. Фотография занимает
 /// квадрат слева: раньше она растягивалась на треть высоты экрана, и в ленту
 /// помещалось меньше двух позиций.
 class AdCard extends StatelessWidget {
@@ -30,14 +29,9 @@ class AdCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    // У услуги цена — стартовая: работа считается по объёму. Цена
-    // необязательна, и без неё строка не рисуется вовсе.
+    // Цена необязательна, и без неё строка не рисуется вовсе.
     final amount = advert.priceFormatted;
-    final price = amount == null
-        ? null
-        : advert.type == AdvertType.service
-            ? l10n.priceFromAmount(amount)
-            : l10n.tenge_price(amount);
+    final price = amount == null ? null : l10n.tenge_price(amount);
 
     // Услуги почти всегда публикуют без фотографии. Заглушка-квадрат в такой
     // ленте превращается в колонку одинаковых серых плашек, поэтому позиция

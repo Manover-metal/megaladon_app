@@ -1,5 +1,4 @@
 import 'package:megaladon/data/models/dictionary/category_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/data/models/request/index_period_enum.dart';
 import 'package:megaladon/data/models/request/market_index_sort.dart';
@@ -12,7 +11,6 @@ class AdvertIndexRequestParams {
       this.priceMin,
       this.priceMax,
       this.last = IndexPeriod.allTime,
-      this.type = AdvertType.advert,
       this.query,
       this.category,
       this.city,
@@ -25,7 +23,6 @@ class AdvertIndexRequestParams {
   final int? priceMin;
   final int? priceMax;
   final IndexPeriod last;
-  final AdvertType type;
 
   /// Поиск по заголовку и описанию.
   final String? query;
@@ -46,7 +43,6 @@ class AdvertIndexRequestParams {
       'desc': desc ? 1 : 0,
       'price_min': priceMin,
       'price_max': priceMax,
-      'type': type.name,
       'q': query,
       'category': category?.id,
       'city_id': city?.id,
@@ -67,7 +63,6 @@ class AdvertIndexRequestParams {
           int? priceMin,
           int? priceMax,
           IndexPeriod? last,
-          AdvertType? type,
           int? userId}) =>
       AdvertIndexRequestParams(
           startRow: startRow ?? this.startRow,
@@ -76,7 +71,6 @@ class AdvertIndexRequestParams {
           priceMin: priceMin ?? this.priceMin,
           priceMax: priceMax ?? this.priceMax,
           last: last ?? this.last,
-          type: type ?? this.type,
           query: query,
           category: category,
           city: city,
@@ -98,7 +92,6 @@ class AdvertIndexRequestParams {
       AdvertIndexRequestParams(
           rowsPerPage: rowsPerPage,
           desc: desc,
-          type: type,
           userId: userId,
           query: (query?.trim().isEmpty ?? true) ? null : query!.trim(),
           category: category,

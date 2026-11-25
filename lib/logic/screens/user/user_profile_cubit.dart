@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/data/models/advert_model.dart';
-import 'package:megaladon/data/models/dictionary/advert_type.dart';
 import 'package:megaladon/data/models/order_model.dart';
 import 'package:megaladon/data/models/request/params/index/advert_index_request_params.dart';
 import 'package:megaladon/data/models/request/params/index/order_index_request_params.dart';
@@ -58,9 +57,8 @@ class UserProfileCubit extends Cubit<UserProfileState> {
     try {
       switch (tab) {
         case UserProfileTab.adverts:
-          final list = await _advertRepository.index(
-              AdvertIndexRequestParams(userId: userId, type: AdvertType.advert),
-              AdvertType.advert);
+          final list = await _advertRepository
+              .index(AdvertIndexRequestParams(userId: userId));
           emit(state.copyWith(
               adverts: list, tabStatus: _withStatus(tab, LoadStatus.success)));
           break;
