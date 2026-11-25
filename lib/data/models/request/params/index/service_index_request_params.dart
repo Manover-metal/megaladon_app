@@ -1,0 +1,104 @@
+import 'package:megaladon/data/models/dictionary/category_model.dart';
+import 'package:megaladon/data/models/dictionary/city_model.dart';
+import 'package:megaladon/data/models/request/index_period_enum.dart';
+import 'package:megaladon/data/models/request/market_index_sort.dart';
+
+class ServiceIndexRequestParams {
+  const ServiceIndexRequestParams(
+      {this.startRow = 0,
+      this.rowsPerPage = 15,
+      this.desc = false,
+      this.priceMin,
+      this.priceMax,
+      this.last = IndexPeriod.allTime,
+      this.query,
+      this.category,
+      this.city,
+      this.withPhoto = false,
+      this.sort = MarketIndexSort.newest,
+      this.userId});
+  final int startRow;
+  final int rowsPerPage;
+  final bool desc;
+  final int? priceMin;
+  final int? priceMax;
+  final IndexPeriod last;
+
+  /// Поиск по заголовку и описанию.
+  final String? query;
+  final CategoryModel? category;
+  final CityModel? city;
+  final bool withPhoto;
+  final MarketIndexSort sort;
+
+  /// Фильтр по автору: публичная страница пользователя.
+  final int? userId;
+
+  Map<String, Object?> toData() {
+    final data = <String, Object?>{
+      'startRow': startRow,
+      'rowsPerPage': rowsPerPage,
+      'last': last.name,
+      'desc': desc ? 1 : 0,
+      'price_min': priceMin,
+      'price_max': priceMax,
+      'q': query,
+      'category': category?.id,
+      'city_id': city?.id,
+      'with_photo': withPhoto ? 1 : 0,
+      'sort': sort.apiName,
+    };
+    if (userId != null) {
+      data['user_id'] = userId;
+    }
+    data.removeWhere((_, value) => value == null);
+    return data;
+  }
+
+  ServiceIndexRequestParams copyWith(
+          {int? startRow,
+          int? rowsPerPage,
+          bool? desc,
+          int? priceMin,
+          int? priceMax,
+          IndexPeriod? last,
+          int? userId}) =>
+      ServiceIndexRequestParams(
+          startRow: startRow ?? this.startRow,
+          rowsPerPage: rowsPerPage ?? this.rowsPerPage,
+          desc: desc ?? this.desc,
+          priceMin: priceMin ?? this.priceMin,
+          priceMax: priceMax ?? this.priceMax,
+          last: last ?? this.last,
+          query: query,
+          category: category,
+          city: city,
+          withPhoto: withPhoto,
+          sort: sort,
+          userId: userId ?? this.userId);
+
+  /// Применение шторки фильтров: все фильтры берутся как есть, `null`
+  /// сбрасывает фильтр, а не оставляет прежнее значение.
+  ServiceIndexRequestParams withFilters(
+          {required String? query,
+          required CategoryModel? category,
+          required CityModel? city,
+          required int? priceMin,
+          required int? priceMax,
+          required IndexPeriod last,
+          required bool withPhoto,
+          required MarketIndexSort sort}) =>
+      ServiceIndexRequestParams(
+          startRow: 0,
+          rowsPerPage: rowsPerPage,
+          desc: desc,
+          userId: userId,
+          query: (query?.trim().isEmpty ?? true) ? null : query!.trim(),
+          category: category,
+          city: city,
+          priceMin: priceMin,
+          priceMax: priceMax,
+          last: last,
+          withPhoto: withPhoto,
+          sort: sort);
+}
