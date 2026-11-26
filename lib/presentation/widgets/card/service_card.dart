@@ -112,8 +112,8 @@ class ServiceCard extends StatelessWidget {
                       ],
                       if (meta.isNotEmpty) ...[
                         const SizedBox(height: 5),
-                        // Wrap, а не Row: длинное название категории вместе
-                        // с городом в 92 px оставшейся ширины не влезает.
+                        // Wrap, а не Row: город и дата в 92 px оставшейся ширины
+                        // не всегда влезают в одну строку.
                         Wrap(
                           spacing: 9,
                           runSpacing: 2,
