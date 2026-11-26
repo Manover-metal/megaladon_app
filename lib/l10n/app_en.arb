@@ -1211,5 +1211,6 @@
   "phoneSignInHint": "Sign in to see the number",
   "phoneSubscriptionHint": "The number opens with an executor subscription",
   "blockedByMeHint": "You have blocked this user",
-  "blockedMeHint": "This user has restricted contact with you"
+  "blockedMeHint": "This user has restricted contact with you",
+  "priceTenge": "Price, ₸"
 }

@@ -3279,6 +3279,12 @@ abstract class AppLocalizations {
     return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
   }
 
+
+  /// No description provided for @priceTenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Price, ₸'**
+  String get priceTenge;
   @override
 
 class _AppLocalizationsDelegate
@@ -3286,17 +3292,17 @@ class _AppLocalizationsDelegate
   const _AppLocalizationsDelegate();
 
 
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+  bool isSupported(Locale locale) =>
+      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
-  bool isSupported(Locale locale) =>
-      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
-
-  @override
-  bool shouldReload(_AppLocalizationsDelegate old) => false;
-}
     case 'kk':
       return AppLocalizationsKk();
     case 'ru':

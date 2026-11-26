@@ -4,10 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/advert/my/advert_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/service/my/service_screen_my_cubit.dart';
-import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
+import 'package:megaladon/data/models/request/index_period_enum.dart';
+import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
 import 'package:megaladon/presentation/widgets/form/field/number_field.dart';
-import 'package:megaladon/presentation/widgets/form/picker/last_day_picker.dart';
-import 'package:megaladon/presentation/widgets/text/title.dart';
 
 class FilterMyAdBottomSheet extends StatefulWidget {
   const FilterMyAdBottomSheet({super.key});
@@ -19,42 +18,42 @@ class FilterMyAdBottomSheet extends StatefulWidget {
 class _FilterMyAdBottomSheetState extends State<FilterMyAdBottomSheet> {
   late TextEditingController _fromController;
   late TextEditingController _beforeController;
-  late IndexPeriodPickerController _indexPeriodPickerController;
+  late IndexPeriod _period;
 
   void _back() {
-    var params = context.read<AdvertScreenMyCubit>().state.params;
     final from = int.tryParse(_fromController.value.text);
     final before = int.tryParse(_beforeController.value.text);
-    final newParams = params.copyWith(
+    final adverts = context.read<AdvertScreenMyCubit>();
+    adverts.changeParams(adverts.state.params.copyWith(
       startRow: 0,
       priceMin: from,
       priceMax: before,
-      last: _indexPeriodPickerController.value,
-    );
-    context.read<AdvertScreenMyCubit>().changeParams(newParams);
+      last: _period,
+    ));
     final services = context.read<ServiceScreenMyCubit>();
     services.changeParams(services.state.params.copyWith(
       startRow: 0,
       priceMin: from,
       priceMax: before,
-      last: _indexPeriodPickerController.value,
+      last: _period,
     ));
     context.router.pop(true);
   }
 
+  void _reset() {
+    _fromController.clear();
+    _beforeController.clear();
+    setState(() => _period = IndexPeriod.allTime);
+  }
+
   @override
   void initState() {
-    var state = context.read<AdvertScreenMyCubit>().state;
-    _fromController = TextEditingController(
-        text: state.params.priceMin != null
-            ? state.params.priceMin.toString()
-            : '');
-    _beforeController = TextEditingController(
-        text: state.params.priceMax != null
-            ? state.params.priceMax.toString()
-            : '');
-    _indexPeriodPickerController =
-        IndexPeriodPickerController(state.params.last);
+    final params = context.read<AdvertScreenMyCubit>().state.params;
+    _fromController =
+        TextEditingController(text: params.priceMin?.toString() ?? '');
+    _beforeController =
+        TextEditingController(text: params.priceMax?.toString() ?? '');
+    _period = params.last;
     super.initState();
   }
 
@@ -62,68 +61,42 @@ class _FilterMyAdBottomSheetState extends State<FilterMyAdBottomSheet> {
   void dispose() {
     _fromController.dispose();
     _beforeController.dispose();
-    _indexPeriodPickerController.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => Container(
-        color: Theme.of(context).colorScheme.surface,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return FilterSheetScaffold(
+      title: l10n.filter,
+      resetLabel: l10n.filter_reset,
+      applyLabel: l10n.apply,
+      onReset: _reset,
+      onApply: _back,
+      children: [
+        FilterSectionLabel(l10n.priceTenge),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TitleApp(AppLocalizations.of(context)!.filter),
-            const Divider(
-              thickness: 1,
-              height: 20,
+            Expanded(
+              child:
+                  NumberFieldApp(controller: _fromController, label: l10n.from),
             ),
-            IntrinsicHeight(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: Text(AppLocalizations.of(context)!.price_from,
-                        style: TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                            fontWeight: FontWeight.w700)),
-                  ),
-                  Expanded(
-                      child: NumberFieldApp(
-                    controller: _fromController,
-                  )),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: Text(AppLocalizations.of(context)!.price_to,
-                        style: TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                            fontWeight: FontWeight.w700)),
-                  ),
-                  Expanded(
-                      child: NumberFieldApp(controller: _beforeController)),
-                ],
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: IndexPeriodPicker(
-                    label: AppLocalizations.of(context)!.last_period,
-                    controller: _indexPeriodPickerController,
-                  ),
-                )
-              ],
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            ElevatedButtonApp(
-                text: AppLocalizations.of(context)!.apply, onPressed: _back),
-            const SizedBox(
-              height: 30,
+            const SizedBox(width: 12),
+            Expanded(
+              child:
+                  NumberFieldApp(controller: _beforeController, label: l10n.to),
             ),
           ],
         ),
-      );
+        FilterSectionLabel(l10n.last_period),
+        FilterChoiceChips<IndexPeriod>(
+          values: IndexPeriod.values,
+          selected: _period,
+          label: (p) => p.localize(l10n),
+          onSelected: (p) => setState(() => _period = p),
+        ),
+      ],
+    );
+  }
 }

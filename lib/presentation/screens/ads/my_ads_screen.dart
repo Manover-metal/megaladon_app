@@ -38,7 +38,8 @@ class _MyAdsScreenState extends State<MyAdsScreen>
         useSafeArea: true,
         useRootNavigator: true,
         context: context,
-        elevation: 100,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
         builder: (_) => const FilterMyAdBottomSheet());
     if (result != null) {
       context.read<ServiceScreenMyCubit>().fetch();

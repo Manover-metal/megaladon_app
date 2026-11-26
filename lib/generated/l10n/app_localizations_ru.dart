@@ -1763,3 +1763,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get blockedMeHint => 'Пользователь ограничил связь с вами';
 }
+
+  @override
+  String get priceTenge => 'Цена, ₸';

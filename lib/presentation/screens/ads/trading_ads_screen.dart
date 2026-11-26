@@ -39,7 +39,8 @@ class _TradingAdsScreenState extends State<TradingAdsScreen>
         useSafeArea: true,
         useRootNavigator: true,
         context: context,
-        elevation: 100,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
         // Вкладка 0 — услуги, 1 — объявления: у них разные деревья категорий.
         builder: (_) => FilterAdBottomSheet(
             kind: _tabController.index == 0

@@ -1760,3 +1760,6 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get blockedMeHint => 'Пайдаланушы сізбен байланысты шектеді';
 }
+
+  @override
+  String get priceTenge => 'Бағасы, ₸';

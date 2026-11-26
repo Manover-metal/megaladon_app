@@ -6,13 +6,11 @@ import 'package:megaladon/data/models/request/index_period_enum.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/advert/main/advert_screen_main_cubit.dart';
 import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.dart';
-import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
+import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
 import 'package:megaladon/presentation/widgets/form/field/number_field.dart';
 import 'package:megaladon/presentation/widgets/form/field/text_field.dart';
 import 'package:megaladon/presentation/widgets/form/picker/dictionary/category_picker.dart';
 import 'package:megaladon/presentation/widgets/form/picker/dictionary/city_picker.dart';
-import 'package:megaladon/presentation/widgets/form/picker/last_day_picker.dart';
-import 'package:megaladon/presentation/widgets/text/title.dart';
 
 class FilterAdBottomSheet extends StatefulWidget {
   const FilterAdBottomSheet({required this.kind, super.key});
@@ -28,7 +26,7 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
   late TextEditingController _queryController;
   late TextEditingController _fromController;
   late TextEditingController _beforeController;
-  late IndexPeriodPickerController _indexPeriodPickerController;
+  late IndexPeriod _period;
   late CategoryPickerController _categoryController;
   late CityPickerController _cityController;
   late bool _withPhoto;
@@ -42,7 +40,7 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
     final city = _cityController.value;
     final priceMin = int.tryParse(_fromController.text);
     final priceMax = int.tryParse(_beforeController.text);
-    final last = _indexPeriodPickerController.value;
+    final last = _period;
     // Объявления и услуги фильтруются одной шторкой. Категория — из дерева
     // открытой вкладки, у другой ленты остаётся своя.
     adverts.changeParams(adverts.state.params.withFilters(
@@ -76,10 +74,10 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
     _queryController.clear();
     _fromController.clear();
     _beforeController.clear();
-    _indexPeriodPickerController.value = IndexPeriod.allTime;
     _categoryController.value = null;
     _cityController.value = null;
     setState(() {
+      _period = IndexPeriod.allTime;
       _withPhoto = false;
       _sort = MarketIndexSort.newest;
     });
@@ -93,7 +91,7 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
         TextEditingController(text: params.priceMin?.toString() ?? '');
     _beforeController =
         TextEditingController(text: params.priceMax?.toString() ?? '');
-    _indexPeriodPickerController = IndexPeriodPickerController(params.last);
+    _period = params.last;
     _categoryController = CategoryPickerController(
         category: widget.kind == CategoryKind.service
             ? context.read<ServiceScreenMainCubit>().state.params.category
@@ -109,7 +107,6 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
     _queryController.dispose();
     _fromController.dispose();
     _beforeController.dispose();
-    _indexPeriodPickerController.dispose();
     _categoryController.dispose();
     _cityController.dispose();
     super.dispose();
@@ -118,82 +115,65 @@ class _FilterAdBottomSheetState extends State<FilterAdBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Container(
-      color: Theme.of(context).colorScheme.surface,
-      padding: EdgeInsets.fromLTRB(
-          20, 10, 20, 10 + MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return FilterSheetScaffold(
+      title: l10n.filter,
+      resetLabel: l10n.filter_reset,
+      applyLabel: l10n.apply,
+      onReset: _reset,
+      onApply: _back,
+      children: [
+        TextFieldApp(
+          controller: _queryController,
+          hintText: l10n.filter_search_hint,
+        ),
+        CategoryPicker(
+          kind: widget.kind,
+          label: l10n.category,
+          controller: _categoryController,
+          withNull: true,
+        ),
+        CityPicker(
+          label: l10n.city,
+          controller: _cityController,
+          withNull: true,
+        ),
+        FilterSectionLabel(l10n.priceTenge),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(child: TitleApp(l10n.filter)),
-                TextButton(onPressed: _reset, child: Text(l10n.filter_reset)),
-              ],
+            Expanded(
+              child:
+                  NumberFieldApp(controller: _fromController, label: l10n.from),
             ),
-            const Divider(thickness: 1, height: 20),
-            TextFieldApp(
-              controller: _queryController,
-              label: l10n.search,
-              hintText: l10n.filter_search_hint,
+            const SizedBox(width: 12),
+            Expanded(
+              child:
+                  NumberFieldApp(controller: _beforeController, label: l10n.to),
             ),
-            CategoryPicker(
-              kind: widget.kind,
-              label: l10n.category,
-              controller: _categoryController,
-              withNull: true,
-            ),
-            CityPicker(
-              label: l10n.city,
-              controller: _cityController,
-              withNull: true,
-            ),
-            SubTitleApp(l10n.price, textAlign: TextAlign.left),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: NumberFieldApp(
-                      controller: _fromController, label: l10n.from),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: NumberFieldApp(
-                      controller: _beforeController, label: l10n.to),
-                ),
-              ],
-            ),
-            IndexPeriodPicker(
-              label: l10n.last_period,
-              controller: _indexPeriodPickerController,
-            ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.filter_with_photo),
-              value: _withPhoto,
-              onChanged: (value) => setState(() => _withPhoto = value),
-            ),
-            SubTitleApp(l10n.sort, textAlign: TextAlign.left),
-            const SizedBox(height: 5),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: MarketIndexSort.values
-                  .map((sort) => ChoiceChip(
-                        label: Text(sort.localize(l10n)),
-                        selected: _sort == sort,
-                        onSelected: (_) => setState(() => _sort = sort),
-                      ))
-                  .toList(),
-            ),
-            const SizedBox(height: 30),
-            ElevatedButtonApp(text: l10n.apply, onPressed: _back),
-            const SizedBox(height: 30),
           ],
         ),
-      ),
+        FilterSectionLabel(l10n.last_period),
+        FilterChoiceChips<IndexPeriod>(
+          values: IndexPeriod.values,
+          selected: _period,
+          label: (p) => p.localize(l10n),
+          onSelected: (p) => setState(() => _period = p),
+        ),
+        FilterSectionLabel(l10n.sort),
+        FilterChoiceChips<MarketIndexSort>(
+          values: MarketIndexSort.values,
+          selected: _sort,
+          label: (s) => s.localize(l10n),
+          onSelected: (s) => setState(() => _sort = s),
+        ),
+        const SizedBox(height: 6),
+        SwitchListTile.adaptive(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.filter_with_photo),
+          value: _withPhoto,
+          onChanged: (value) => setState(() => _withPhoto = value),
+        ),
+      ],
     );
   }
 }

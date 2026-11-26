@@ -1760,3 +1760,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get blockedMeHint => 'This user has restricted contact with you';
 }
+
+  @override
+  String get priceTenge => 'Price, ₸';
