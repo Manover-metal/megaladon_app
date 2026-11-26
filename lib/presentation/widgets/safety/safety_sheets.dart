@@ -10,7 +10,6 @@ import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
-import 'package:megaladon/presentation/widgets/text/hint_text.dart';
 
 String _errorText(BuildContext context, Object error) {
   final model =
@@ -121,13 +120,11 @@ class _UserActionsSheet extends StatelessWidget {
             text: l10n.safetyReport,
             onPressed: () => _report(context),
           ),
-          HintText(l10n.safetyReportHint),
           const SizedBox(height: 5),
           ElevatedButtonApp(
             text: blocked ? l10n.safetyUnblock : l10n.safetyBlock,
             onPressed: () => _toggleBlock(context, blocked),
           ),
-          if (!blocked) HintText(l10n.safetyBlockHint),
         ],
       ),
     );
@@ -277,7 +274,6 @@ class _ReportSheetState extends State<_ReportSheet> {
               controller: _comment,
               label: l10n.safetyCommentHint,
             ),
-            HintText(l10n.safetyReportHint),
             const SizedBox(height: 10),
             ElevatedButtonApp(
               text: l10n.safetyReportSubmit,
