@@ -160,7 +160,7 @@
   "executor": "Орындаушы: ",
   "additional_Phone": "Қосымша телефон",
   "edit_ad": "Хабарландыруды өзгерту",
-  "editService": "Услугаті өзгерту",
+  "editService": "Қызметті өзгерту",
   "response_to_order": "№ тапсырысына жауап",
   "responseToOrderId": "№{id} тапсырысына жауап",
   "@responseToOrderId": {

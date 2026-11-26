@@ -429,7 +429,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get edit_ad => 'Хабарландыруды өзгерту';
 
   @override
-  String get editService => 'Услугаті өзгерту';
+  String get editService => 'Қызметті өзгерту';
 
   @override
   String get response_to_order => '№ тапсырысына жауап';

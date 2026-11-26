@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:megaladon/presentation/widgets/text/title.dart';
 
 class HeaderAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HeaderAppBar(
@@ -19,9 +18,8 @@ class HeaderAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
 
   /// Заголовок как в макетах детальных экранов: 17 px, вес w600, цветом
-  /// основного текста и прижат влево. По умолчанию остаётся прежний
-  /// [TitleApp] — 25 px янтарным по центру, — чтобы не переверстать разом
-  /// все экраны, которые ещё не переделаны.
+  /// основного текста и прижат влево. По умолчанию — акцентный заголовок
+  /// по центру, см. [_ShrinkingTitle].
   final bool compactTitle;
 
   /// Кастомный виджет заголовка. Если задан — используется вместо [title]
@@ -83,7 +81,7 @@ class HeaderAppBar extends StatelessWidget implements PreferredSizeWidget {
                     color: theme.textTheme.bodyMedium?.color,
                   ),
                 )
-              : TitleApp(title ?? '')),
+              : _ShrinkingTitle(title ?? '')),
       actions: [
         if (onTrailing != null)
           GestureDetector(
@@ -94,6 +92,59 @@ class HeaderAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Акцентный заголовок шапки: 20 px янтарным по центру. Длинный текст
+/// (казахские названия экранов на треть длиннее русских) ужимается до
+/// 15 px, но остаётся в одну строку; что не влезло и так — многоточие.
+/// Раньше здесь стоял TitleApp на 25 px без ограничения строк, и вторая
+/// строка обрезалась высотой шапки.
+class _ShrinkingTitle extends StatelessWidget {
+  const _ShrinkingTitle(this.text);
+  final String text;
+
+  static const double _max = 20;
+  static const double _min = 15;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    final scaler = MediaQuery.textScalerOf(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var size = _max;
+        if (constraints.hasBoundedWidth) {
+          final painter = TextPainter(
+            text: TextSpan(
+              text: text,
+              style: TextStyle(fontSize: _max, fontWeight: FontWeight.w600),
+            ),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+            maxLines: 1,
+          )..layout();
+          if (painter.width > constraints.maxWidth) {
+            size = (_max * constraints.maxWidth / painter.width)
+                .clamp(_min, _max)
+                .toDouble();
+          }
+        }
+
+        return Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: size,
+            fontWeight: FontWeight.w600,
+            color: color,
+          ),
+        );
+      },
     );
   }
 }
