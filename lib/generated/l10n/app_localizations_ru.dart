@@ -341,9 +341,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get my_announcement => 'Мои объявления';
 
   @override
-  String get my_executor => 'Мои исполнители';
-
-  @override
   String get ads => 'Объявления';
 
   @override
@@ -474,9 +471,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get description2 => 'Описание: ';
-
-  @override
-  String get executorAddedToFavorites => 'Исполнитель добавлен в избранное';
 
   @override
   String get executorSuggestedPrice => 'Предложенная исполнителем цена: ';
@@ -899,9 +893,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kk => 'Казахский';
-
-  @override
-  String get add_to_Favorite => 'Добавить в избранное';
 
   @override
   String get creating_an_service => 'Создание услуги';
@@ -1765,10 +1756,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phoneSubscriptionHint => 'Номер откроется с подпиской исполнителя';
-}
 
   @override
   String get blockedByMeHint => 'Вы заблокировали этого пользователя';
 
   @override
   String get blockedMeHint => 'Пользователь ограничил связь с вами';
+}

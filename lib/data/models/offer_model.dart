@@ -38,7 +38,6 @@ class OfferModel {
       this.city,
       this.executor,
       this.executorId,
-      this.isFavorite = false,
       this.expiredAt});
   final int id;
 
@@ -47,9 +46,6 @@ class OfferModel {
   /// нужен именно этот, исполнительский. null — у автора нет профиля
   /// исполнителя или бэкенд старый.
   final int? executorId;
-
-  /// Автор уже в избранном у смотрящего.
-  final bool isFavorite;
 
   /// Число, а не готовая строка: форматирует представление.
   final double price;
@@ -85,7 +81,6 @@ class OfferModel {
   static OfferModel fromJsonMini(Map<String, dynamic> data) => OfferModel(
         id: data['id'] as int,
         executorId: data['executor_id'] as int?,
-        isFavorite: data['is_favorite'] == true,
         price: Parser.toDouble(data['price']),
         priceType: OfferPriceType.fromApi(data['price_type']),
         date: data['date'] as String,
@@ -102,7 +97,6 @@ class OfferModel {
   static OfferModel fromJsonFull(Map<String, dynamic> data) => OfferModel(
         id: data['id'] as int,
         executorId: data['executor_id'] as int?,
-        isFavorite: data['is_favorite'] == true,
         price: Parser.toDouble(data['price']),
         priceType: OfferPriceType.fromApi(data['price_type']),
         date: data['date'] as String,

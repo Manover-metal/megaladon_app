@@ -341,9 +341,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get my_announcement => 'My announcements';
 
   @override
-  String get my_executor => 'My executors';
-
-  @override
   String get ads => 'Ads';
 
   @override
@@ -474,9 +471,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get description2 => 'Description: ';
-
-  @override
-  String get executorAddedToFavorites => 'Executor added to favorites';
 
   @override
   String get executorSuggestedPrice => 'Executor\'s suggested price: ';
@@ -898,9 +892,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kk => 'Kazakh';
-
-  @override
-  String get add_to_Favorite => 'Add to favorite';
 
   @override
   String get creating_an_service => 'Creating a service';
@@ -1762,10 +1753,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get phoneSubscriptionHint =>
       'The number opens with an executor subscription';
-}
 
   @override
   String get blockedByMeHint => 'You have blocked this user';
 
   @override
   String get blockedMeHint => 'This user has restricted contact with you';
+}

@@ -42,8 +42,6 @@ import 'package:megaladon/logic/screens/advert/my/advert_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/auth/password_recovery/password_recovery_cubit.dart';
 import 'package:megaladon/logic/screens/chats/chat_cubit.dart';
 import 'package:megaladon/logic/screens/executors/details/executor_screen_details_cubit.dart';
-import 'package:megaladon/logic/screens/executors/favorite/add_favorite_cubit.dart';
-import 'package:megaladon/logic/screens/executors/my/executor_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/offers/details/offer_screen_details_cubit.dart';
 import 'package:megaladon/logic/screens/offers/list/offer_screen_main_cubit.dart';
 import 'package:megaladon/logic/screens/orders/badges/order_badges_cubit.dart';
@@ -162,8 +160,6 @@ class App extends StatelessWidget {
                   create: (context) => ServiceScreenMyCubit(authBloc)),
               BlocProvider<OrderScreenMainCubit>(
                   create: (context) => OrderScreenMainCubit()),
-              BlocProvider<ExecutorScreenMyCubit>(
-                  create: (context) => ExecutorScreenMyCubit(authBloc)),
               // lazy: false — cubit подписывается на authBloc.stream в
               // конструкторе, и только эта подписка запускает загрузку
               // профиля по AuthLoginState. Пока провайдер был ленивым, у
@@ -230,8 +226,6 @@ class App extends StatelessWidget {
                   create: (context) => ReviewCubit(ReviewRepository())),
               BlocProvider<OrderDeleteCubit>(
                   create: (context) => OrderDeleteCubit()),
-              BlocProvider<AddFavoriteCubit>(
-                  create: (context) => AddFavoriteCubit()),
               BlocProvider<RateStoreCubit>(
                   create: (context) => RateStoreCubit()),
               BlocProvider<AdvertDeleteCubit>(

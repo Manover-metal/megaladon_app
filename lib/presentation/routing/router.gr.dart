@@ -224,12 +224,6 @@ class _$AppRouter extends RootStackRouter {
         ),
       );
     },
-    ListMyExecutorsRoute.name: (routeData) {
-      return MaterialPageX<dynamic>(
-        routeData: routeData,
-        child: const ListMyExecutorsScreen(),
-      );
-    },
     DetailsExecutorRoute.name: (routeData) {
       final args = routeData.argsAs<DetailsExecutorRouteArgs>();
       return MaterialPageX<dynamic>(
@@ -441,12 +435,6 @@ class _$AppRouter extends RootStackRouter {
                   DetailsOrderRoute.name,
                   path: 'details-order-screen',
                   parent: OrderRouter.name,
-                ),
-                RouteConfig(
-                  ListMyExecutorsRoute.name,
-                  path: 'list-my-executors-screen',
-                  parent: OrderRouter.name,
-                  guards: [authGuard],
                 ),
                 RouteConfig(
                   DetailsExecutorRoute.name,
@@ -1234,18 +1222,6 @@ class DetailsOrderRouteArgs {
   String toString() {
     return 'DetailsOrderRouteArgs{orderId: $orderId, key: $key}';
   }
-}
-
-/// generated route for
-/// [ListMyExecutorsScreen]
-class ListMyExecutorsRoute extends PageRouteInfo<void> {
-  const ListMyExecutorsRoute()
-      : super(
-          ListMyExecutorsRoute.name,
-          path: 'list-my-executors-screen',
-        );
-
-  static const String name = 'ListMyExecutorsRoute';
 }
 
 /// generated route for

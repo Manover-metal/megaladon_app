@@ -95,17 +95,6 @@ class DrawerApp extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            DrawerRouteTile(
-                              icon: Icons.people_outline,
-                              text: l10n.my_executor,
-                              activeRouteName: ListMyExecutorsRoute.name,
-                              page: const InitialRouter(
-                                children: [
-                                  OrderRouter(
-                                      children: [ListMyExecutorsRoute()])
-                                ],
-                              ),
-                            ),
                             // Счётчик берём из ChatCubit: он опрашивает
                             // список чатов и вне их экрана, поэтому бейдж
                             // здесь не устаревает.

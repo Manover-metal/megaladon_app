@@ -6,8 +6,6 @@ import 'package:megaladon/data/models/executor_model.dart';
 import 'package:megaladon/data/models/offer_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/chats/chat_cubit.dart';
-import 'package:megaladon/logic/screens/executors/favorite/add_favorite_cubit.dart';
-import 'package:megaladon/logic/screens/executors/my/executor_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/offers/details/offer_screen_details_cubit.dart';
 import 'package:megaladon/logic/screens/orders/details/order_screen_details_cubit.dart';
 import 'package:megaladon/logic/screens/profile/profile_screen_cubit.dart';
@@ -74,31 +72,9 @@ class _DetailsOfferScreenState extends State<DetailsOfferScreen> {
     }
   }
 
-  /// Добавили в избранное на этом экране. Отклик заново не грузим (экран
-  /// мигнул бы загрузкой), поэтому отметку держим здесь.
-  bool _favoriteAdded = false;
-
-  void _listenFavorite(BuildContext context, AddFavoriteState state) {
-    if (state is AddFavoriteSuccess) {
-      setState(() => _favoriteAdded = true);
-      context.read<ExecutorScreenMyCubit>().fetch();
-      CustomSnackBar.success(
-        Text(AppLocalizations.of(context)!.executorAddedToFavorites),
-      ).view(context);
-    } else if (state is AddFavoriteError) {
-      CustomSnackBar.error(
-        Text(
-          state.error.messages.isNotEmpty
-              ? state.error.messages.first
-              : AppLocalizations.of(context)!.unknown_error,
-        ),
-      ).view(context);
-    }
-  }
-
   /// Исполнитель открыл собственный отклик — с карточки заказа, кнопкой
   /// «Посмотреть предложение». Смотрит только для чтения: назначать себя,
-  /// писать себе и добавлять себя в избранное незачем, а изменить отклик
+  /// писать себе незачем, а изменить отклик
   /// нельзя вовсе. В отклике автор приходит через UserPresenter::short(),
   /// так что сравниваем с id пользователя.
   bool _isOwn(OfferModel offer) {
@@ -106,68 +82,43 @@ class _DetailsOfferScreenState extends State<DetailsOfferScreen> {
     return me != null && offer.executor?.id == me;
   }
 
-  /// [executorId] — id исполнителя (OfferModel.executorId), не пользователя:
-  /// бэкенд проверяет его по таблице исполнителей.
-  Null Function() _addToFavorite(int executorId) => () {
-        context.read<AddFavoriteCubit>().add(
-              orderId: widget.orderId,
-              executorId: executorId,
-            );
-      };
-
   @override
   Widget build(BuildContext context) =>
-      BlocListener<AddFavoriteCubit, AddFavoriteState>(
-        listener: _listenFavorite,
-        child: BlocListener<OrderScreenDetailsCubit, OrderScreenDetailsState>(
-          listener: _listenOrder,
-          child: Scaffold(
-            appBar: HeaderAppBar(
-              isBack: true,
-              compactTitle: true,
-              title: AppLocalizations.of(context)!.artists_suggestion,
-            ),
-            body: BlocBuilder<OfferScreenDetailsCubit, OfferScreenDetailsState>(
-              builder: (context, state) {
-                if (state is OfferScreenDetailsLoader) {
-                  return const Loader(padding: 10);
-                }
-                if (state is OfferScreenDetailsError) {
-                  return ErrorMessage(error: state.error);
-                }
-                if (state is OfferScreenDetailsSuccess) {
-                  final offer = state.offer;
-                  final executorId = offer.executorId;
-                  final isFavorite = offer.isFavorite || _favoriteAdded;
-
-                  return _OfferBody(
-                    offer: offer,
-                    gap: _sectionGap,
-                    isFavorite: isFavorite,
-                    onFavorite:
-                        executorId != null && !_isOwn(offer) && !isFavorite
-                            ? _addToFavorite(executorId)
-                            : null,
-                  );
-                }
+      BlocListener<OrderScreenDetailsCubit, OrderScreenDetailsState>(
+        listener: _listenOrder,
+        child: Scaffold(
+          appBar: HeaderAppBar(
+            isBack: true,
+            compactTitle: true,
+            title: AppLocalizations.of(context)!.artists_suggestion,
+          ),
+          body: BlocBuilder<OfferScreenDetailsCubit, OfferScreenDetailsState>(
+            builder: (context, state) {
+              if (state is OfferScreenDetailsLoader) {
+                return const Loader(padding: 10);
+              }
+              if (state is OfferScreenDetailsError) {
+                return ErrorMessage(error: state.error);
+              }
+              if (state is OfferScreenDetailsSuccess) {
+                return _OfferBody(offer: state.offer, gap: _sectionGap);
+              }
+              return const SizedBox.shrink();
+            },
+          ),
+          bottomNavigationBar:
+              BlocBuilder<OfferScreenDetailsCubit, OfferScreenDetailsState>(
+            builder: (context, state) {
+              if (state is! OfferScreenDetailsSuccess || _isOwn(state.offer)) {
                 return const SizedBox.shrink();
-              },
-            ),
-            bottomNavigationBar:
-                BlocBuilder<OfferScreenDetailsCubit, OfferScreenDetailsState>(
-              builder: (context, state) {
-                if (state is! OfferScreenDetailsSuccess ||
-                    _isOwn(state.offer)) {
-                  return const SizedBox.shrink();
-                }
+              }
 
-                return _DecisionBar(
-                  offer: state.offer,
-                  onAccept: _acceptOffer,
-                  onChat: _toChat,
-                );
-              },
-            ),
+              return _DecisionBar(
+                offer: state.offer,
+                onAccept: _acceptOffer,
+                onChat: _toChat,
+              );
+            },
           ),
         ),
       );
@@ -178,16 +129,9 @@ class _DetailsOfferScreenState extends State<DetailsOfferScreen> {
 /// где подпись «Предложенная исполнителем цена:» весила столько же, сколько
 /// само число.
 class _OfferBody extends StatelessWidget {
-  const _OfferBody({
-    required this.offer,
-    required this.gap,
-    required this.isFavorite,
-    required this.onFavorite,
-  });
+  const _OfferBody({required this.offer, required this.gap});
   final OfferModel offer;
   final double gap;
-  final bool isFavorite;
-  final VoidCallback? onFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -251,11 +195,7 @@ class _OfferBody extends StatelessWidget {
           ),
           if (executor != null) ...[
             SizedBox(height: gap),
-            _AuthorCard(
-              executor: executor,
-              isFavorite: isFavorite,
-              onFavorite: onFavorite,
-            ),
+            _AuthorCard(executor: executor),
           ],
           if (offer.comment != null && offer.comment!.isNotEmpty) ...[
             SizedBox(height: gap),
@@ -323,19 +263,8 @@ class _OfferBody extends StatelessWidget {
 /// Кто предложил. «Добавить в избранное» было текстовой кнопкой по центру —
 /// стало действием с иконкой прямо в карточке автора.
 class _AuthorCard extends StatelessWidget {
-  const _AuthorCard({
-    required this.executor,
-    required this.isFavorite,
-    required this.onFavorite,
-  });
+  const _AuthorCard({required this.executor});
   final ExecutorModel executor;
-
-  /// Уже в избранном: сердечко закрашено и не нажимается.
-  final bool isFavorite;
-
-  /// null и не [isFavorite] — сердечка нет (свой отклик, нет профиля
-  /// исполнителя).
-  final VoidCallback? onFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -385,15 +314,6 @@ class _AuthorCard extends StatelessWidget {
               ),
             ),
           ),
-          if (!executor.isDeleted && (onFavorite != null || isFavorite))
-            IconButton(
-              onPressed: isFavorite ? null : onFavorite,
-              tooltip: isFavorite ? null : l10n.add_to_Favorite,
-              icon: Icon(
-                isFavorite ? Icons.favorite : Icons.favorite_border,
-                color: scheme.primary,
-              ),
-            ),
         ],
       ),
     );

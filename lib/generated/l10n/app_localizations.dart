@@ -742,12 +742,6 @@ abstract class AppLocalizations {
   /// **'My announcements'**
   String get my_announcement;
 
-  /// No description provided for @my_executor.
-  ///
-  /// In en, this message translates to:
-  /// **'My executors'**
-  String get my_executor;
-
   /// No description provided for @ads.
   ///
   /// In en, this message translates to:
@@ -1005,12 +999,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Description: '**
   String get description2;
-
-  /// No description provided for @executorAddedToFavorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Executor added to favorites'**
-  String get executorAddedToFavorites;
 
   /// No description provided for @executorSuggestedPrice.
   ///
@@ -1797,12 +1785,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kazakh'**
   String get kk;
-
-  /// No description provided for @add_to_Favorite.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to favorite'**
-  String get add_to_Favorite;
 
   /// No description provided for @creating_an_service.
   ///
@@ -3279,12 +3261,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The number opens with an executor subscription'**
   String get phoneSubscriptionHint;
-}
-
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
-
 
   /// No description provided for @blockedByMeHint.
   ///
@@ -3297,11 +3273,6 @@ class _AppLocalizationsDelegate
   /// In en, this message translates to:
   /// **'This user has restricted contact with you'**
   String get blockedMeHint;
-  bool isSupported(Locale locale) =>
-      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
-
-  @override
-  bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
   @override
   Future<AppLocalizations> load(Locale locale) {
@@ -3310,11 +3281,22 @@ class _AppLocalizationsDelegate
 
   @override
 
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+  bool isSupported(Locale locale) =>
+      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
     case 'kk':
       return AppLocalizationsKk();
     case 'ru':

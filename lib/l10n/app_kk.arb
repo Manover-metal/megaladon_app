@@ -131,7 +131,6 @@
   "ask_a_question_in_the_chat": "Чатта сұрақ қою",
   "chat_companion_deleted": "Пайдаланушы аккаунтын жойған",
   "my_announcement": "Менің хабарландыруларым",
-  "my_executor": "Менің орындаушыларым",
   "ads": "Хабарландырулар",
   "marketplace": "Сауда алаңы",
   "artist_registration": "Орындаушыны тіркеу",
@@ -182,7 +181,6 @@
   "createChat": "Чат жасау",
   "location2": "Қала: ",
   "description2": "Сипаттамасы: ",
-  "executorAddedToFavorites": "Орындаушы таңдаулыларға қосылды",
   "executorSuggestedPrice": "Орындаушы ұсынған баға: ",
   "executionDate": "Орындау күні: ",
   "cityName": "қ. {name}",
@@ -370,7 +368,6 @@
   "en": "Ағылшын",
   "ru": "Орыс",
   "kk": "Қазақ",
-  "add_to_Favorite": "Добавить в избранное",
   "period": "Кезең",
   "months_count": "{count, plural, one{{count} ай} other{{count} ай}}",
   "@months_count": {

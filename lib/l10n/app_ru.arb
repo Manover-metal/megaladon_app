@@ -131,7 +131,6 @@
   "ask_a_question_in_the_chat": "Задать вопрос в чате",
   "chat_companion_deleted": "Пользователь удалил аккаунт",
   "my_announcement": "Мои объявления",
-  "my_executor": "Мои исполнители",
   "ads": "Объявления",
   "marketplace": "Торговая площадка",
   "artist_registration": "Регистрация исполнителя",
@@ -182,7 +181,6 @@
   "createChat": "Создать чат",
   "location2": "Город: ",
   "description2": "Описание: ",
-  "executorAddedToFavorites": "Исполнитель добавлен в избранное",
   "executorSuggestedPrice": "Предложенная исполнителем цена: ",
   "executionDate": "Дата исполнения: ",
   "cityName": "г. {name}",
@@ -370,7 +368,6 @@
   "en": "Английский",
   "ru": "Русский",
   "kk": "Казахский",
-  "add_to_Favorite": "Добавить в избранное",
   "period": "Период",
   "months_count": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}",
   "@months_count": {

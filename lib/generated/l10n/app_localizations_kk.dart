@@ -341,9 +341,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get my_announcement => 'Менің хабарландыруларым';
 
   @override
-  String get my_executor => 'Менің орындаушыларым';
-
-  @override
   String get ads => 'Хабарландырулар';
 
   @override
@@ -474,9 +471,6 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get description2 => 'Сипаттамасы: ';
-
-  @override
-  String get executorAddedToFavorites => 'Орындаушы таңдаулыларға қосылды';
 
   @override
   String get executorSuggestedPrice => 'Орындаушы ұсынған баға: ';
@@ -899,9 +893,6 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kk => 'Қазақ';
-
-  @override
-  String get add_to_Favorite => 'Добавить в избранное';
 
   @override
   String get creating_an_service => 'Қызметті құру';
@@ -1762,10 +1753,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get phoneSubscriptionHint => 'Нөмір орындаушы жазылымымен ашылады';
-}
 
   @override
   String get blockedByMeHint => 'Сіз бұл пайдаланушыны бұғаттадыңыз';
 
   @override
   String get blockedMeHint => 'Пайдаланушы сізбен байланысты шектеді';
+}
