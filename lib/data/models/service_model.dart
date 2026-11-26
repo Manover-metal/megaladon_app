@@ -7,13 +7,15 @@ import 'package:megaladon/data/models/dictionary/moderation_status.dart';
 import 'package:megaladon/data/models/user_model.dart';
 
 /// Услуга исполнителя или магазина: `/services`.
+///
+/// Категорий несколько; [categoryNames] — подпись для карточки и деталки.
 class ServiceModel extends Equatable {
   const ServiceModel(
       {required this.id,
       required this.title,
       required this.description,
       this.price,
-      this.category,
+      this.categories = const [],
       this.additionalPhone,
       this.city,
       this.media = const [],
@@ -28,9 +30,9 @@ class ServiceModel extends Equatable {
       description: (data['description'] as String?) ?? '',
       price: data['price'] != null ? Parser.toInt(data['price']) : null,
       media: data['media'] != null ? FileModel.listFromJson(data['media']) : [],
-      category: data['category'] != null
-          ? CategoryModel.fromJson(data['category'] as Map<String, dynamic>)
-          : null,
+      categories: data['categories'] is List
+          ? CategoryModel.listFromJson(data['categories'] as List<dynamic>)
+          : const [],
       city: data['city'] != null
           ? CityModel.fromJson(data['city'] as Map<String, dynamic>)
           : null,
@@ -46,7 +48,9 @@ class ServiceModel extends Equatable {
   final String title;
   final String description;
   final int? price;
-  final CategoryModel? category;
+
+  /// Конечные категории из дерева услуг, от одной.
+  final List<CategoryModel> categories;
   final CityModel? city;
   final String? additionalPhone;
   final List<FileModel> media;
@@ -56,6 +60,8 @@ class ServiceModel extends Equatable {
   final String? createdAt;
   final ModerationStatus status;
   final String? rejectReason;
+
+  String get categoryNames => categories.map((c) => c.name).join(', ');
 
   /// Цена с разделителями разрядов; `null`, если цену не указали.
   String? get priceFormatted =>
@@ -72,7 +78,7 @@ class ServiceModel extends Equatable {
         title,
         description,
         price,
-        category,
+        categories,
         additionalPhone,
         media,
         createdAt,

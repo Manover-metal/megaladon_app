@@ -12,6 +12,7 @@ import 'package:megaladon/logic/screens/orders/my/order_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.dart';
 import 'package:megaladon/logic/screens/service/my/service_screen_my_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
+import 'package:megaladon/presentation/widgets/auth/auth_scaffold.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
@@ -33,7 +34,7 @@ class CreateServiceScreen extends StatefulWidget {
 }
 
 class _CreateServiceScreenState extends State<CreateServiceScreen> {
-  late CategoryPickerController _categoryController;
+  late CategoryMultiPickerController _categoriesController;
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
   late CityPickerController _cityController;
@@ -57,7 +58,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
         title: _titleController.value.text,
         description: _descriptionController.value.text,
         price: _priceController.number,
-        category: _categoryController.value,
+        categories: _categoriesController.value,
         city: _cityController.value,
         phone: _phoneController.value.text,
         media: _imageController.value);
@@ -100,7 +101,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
 
   @override
   void initState() {
-    _categoryController = CategoryPickerController();
+    _categoriesController = CategoryMultiPickerController();
     _titleController = TextEditingController();
     _cityController = CityPickerController();
     _priceController = PriceEditingController();
@@ -112,7 +113,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
 
   @override
   void dispose() {
-    _categoryController.dispose();
+    _categoriesController.dispose();
     _titleController.dispose();
     _cityController.dispose();
     _priceController.dispose();
@@ -146,14 +147,20 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
                                 errorText: state.title.displayError
                                     ?.localize(AppLocalizations.of(context)!),
                               ),
-                              CategoryPicker(
-                                  kind: CategoryKind.service,
-                                  label: AppLocalizations.of(context)!
-                                      .select_a_category,
-                                  controller: _categoryController,
-                                  errorText: state.category.displayError
-                                      ?.localize(
-                                          AppLocalizations.of(context)!)),
+                              AuthFieldGroup(
+                                title: AppLocalizations.of(context)!
+                                    .serviceCategories,
+                                children: [
+                                  CategoryMultiPicker(
+                                      kind: CategoryKind.service,
+                                      label: AppLocalizations.of(context)!
+                                          .serviceCategories,
+                                      controller: _categoriesController,
+                                      errorText: state.categories.displayError
+                                          ?.localize(
+                                              AppLocalizations.of(context)!)),
+                                ],
+                              ),
                               CityPicker(
                                   label:
                                       AppLocalizations.of(context)!.choose_city,

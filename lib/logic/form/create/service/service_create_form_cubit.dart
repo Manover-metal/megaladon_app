@@ -8,7 +8,7 @@ import 'package:megaladon/data/models/dictionary/city_model.dart';
 import 'package:megaladon/data/models/enum_form_state.dart';
 import 'package:megaladon/data/models/error_model.dart';
 import 'package:megaladon/data/models/form/description.dart';
-import 'package:megaladon/data/models/form/dictionary/advert_category.dart';
+import 'package:megaladon/data/models/form/dictionary/categories.dart';
 import 'package:megaladon/data/models/form/dictionary/city.dart';
 import 'package:megaladon/data/models/form/phone.dart';
 import 'package:megaladon/data/models/form/price.dart';
@@ -31,7 +31,7 @@ class ServiceCreateFormCubit extends Cubit<ServiceCreateFormState> {
     required String description,
     required int? price,
     required CityModel? city,
-    required CategoryModel? category,
+    required List<CategoryModel> categories,
     required String phone,
     required List<PlatformFile> media,
   }) {
@@ -39,14 +39,14 @@ class ServiceCreateFormCubit extends Cubit<ServiceCreateFormState> {
     var priceForm = PriceFormModel.dirty(price, false);
     var descriptionForm = DescriptionFormModel.dirty(description);
     var cityForm = CityFormModel.dirty(city?.id);
-    var categoryForm = AdvertCategoryFormModel.dirty(category?.id);
+    var categoriesForm = CategoriesFormModel.dirty(categories);
     var phoneForm = PhoneFormModel.dirty(phone, false);
 
     final status = Formz.validate([
       titleForm,
       descriptionForm,
       cityForm,
-      categoryForm,
+      categoriesForm,
       priceForm,
       phoneForm
     ]);
@@ -57,7 +57,7 @@ class ServiceCreateFormCubit extends Cubit<ServiceCreateFormState> {
         status: status,
         countTry: state.countTry + 1,
         city: cityForm,
-        category: categoryForm,
+        categories: categoriesForm,
         price: priceForm,
         phone: phoneForm,
         media: media);
@@ -82,7 +82,7 @@ class ServiceCreateFormCubit extends Cubit<ServiceCreateFormState> {
             title: state.title.value,
             description: state.description.value,
             price: state.price.value,
-            categoryId: state.category.value!,
+            categoryIds: state.categories.value.map((c) => c.id).toList(),
             cityId: state.city.value!,
             additionalPhone: state.phone.value,
             media: files))

@@ -733,5 +733,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "serviceCategories": "Қызмет санаттары",
+  "form_error_categories_empty": "Кем дегенде бір санат таңдаңыз"
 }

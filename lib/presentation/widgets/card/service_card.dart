@@ -41,8 +41,6 @@ class ServiceCard extends StatelessWidget {
     final media = service.media.where((file) => file.active).toList();
 
     final meta = [
-      if (service.category != null && service.category!.name.isNotEmpty)
-        service.category!.name,
       if (service.city != null) service.city!.name,
       if (service.createdAt != null) service.createdAt!,
     ];
@@ -96,6 +94,19 @@ class ServiceCard extends StatelessWidget {
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: scheme.primary,
+                          ),
+                        ),
+                      ],
+                      if (service.categories.isNotEmpty) ...[
+                        const SizedBox(height: 5),
+                        // Несколько категорий — одной строкой, лишнее в многоточие.
+                        Text(
+                          service.categoryNames,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: scheme.secondary,
                           ),
                         ),
                       ],

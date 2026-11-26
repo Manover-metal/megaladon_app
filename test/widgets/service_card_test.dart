@@ -6,11 +6,16 @@ import 'package:megaladon/data/models/service_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/widgets/card/service_card.dart';
 
-ServiceModel _service({int? price}) => ServiceModel.fromJson({
+ServiceModel _service({int? price, List<String> categories = const []}) =>
+    ServiceModel.fromJson({
       'id': 1,
       'title': 'Токарные работы',
       'description': 'Описание',
       'price': price,
+      'categories': [
+        for (var i = 0; i < categories.length; i++)
+          {'id': i + 1, 'name': categories[i]},
+      ],
     });
 
 // ServiceCard зовёт AppLocalizations.of(context)! — без делегатов упадёт
@@ -48,5 +53,13 @@ void main() {
     final source = File('lib/presentation/widgets/card/service_card.dart')
         .readAsStringSync();
     expect(source, isNot(contains('ad_card.dart')));
+  });
+
+  testWidgets('две категории — в одной строке с многоточием', (tester) async {
+    await _pumpCard(tester, _service(categories: ['Лазерная резка', 'Гибка']));
+    final text = tester.widget<Text>(find.text('Лазерная резка, Гибка'));
+    expect(text.maxLines, 1);
+    expect(text.overflow, TextOverflow.ellipsis);
+    expect(tester.takeException(), isNull);
   });
 }

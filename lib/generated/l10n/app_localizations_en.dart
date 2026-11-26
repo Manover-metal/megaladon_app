@@ -1747,3 +1747,9 @@ class AppLocalizationsEn extends AppLocalizations {
     return 'then $price';
   }
 }
+
+  @override
+  String get serviceCategories => 'Service categories';
+
+  @override
+  String get form_error_categories_empty => 'Select at least one category';

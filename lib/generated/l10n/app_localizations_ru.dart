@@ -1751,3 +1751,9 @@ class AppLocalizationsRu extends AppLocalizations {
     return 'затем $price';
   }
 }
+
+  @override
+  String get serviceCategories => 'Категории услуг';
+
+  @override
+  String get form_error_categories_empty => 'Выберите хотя бы одну категорию';

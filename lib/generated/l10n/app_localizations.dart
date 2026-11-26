@@ -3255,6 +3255,18 @@ class _AppLocalizationsDelegate
     extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
+
+  /// No description provided for @serviceCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get serviceCategories;
+
+  /// No description provided for @form_error_categories_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one category'**
+  String get form_error_categories_empty;
   @override
   Future<AppLocalizations> load(Locale locale) {
     return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));

@@ -1748,3 +1748,9 @@ class AppLocalizationsKk extends AppLocalizations {
     return 'содан кейін $price';
   }
 }
+
+  @override
+  String get serviceCategories => 'Қызмет санаттары';
+
+  @override
+  String get form_error_categories_empty => 'Кем дегенде бір санат таңдаңыз';

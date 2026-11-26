@@ -1210,5 +1210,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "serviceCategories": "Service categories",
+  "form_error_categories_empty": "Select at least one category"
 }

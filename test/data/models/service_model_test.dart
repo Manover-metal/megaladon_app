@@ -13,10 +13,20 @@ void main() {
     expect(ServiceModel.fromJson(_json({})).priceFormatted, isNull);
   });
 
-  test('без категории, города и медиа модель собирается', () {
+  test('категории парсятся списком', () {
+    final s = ServiceModel.fromJson(_json({
+      'categories': [
+        {'id': 1, 'name': 'Лазерная резка'},
+        {'id': 2, 'name': 'Гибка'},
+      ],
+    }));
+    expect(s.categories.map((c) => c.name), ['Лазерная резка', 'Гибка']);
+  });
+
+  test('без категорий, города и медиа модель собирается', () {
     final s = ServiceModel.fromJson(
-        _json({'status': 1, 'category': null, 'media': null}));
-    expect(s.category, isNull);
+        _json({'status': 1, 'categories': null, 'media': null}));
+    expect(s.categories, isEmpty);
     expect(s.media, isEmpty);
     expect(s.status, ModerationStatus.moderate);
   });

@@ -19,13 +19,16 @@ void main() {
   final city = CityModel(id: 1, name: 'Алматы');
   final category = CategoryModel(id: 2, name: 'Токарные работы');
 
-  bool checkCreate({required int? price, String title = 'Токарные работы'}) =>
+  bool checkCreate(
+          {required int? price,
+          String title = 'Токарные работы',
+          List<CategoryModel>? categories}) =>
       ServiceCreateFormCubit(AuthBloc()).checkCreate(
         title: title,
         description: 'Описание',
         price: price,
         city: city,
-        category: category,
+        categories: categories ?? [category],
         phone: '',
         media: const [],
       );
@@ -36,7 +39,7 @@ void main() {
         description: 'Описание',
         price: price,
         city: city,
-        category: category,
+        categories: [category],
         phone: '',
         media: const [],
       );
@@ -51,6 +54,16 @@ void main() {
 
   test('остальные поля остаются обязательными', () {
     expect(checkCreate(price: null, title: ''), isFalse);
+  });
+
+  test('без категорий услуга не проходит, с двумя — проходит', () {
+    expect(checkCreate(price: null, categories: const []), isFalse);
+    expect(
+        checkCreate(price: null, categories: [
+          category,
+          CategoryModel(id: 3, name: 'Гибка'),
+        ]),
+        isTrue);
   });
 
   test('редактирование услуги проходит без цены', () {

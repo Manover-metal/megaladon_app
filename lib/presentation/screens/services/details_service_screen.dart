@@ -362,8 +362,8 @@ class _SummaryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     final rows = <List<String>>[
-      if (service.category != null && service.category!.name.isNotEmpty)
-        [l10n.category, service.category!.name],
+      if (service.categories.isNotEmpty)
+        [l10n.serviceCategories, service.categoryNames],
       if (service.city != null) [l10n.city, service.city!.name],
       if (service.createdAt != null) [l10n.publishedLabel, service.createdAt!],
     ];

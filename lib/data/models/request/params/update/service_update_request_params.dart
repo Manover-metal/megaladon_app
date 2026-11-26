@@ -4,7 +4,7 @@ class ServiceUpdateRequestParams {
   ServiceUpdateRequestParams({
     required this.title,
     required this.description,
-    required this.categoryId,
+    required this.categoryIds,
     required this.cityId,
     required this.additionalPhone,
     this.price,
@@ -13,7 +13,7 @@ class ServiceUpdateRequestParams {
   final String title;
   final String description;
   final int? price;
-  final int categoryId;
+  final List<int> categoryIds;
   final int cityId;
   final String additionalPhone;
   final List<MultipartFile> media;
@@ -23,10 +23,12 @@ class ServiceUpdateRequestParams {
       'title': title,
       'description': description,
       'price': price,
-      'category_id': categoryId,
       'city_id': cityId,
       'additional_phone': additionalPhone,
     });
+    for (final id in categoryIds) {
+      data.fields.add(MapEntry('category_ids[]', '$id'));
+    }
     for (final element in media) {
       data.files.add(MapEntry('files[]', element));
     }
