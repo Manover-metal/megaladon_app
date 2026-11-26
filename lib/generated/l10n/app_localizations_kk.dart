@@ -1747,10 +1747,19 @@ class AppLocalizationsKk extends AppLocalizations {
   String subscriptionThen(String price) {
     return 'содан кейін $price';
   }
-}
 
   @override
   String get serviceCategories => 'Қызмет санаттары';
 
   @override
   String get form_error_categories_empty => 'Кем дегенде бір санат таңдаңыз';
+
+  @override
+  String get phoneLabel => 'Телефон';
+
+  @override
+  String get phoneSignInHint => 'Нөмірді көру үшін кіріңіз';
+
+  @override
+  String get phoneSubscriptionHint => 'Нөмір орындаушы жазылымымен ашылады';
+}

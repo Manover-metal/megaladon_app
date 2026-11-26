@@ -735,5 +735,8 @@
     }
   },
   "serviceCategories": "Қызмет санаттары",
-  "form_error_categories_empty": "Кем дегенде бір санат таңдаңыз"
+  "form_error_categories_empty": "Кем дегенде бір санат таңдаңыз",
+  "phoneLabel": "Телефон",
+  "phoneSignInHint": "Нөмірді көру үшін кіріңіз",
+  "phoneSubscriptionHint": "Нөмір орындаушы жазылымымен ашылады"
 }

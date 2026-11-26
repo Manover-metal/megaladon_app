@@ -22,7 +22,9 @@ import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/rating/rating_stars.dart';
 import 'package:megaladon/presentation/widgets/section/content_section.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
-import 'package:megaladon/presentation/widgets/tiles/contact_tile.dart';
+import 'package:megaladon/presentation/widgets/contact/contact_link.dart';
+import 'package:megaladon/core/utils/phone_format.dart';
+import 'package:megaladon/data/models/contact_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class DetailsStoreScreen extends StatefulWidget {
@@ -132,30 +134,9 @@ class _StoreBody extends StatelessWidget {
         children: [
           _Header(store: store),
           SizedBox(height: gap),
-          _FactsCard(store: store),
-          SizedBox(height: gap),
-          ContentSection(
-            title: l10n.contacts,
-            padding: EdgeInsets.zero,
-            boxed: contacts.isNotEmpty,
-            child: contacts.isEmpty
-                ? _Hint(l10n.no_contacts_yet)
-                : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 13),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < contacts.length; i++) ...[
-                          if (i > 0)
-                            Container(
-                              height: 1,
-                              color: Theme.of(context).colorScheme.onTertiary,
-                            ),
-                          ContactTile(contact: contacts[i]),
-                        ],
-                      ],
-                    ),
-                  ),
-          ),
+          // Контакты — строками в той же сводке, что адрес и БИН, без
+          // отдельного списка с шевронами.
+          _FactsCard(store: store, contacts: contacts),
           SizedBox(height: gap),
           ContentSection(
             title: store.prices.isEmpty
@@ -269,8 +250,9 @@ class _Header extends StatelessWidget {
 /// строку на две равные половины, и длинный адрес переносился справа, пока
 /// слева оставалось пусто.
 class _FactsCard extends StatelessWidget {
-  const _FactsCard({required this.store});
+  const _FactsCard({required this.store, required this.contacts});
   final StoreModel store;
+  final List<ContactModel> contacts;
 
   @override
   Widget build(BuildContext context) {
@@ -278,45 +260,51 @@ class _FactsCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    final rows = <List<String>>[
-      if (store.fullAddress.isNotEmpty) [l10n.addressLabel, store.fullAddress],
-      if (store.city != null) [l10n.city, store.city!.name],
+    final facts = <FactRow>[
+      if (store.fullAddress.isNotEmpty)
+        FactRow(label: l10n.addressLabel, child: FactText(store.fullAddress)),
+      if (store.city != null)
+        FactRow(label: l10n.city, child: FactText(store.city!.name)),
       if (store.type != null && store.type!.name.isNotEmpty)
-        [l10n.typeLabel, store.type!.name],
+        FactRow(label: l10n.typeLabel, child: FactText(store.type!.name)),
       if (store.bin != null && store.bin!.isNotEmpty)
-        [l10n.binLabel, store.bin!],
+        FactRow(label: l10n.binLabel, child: FactText(store.bin!)),
+    ];
+    final contactRows = <FactRow>[
+      for (final c in contacts)
+        FactRow(
+          label: (c.contactName != null && c.contactName!.isNotEmpty)
+              ? c.contactName!
+              : c.type.localize(l10n),
+          child: ContactLink(
+            icon: contactIcon(c.type),
+            text:
+                c.type == ContactType.phone || c.type == ContactType.home_phone
+                    ? PhoneFormat.pretty(c.value)
+                    : c.value,
+            uri: contactUri(c),
+          ),
+        ),
     ];
 
-    if (rows.isEmpty) return const SizedBox.shrink();
+    if (facts.isEmpty && contactRows.isEmpty) return const SizedBox.shrink();
 
     return CardBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) const SizedBox(height: 9),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 92,
-                  child: Text(
-                    rows[i].first,
-                    style: TextStyle(fontSize: 13, color: scheme.secondary),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    rows[i].last,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: theme.textTheme.bodyMedium?.color,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          for (var i = 0; i < facts.length; i++) ...[
+            if (i > 0) const SizedBox(height: 5),
+            facts[i],
+          ],
+          if (facts.isNotEmpty && contactRows.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Container(height: 1, color: scheme.onTertiary),
+            const SizedBox(height: 6),
+          ],
+          for (var i = 0; i < contactRows.length; i++) ...[
+            if (i > 0) const SizedBox(height: 5),
+            contactRows[i],
           ],
         ],
       ),

@@ -1750,10 +1750,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String subscriptionThen(String price) {
     return 'затем $price';
   }
-}
 
   @override
   String get serviceCategories => 'Категории услуг';
 
   @override
   String get form_error_categories_empty => 'Выберите хотя бы одну категорию';
+
+  @override
+  String get phoneLabel => 'Телефон';
+
+  @override
+  String get phoneSignInHint => 'Войдите, чтобы увидеть номер';
+
+  @override
+  String get phoneSubscriptionHint => 'Номер откроется с подпиской исполнителя';
+}

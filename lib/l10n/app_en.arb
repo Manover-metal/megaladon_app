@@ -1212,5 +1212,8 @@
     }
   },
   "serviceCategories": "Service categories",
-  "form_error_categories_empty": "Select at least one category"
+  "form_error_categories_empty": "Select at least one category",
+  "phoneLabel": "Phone",
+  "phoneSignInHint": "Sign in to see the number",
+  "phoneSubscriptionHint": "The number opens with an executor subscription"
 }

@@ -1746,10 +1746,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String subscriptionThen(String price) {
     return 'then $price';
   }
-}
 
   @override
   String get serviceCategories => 'Service categories';
 
   @override
   String get form_error_categories_empty => 'Select at least one category';
+
+  @override
+  String get phoneLabel => 'Phone';
+
+  @override
+  String get phoneSignInHint => 'Sign in to see the number';
+
+  @override
+  String get phoneSubscriptionHint =>
+      'The number opens with an executor subscription';
+}

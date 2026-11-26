@@ -3249,12 +3249,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'then {price}'**
   String subscriptionThen(String price);
-}
-
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
-
 
   /// No description provided for @serviceCategories.
   ///
@@ -3273,6 +3267,30 @@ class _AppLocalizationsDelegate
   }
 
   @override
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneSignInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see the number'**
+  String get phoneSignInHint;
+
+  /// No description provided for @phoneSubscriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The number opens with an executor subscription'**
+  String get phoneSubscriptionHint;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
   bool isSupported(Locale locale) =>
       <String>['en', 'kk', 'ru'].contains(locale.languageCode);
 

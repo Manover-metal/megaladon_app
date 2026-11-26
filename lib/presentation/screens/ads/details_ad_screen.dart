@@ -13,6 +13,8 @@ import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/attachments_view.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
+import 'package:megaladon/presentation/widgets/contact/contact_link.dart';
+import 'package:megaladon/core/utils/phone_format.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/message/error_message.dart';
 import 'package:megaladon/presentation/widgets/navigate/header.dart';
@@ -238,7 +240,10 @@ class _AdvertBody extends StatelessWidget {
             ),
           ),
           SizedBox(height: gap),
-          _SummaryCard(advert: advert),
+          BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
+            builder: (context, stateUser) => _SummaryCard(
+                advert: advert, phoneAccess: _phoneAccess(stateUser)),
+          ),
           if (advert.description.isNotEmpty) ...[
             SizedBox(height: gap),
             ContentSection(
@@ -274,6 +279,19 @@ class _AdvertBody extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Та же логика, что у панели связи внизу: свой advert и любой авторизованный
+/// без профиля исполнителя видят номер; гость — нет; исполнитель — только
+/// с активной подпиской (доступ к контактам платный).
+_PhoneAccess _phoneAccess(ProfileScreenState stateUser) {
+  final viewer = stateUser.user;
+  if (viewer == null) return _PhoneAccess.signIn;
+  final executor = viewer.executor;
+  if (executor != null && !executor.hasActiveSubscription) {
+    return _PhoneAccess.subscription;
+  }
+  return _PhoneAccess.visible;
 }
 
 /// Автору: объявление на проверке или отклонено (с причиной). Чужие сюда не
@@ -351,9 +369,14 @@ class _TypeChip extends StatelessWidget {
 
 /// Цена крупно, под ней категория, город и дата публикации парами
 /// «ключ → значение» — как в сводке заказа.
+/// Кому виден дополнительный телефон: как и кнопка «Позвонить» внизу,
+/// гостю и исполнителю без подписки номер не показываем.
+enum _PhoneAccess { visible, signIn, subscription }
+
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.advert});
+  const _SummaryCard({required this.advert, required this.phoneAccess});
   final AdvertModel advert;
+  final _PhoneAccess phoneAccess;
 
   @override
   Widget build(BuildContext context) {
@@ -361,11 +384,17 @@ class _SummaryCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    final rows = <List<String>>[
+    final rows = <FactRow>[
       if (advert.category != null && advert.category!.name.isNotEmpty)
-        [l10n.category, advert.category!.name],
-      if (advert.city != null) [l10n.city, advert.city!.name],
-      if (advert.createdAt != null) [l10n.publishedLabel, advert.createdAt!],
+        FactRow(label: l10n.category, child: FactText(advert.category!.name)),
+      if (advert.city != null)
+        FactRow(label: l10n.city, child: FactText(advert.city!.name)),
+      if (advert.createdAt != null)
+        FactRow(label: l10n.publishedLabel, child: FactText(advert.createdAt!)),
+      if (advert.additionalPhone != null)
+        FactRow(
+            label: l10n.phoneLabel,
+            child: _phone(l10n, advert.additionalPhone!)),
     ];
 
     // «Цена: до» здесь стояла ошибочно: вилки у объявления нет, а у услуги
@@ -394,34 +423,30 @@ class _SummaryCard extends StatelessWidget {
               const SizedBox(height: 12),
             ],
             for (var i = 0; i < rows.length; i++) ...[
-              if (i > 0) const SizedBox(height: 9),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 104,
-                    child: Text(
-                      rows[i].first,
-                      style: TextStyle(fontSize: 13, color: scheme.secondary),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      rows[i].last,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: theme.textTheme.bodyMedium?.color,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              if (i > 0) const SizedBox(height: 5),
+              rows[i],
             ],
           ],
         ],
       ),
     );
+  }
+
+  Widget _phone(AppLocalizations l10n, String raw) {
+    switch (phoneAccess) {
+      case _PhoneAccess.visible:
+        return ContactLink(
+          icon: Icons.phone,
+          text: PhoneFormat.pretty(raw),
+          uri: Uri(scheme: 'tel', path: raw),
+        );
+      case _PhoneAccess.signIn:
+        return MaskedContact(
+            text: PhoneFormat.masked(raw), hint: l10n.phoneSignInHint);
+      case _PhoneAccess.subscription:
+        return MaskedContact(
+            text: PhoneFormat.masked(raw), hint: l10n.phoneSubscriptionHint);
+    }
   }
 }
 
