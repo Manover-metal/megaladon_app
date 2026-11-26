@@ -1,14 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/data/models/executor_model.dart';
 import 'package:megaladon/data/models/offer_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
-import 'package:megaladon/logic/screens/chats/chat_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/avatar/avatar.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
-import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 
 /// Отклик на заказ. Читается как коммерческое предложение: цена заголовком,
 /// под ней исполнитель, дальше комментарий во всю ширину. Раньше цена стояла
@@ -22,16 +19,6 @@ class OfferCard extends StatelessWidget {
   Null Function() _onTap(BuildContext context) => () {
         context.router
             .push(DetailsOfferRoute(orderId: orderId, offerId: offer.id));
-      };
-
-  /// Отдаём кнопке Future запроса — она держит крутилку и не принимает
-  /// второе нажатие. Переписку открывает ChatOpenListener.
-  Future<void> Function() _createChat(BuildContext context) => () async {
-        // В отклике приходит UserPresenter::short(), то есть id здесь —
-        // пользовательский, а openChatWith его и ждёт.
-        final companionId = offer.executor?.id;
-        if (companionId == null) return;
-        await context.read<ChatCubit>().openChatWith(companionId);
       };
 
   @override
@@ -102,25 +89,10 @@ class OfferCard extends StatelessWidget {
             const SizedBox(height: 11),
             Container(height: 1, color: scheme.onTertiary),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                // Автор отклика удалил аккаунт — писать ему некуда.
-                if (executor?.isDeleted != true) ...[
-                  Expanded(
-                    child: OutlinedButtonApp(
-                      text: l10n.chat,
-                      onPressed: _createChat(context),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: ElevatedButtonApp(
-                    text: l10n.more_details,
-                    onPressed: _onTap(context),
-                  ),
-                ),
-              ],
+            // Чат — на экране «Подробнее», здесь он дублировался.
+            ElevatedButtonApp(
+              text: l10n.more_details,
+              onPressed: _onTap(context),
             ),
           ],
         ),
