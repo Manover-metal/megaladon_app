@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/data/models/advert_model.dart';
+import 'package:megaladon/data/models/user_model.dart';
 import 'package:megaladon/data/repositories/safety_repository.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/advert/delete/advert_delete_cubit.dart';
@@ -14,7 +15,9 @@ import 'package:megaladon/presentation/widgets/attachments_view.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/contact/contact_link.dart';
+import 'package:megaladon/core/utils/contact_access.dart';
 import 'package:megaladon/core/utils/phone_format.dart';
+import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/message/error_message.dart';
 import 'package:megaladon/presentation/widgets/navigate/header.dart';
@@ -242,7 +245,8 @@ class _AdvertBody extends StatelessWidget {
           SizedBox(height: gap),
           BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
             builder: (context, stateUser) => _SummaryCard(
-                advert: advert, phoneAccess: _phoneAccess(stateUser)),
+                advert: advert,
+                phoneAccess: _access(context, stateUser, advert.user)),
           ),
           if (advert.description.isNotEmpty) ...[
             SizedBox(height: gap),
@@ -281,18 +285,16 @@ class _AdvertBody extends StatelessWidget {
   }
 }
 
-/// Та же логика, что у панели связи внизу: свой advert и любой авторизованный
-/// без профиля исполнителя видят номер; гость — нет; исполнитель — только
-/// с активной подпиской (доступ к контактам платный).
-_PhoneAccess _phoneAccess(ProfileScreenState stateUser) {
-  final viewer = stateUser.user;
-  if (viewer == null) return _PhoneAccess.signIn;
-  final executor = viewer.executor;
-  if (executor != null && !executor.hasActiveSubscription) {
-    return _PhoneAccess.subscription;
-  }
-  return _PhoneAccess.visible;
-}
+/// Одна проверка на телефон и панель связи внизу: гость, исполнитель без
+/// подписки и блокировка в любую сторону закрывают контакт заранее.
+ContactAccess _access(BuildContext context, ProfileScreenState stateUser,
+        UserModel? author) =>
+    resolveContactAccess(
+      viewer: stateUser.user,
+      author: author,
+      blockedLocally: author != null &&
+          context.watch<BlocksCubit>().state.isBlocked(author.id),
+    );
 
 /// Автору: объявление на проверке или отклонено (с причиной). Чужие сюда не
 /// попадают — бэкенд отдаёт 404 на непрошедшие модерацию объявления.
@@ -369,14 +371,10 @@ class _TypeChip extends StatelessWidget {
 
 /// Цена крупно, под ней категория, город и дата публикации парами
 /// «ключ → значение» — как в сводке заказа.
-/// Кому виден дополнительный телефон: как и кнопка «Позвонить» внизу,
-/// гостю и исполнителю без подписки номер не показываем.
-enum _PhoneAccess { visible, signIn, subscription }
-
 class _SummaryCard extends StatelessWidget {
   const _SummaryCard({required this.advert, required this.phoneAccess});
   final AdvertModel advert;
-  final _PhoneAccess phoneAccess;
+  final ContactAccess phoneAccess;
 
   @override
   Widget build(BuildContext context) {
@@ -434,18 +432,25 @@ class _SummaryCard extends StatelessWidget {
 
   Widget _phone(AppLocalizations l10n, String raw) {
     switch (phoneAccess) {
-      case _PhoneAccess.visible:
+      case ContactAccess.allowed:
         return ContactLink(
           icon: Icons.phone,
           text: PhoneFormat.pretty(raw),
           uri: Uri(scheme: 'tel', path: raw),
         );
-      case _PhoneAccess.signIn:
+      case ContactAccess.signIn:
         return MaskedContact(
             text: PhoneFormat.masked(raw), hint: l10n.phoneSignInHint);
-      case _PhoneAccess.subscription:
+      case ContactAccess.subscription:
         return MaskedContact(
             text: PhoneFormat.masked(raw), hint: l10n.phoneSubscriptionHint);
+      case ContactAccess.blockedByMe:
+        return MaskedContact(
+            text: PhoneFormat.masked(raw), hint: l10n.blockedByMeHint);
+      case ContactAccess.blockedMe:
+      case ContactAccess.unavailable:
+        return MaskedContact(
+            text: PhoneFormat.masked(raw), hint: l10n.blockedMeHint);
     }
   }
 }
@@ -508,11 +513,20 @@ class _ContactBar extends StatelessWidget {
             return const SizedBox.shrink();
           }
 
+          final access = _access(context, stateUser, author);
           // Исполнителю без активной подписки закрыты и звонок, и чат:
           // доступ к контактам платный.
-          final executor = stateUser.user?.executor;
-          final blocked = executor != null && !executor.hasActiveSubscription;
+          final blocked = access == ContactAccess.subscription;
           final scheme = Theme.of(context).colorScheme;
+
+          // Блокировка в любую сторону: вместо кнопок — причина, и
+          // «Разблокировать», если заблокировал я.
+          if (access.isBlocked) {
+            return _BlockedBar(
+              byMe: access == ContactAccess.blockedByMe,
+              onUnblock: () => context.read<BlocksCubit>().unblock(author.id),
+            );
+          }
 
           return Container(
             decoration: BoxDecoration(
@@ -560,4 +574,39 @@ class _ContactBar extends StatelessWidget {
           );
         },
       );
+}
+
+/// Нижняя панель, когда связь закрыта блокировкой.
+class _BlockedBar extends StatelessWidget {
+  const _BlockedBar({required this.byMe, required this.onUnblock});
+  final bool byMe;
+  final Future<void> Function() onUnblock;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.tertiary,
+        border: Border(top: BorderSide(color: scheme.onTertiary)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (byMe)
+                OutlinedButtonApp(
+                    text: l10n.safetyUnblock, onPressed: onUnblock),
+              HintText(byMe ? l10n.blockedByMeHint : l10n.blockedMeHint),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

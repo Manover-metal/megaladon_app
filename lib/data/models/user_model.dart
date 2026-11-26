@@ -13,7 +13,9 @@ class UserModel {
       required this.executor,
       required this.store,
       this.createdAt,
-      this.isDeleted = false});
+      this.isDeleted = false,
+      this.blockedByMe = false,
+      this.blockedMe = false});
 
   final int id;
   final String name;
@@ -32,6 +34,11 @@ class UserModel {
   /// и телефона), но продолжает отдаваться в чатах и откликах.
   final bool isDeleted;
 
+  /// Блокировка между мной и этим пользователем, как её видит сервер.
+  /// Свежая локальная блокировка — в BlocksCubit; см. resolveContactAccess.
+  final bool blockedByMe;
+  final bool blockedMe;
+
   static UserModel fromJson(Map<String, dynamic> data) => UserModel(
       id: data['id'] as int,
       name: data['name'] as String,
@@ -47,7 +54,9 @@ class UserModel {
       createdAt: data['created_at'] != null
           ? DateTime.tryParse(data['created_at'] as String)
           : null,
-      isDeleted: data['is_deleted'] == true);
+      isDeleted: data['is_deleted'] == true,
+      blockedByMe: data['blocked_by_me'] == true,
+      blockedMe: data['blocked_me'] == true);
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -58,5 +67,7 @@ class UserModel {
         'city': city?.toJson(),
         'created_at': createdAt?.toIso8601String(),
         'is_deleted': isDeleted,
+        'blocked_by_me': blockedByMe,
+        'blocked_me': blockedMe,
       };
 }

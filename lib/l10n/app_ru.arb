@@ -738,5 +738,7 @@
   "form_error_categories_empty": "Выберите хотя бы одну категорию",
   "phoneLabel": "Телефон",
   "phoneSignInHint": "Войдите, чтобы увидеть номер",
-  "phoneSubscriptionHint": "Номер откроется с подпиской исполнителя"
+  "phoneSubscriptionHint": "Номер откроется с подпиской исполнителя",
+  "blockedByMeHint": "Вы заблокировали этого пользователя",
+  "blockedMeHint": "Пользователь ограничил связь с вами"
 }

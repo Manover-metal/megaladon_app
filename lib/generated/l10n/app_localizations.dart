@@ -3261,12 +3261,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select at least one category'**
   String get form_error_categories_empty;
-  @override
-  Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
-  }
-
-  @override
 
   /// No description provided for @phoneLabel.
   ///
@@ -3291,12 +3285,30 @@ class _AppLocalizationsDelegate
     extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
+
+  /// No description provided for @blockedByMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You have blocked this user'**
+  String get blockedByMeHint;
+
+  /// No description provided for @blockedMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This user has restricted contact with you'**
+  String get blockedMeHint;
   bool isSupported(Locale locale) =>
       <String>['en', 'kk', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.

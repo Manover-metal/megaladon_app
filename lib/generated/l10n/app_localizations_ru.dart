@@ -1766,3 +1766,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get phoneSubscriptionHint => 'Номер откроется с подпиской исполнителя';
 }
+
+  @override
+  String get blockedByMeHint => 'Вы заблокировали этого пользователя';
+
+  @override
+  String get blockedMeHint => 'Пользователь ограничил связь с вами';

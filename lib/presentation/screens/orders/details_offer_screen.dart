@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
 import 'package:megaladon/data/models/executor_model.dart';
 import 'package:megaladon/data/models/offer_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
@@ -451,7 +452,16 @@ class _DecisionBar extends StatelessWidget {
                   Expanded(
                     child: OutlinedButtonApp(
                       text: l10n.chat,
-                      onPressed: () => onChat(executor.id),
+                      // Блокировка в любую сторону: сервер ответит 403,
+                      // поэтому кнопку гасим заранее.
+                      onPressed: executor.blockedByMe ||
+                              executor.blockedMe ||
+                              context
+                                  .watch<BlocksCubit>()
+                                  .state
+                                  .isBlocked(executor.id)
+                          ? null
+                          : () => onChat(executor.id),
                     ),
                   ),
                 ],

@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:megaladon/core/utils/contact_access.dart';
+import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
 import 'package:megaladon/data/models/order_model.dart';
 import 'package:megaladon/data/repositories/safety_repository.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
@@ -434,6 +436,30 @@ class _ActionBar extends StatelessWidget {
     }
 
     final isOwner = order.user?.id == user.id;
+
+    // Блокировка в любую сторону закрывает и отклик, и чат — показываем
+    // причину сразу, а не 403 после нажатия.
+    if (!isOwner && order.user != null) {
+      final access = resolveContactAccess(
+        viewer: user,
+        author: order.user,
+        blockedLocally:
+            context.watch<BlocksCubit>().state.isBlocked(order.user!.id),
+      );
+      if (access == ContactAccess.blockedByMe) {
+        return [
+          OutlinedButtonApp(
+            text: l10n.safetyUnblock,
+            onPressed: () =>
+                context.read<BlocksCubit>().unblock(order.user!.id),
+          ),
+          HintText(l10n.blockedByMeHint),
+        ];
+      }
+      if (access == ContactAccess.blockedMe) {
+        return [HintText(l10n.blockedMeHint)];
+      }
+    }
 
     // Уже откликался: второго отклика бэкенд не примет, а изменить отклик
     // нельзя — вместо «Предложить услуги» даём посмотреть свой. Чат — как

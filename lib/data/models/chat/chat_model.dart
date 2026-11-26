@@ -86,6 +86,8 @@ class ChatCompanion extends Equatable {
     required this.name,
     this.photoUrl,
     this.isDeleted = false,
+    this.blockedByMe = false,
+    this.blockedMe = false,
   });
 
   factory ChatCompanion.fromJson(Map<String, dynamic> data) => ChatCompanion(
@@ -93,6 +95,8 @@ class ChatCompanion extends Equatable {
         name: (data['name'] as String?) ?? '',
         photoUrl: data['photo_url'] as String?,
         isDeleted: data['is_deleted'] == true,
+        blockedByMe: data['blocked_by_me'] == true,
+        blockedMe: data['blocked_me'] == true,
       );
 
   final int id;
@@ -103,6 +107,11 @@ class ChatCompanion extends Equatable {
   /// аккаунт», фото не приходит.
   final bool isDeleted;
 
+  /// Блокировка между мной и собеседником по данным сервера.
+  final bool blockedByMe;
+  final bool blockedMe;
+
   @override
-  List<Object?> get props => [id, name, photoUrl, isDeleted];
+  List<Object?> get props =>
+      [id, name, photoUrl, isDeleted, blockedByMe, blockedMe];
 }

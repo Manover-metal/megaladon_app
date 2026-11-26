@@ -1763,3 +1763,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneSubscriptionHint =>
       'The number opens with an executor subscription';
 }
+
+  @override
+  String get blockedByMeHint => 'You have blocked this user';
+
+  @override
+  String get blockedMeHint => 'This user has restricted contact with you';

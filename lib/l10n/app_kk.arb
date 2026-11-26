@@ -738,5 +738,7 @@
   "form_error_categories_empty": "Кем дегенде бір санат таңдаңыз",
   "phoneLabel": "Телефон",
   "phoneSignInHint": "Нөмірді көру үшін кіріңіз",
-  "phoneSubscriptionHint": "Нөмір орындаушы жазылымымен ашылады"
+  "phoneSubscriptionHint": "Нөмір орындаушы жазылымымен ашылады",
+  "blockedByMeHint": "Сіз бұл пайдаланушыны бұғаттадыңыз",
+  "blockedMeHint": "Пайдаланушы сізбен байланысты шектеді"
 }

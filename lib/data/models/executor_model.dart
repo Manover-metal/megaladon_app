@@ -16,6 +16,8 @@ class ExecutorModel {
     this.services = const [],
     this.isDeleted = false,
     this.subscriptionExpiredAt,
+    this.blockedByMe = false,
+    this.blockedMe = false,
   });
 
   final int id;
@@ -42,6 +44,11 @@ class ExecutorModel {
   /// полной форме — в `short()` поля нет вовсе. Поэтому у чужих исполнителей
   /// оно всегда null: проверять подписку осмысленно лишь на своём профиле.
   final DateTime? subscriptionExpiredAt;
+
+  /// Блокировка между мной и владельцем профиля (приходит с user json
+  /// в откликах). См. resolveContactAccess.
+  final bool blockedByMe;
+  final bool blockedMe;
 
   /// Подписка куплена и ещё не истекла — исполнителю доступны отклики и звонки.
   /// При выключенных подписках (AppConfig) доступ открыт всем.
@@ -77,6 +84,8 @@ class ExecutorModel {
         isDeleted: data['is_deleted'] == true,
         subscriptionExpiredAt:
             _expiredAtFromJson(data['subscription_expired_at']),
+        blockedByMe: data['blocked_by_me'] == true,
+        blockedMe: data['blocked_me'] == true,
       );
 
   static ExecutorModel? fromJsonOrNull(Map<String, dynamic>? data) {

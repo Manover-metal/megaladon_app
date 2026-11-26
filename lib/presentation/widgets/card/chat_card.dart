@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
 import 'package:megaladon/data/models/chat/chat_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/routing/router.dart';
@@ -25,6 +27,14 @@ class ChatCard extends StatelessWidget {
     return (text == null || text.isEmpty)
         ? AppLocalizations.of(context)!.noMessagesInChat
         : text;
+  }
+
+  bool _blocked(BuildContext context) {
+    final companion = chat.companion;
+    if (companion == null) return false;
+    return companion.blockedByMe ||
+        companion.blockedMe ||
+        context.watch<BlocksCubit>().state.isBlocked(companion.id);
   }
 
   @override
@@ -65,12 +75,25 @@ class ChatCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 17, fontWeight: FontWeight.bold),
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontSize: 17, fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                            // Блокировка в любую сторону: переписка
+                            // остаётся, но писать в неё нельзя.
+                            if (_blocked(context)) ...[
+                              const SizedBox(width: 6),
+                              Icon(Icons.lock_outline,
+                                  size: 16, color: theme.colorScheme.secondary),
+                            ],
+                          ],
                         ),
                         const SizedBox(height: 8),
                         Text(

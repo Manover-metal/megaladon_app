@@ -1763,3 +1763,9 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get phoneSubscriptionHint => 'Нөмір орындаушы жазылымымен ашылады';
 }
+
+  @override
+  String get blockedByMeHint => 'Сіз бұл пайдаланушыны бұғаттадыңыз';
+
+  @override
+  String get blockedMeHint => 'Пайдаланушы сізбен байланысты шектеді';

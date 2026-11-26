@@ -6,6 +6,10 @@ import 'package:megaladon/core/image/platform_file.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:megaladon/presentation/widgets/text/hint_text.dart';
+import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
+import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
+import 'package:megaladon/core/utils/contact_access.dart';
 import 'package:intl/intl.dart';
 import 'package:megaladon/data/models/chat/chat_model.dart';
 import 'package:megaladon/data/models/chat/message_model.dart';
@@ -130,6 +134,20 @@ class _DetailsChatScreenState extends State<DetailsChatScreen> {
   bool _isCompanionDeleted(ChatState state) =>
       (_chatOf(state).companion ?? widget.chat.companion)?.isDeleted ?? false;
 
+  /// Блокировка в любую сторону: сервер не примет сообщение (403), поэтому
+  /// вместо поля ввода показываем причину. Свежая блокировка — в BlocksCubit,
+  /// обратная приходит флагом собеседника с сервера.
+  ContactAccess _blockAccess(BuildContext context, ChatState state) {
+    final companion = _chatOf(state).companion ?? widget.chat.companion;
+    if (companion == null) return ContactAccess.allowed;
+    if (companion.blockedByMe ||
+        context.watch<BlocksCubit>().state.isBlocked(companion.id)) {
+      return ContactAccess.blockedByMe;
+    }
+    if (companion.blockedMe) return ContactAccess.blockedMe;
+    return ContactAccess.allowed;
+  }
+
   /// Немного затемняет цвет (по светлоте), корректно работает и в светлой,
   /// и в тёмной теме. Используется для панели ввода — она должна быть чуть
   /// темнее фона переписки.
@@ -188,6 +206,36 @@ class _DetailsChatScreenState extends State<DetailsChatScreen> {
         bottomNavigationBar: BlocBuilder<ChatCubit, ChatState>(
           builder: (context, state) {
             final isDeleted = _isCompanionDeleted(state);
+            final access = _blockAccess(context, state);
+            if (access.isBlocked) {
+              final l10n = AppLocalizations.of(context)!;
+              final companionId =
+                  (_chatOf(state).companion ?? widget.chat.companion)!.id;
+              return Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                color: _darken(Theme.of(context).scaffoldBackgroundColor),
+                child: SafeArea(
+                  top: false,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (access == ContactAccess.blockedByMe)
+                        OutlinedButtonApp(
+                          text: l10n.safetyUnblock,
+                          onPressed: () =>
+                              context.read<BlocksCubit>().unblock(companionId),
+                        ),
+                      HintText(access == ContactAccess.blockedByMe
+                          ? l10n.blockedByMeHint
+                          : l10n.blockedMeHint),
+                    ],
+                  ),
+                ),
+              );
+            }
             return Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
