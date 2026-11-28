@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/data/models/order_badges_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
@@ -80,13 +81,8 @@ class _ListMyOrdersScreenState extends State<ListMyOrdersScreen> {
   }
 
   Future<void> _showFilter() async {
-    var result = await showModalBottomSheet(
-        isScrollControlled: true,
-        useSafeArea: true,
-        useRootNavigator: true,
-        context: context,
-        elevation: 100,
-        builder: (_) => const FilterMyOrderBottomSheet());
+    final result =
+        await showSheet<bool>(context, const FilterMyOrderBottomSheet());
     if (result != null) {
       _onRefresh();
     }

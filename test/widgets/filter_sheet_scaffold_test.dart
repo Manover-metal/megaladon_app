@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/form/field_style.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
@@ -48,5 +49,21 @@ void main() {
         const MaterialApp(home: Scaffold(body: FilterSectionLabel('Цена, ₸'))));
     expect(find.byType(FieldLabel), findsOneWidget);
     expect(find.text('ЦЕНА, ₸'), findsOneWidget);
+  });
+
+  testWidgets('без onReset и onApply нет ни «Сбросить», ни кнопки',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(
+        body: FilterSheetScaffold(
+          title: 'Создать',
+          children: [Text('row')],
+        ),
+      ),
+    ));
+    expect(find.text('Создать'), findsOneWidget);
+    expect(find.text('row'), findsOneWidget);
+    expect(find.byType(TextButton), findsNothing);
+    expect(find.byType(ElevatedButtonApp), findsNothing);
   });
 }

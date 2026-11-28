@@ -1684,6 +1684,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sort_newest => 'Newest first';
 
   @override
+  String get sort_direction => 'Direction';
+
+  @override
+  String get sort_desc => 'Descending';
+
+  @override
+  String get sort_asc => 'Ascending';
+
+  @override
   String get sort_oldest => 'Oldest first';
 
   @override

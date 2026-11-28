@@ -1685,6 +1685,15 @@ class AppLocalizationsKk extends AppLocalizations {
   String get sort_newest => 'Алдымен жаңалары';
 
   @override
+  String get sort_direction => 'Реті';
+
+  @override
+  String get sort_desc => 'Кему бойынша';
+
+  @override
+  String get sort_asc => 'Өсу бойынша';
+
+  @override
   String get sort_oldest => 'Алдымен ескілері';
 
   @override

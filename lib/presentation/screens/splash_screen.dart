@@ -40,13 +40,7 @@ class _SplashScreenState extends State<SplashScreen> {
       };
 
   Future<void> Function() _add(BuildContext context) => () async {
-        await showModalBottomSheet(
-            useRootNavigator: true,
-            isScrollControlled: true,
-            useSafeArea: true,
-            context: context,
-            elevation: 100,
-            builder: (_) => const AddAnythingBottomSheet());
+        await const AddAnythingBottomSheet().show(context);
       };
 
   Future<void> Function() _introStart(BuildContext context) => () async {

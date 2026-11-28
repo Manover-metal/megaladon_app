@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/store/main/store_screen_main_cubit.dart';
@@ -25,13 +26,8 @@ class _ListStoresScreenState extends State<ListStoresScreen> {
   }
 
   Future<void> _showFilter() async {
-    var result = await showModalBottomSheet(
-        isScrollControlled: true,
-        useSafeArea: true,
-        useRootNavigator: true,
-        context: context,
-        elevation: 100,
-        builder: (_) => const FilterStoreBottomSheet());
+    final result =
+        await showSheet<bool>(context, const FilterStoreBottomSheet());
     if (result != null) {
       context.read<StoreScreenMainCubit>().fetch();
     }

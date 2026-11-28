@@ -1688,6 +1688,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sort_newest => 'Сначала новые';
 
   @override
+  String get sort_direction => 'Порядок';
+
+  @override
+  String get sort_desc => 'По убыванию';
+
+  @override
+  String get sort_asc => 'По возрастанию';
+
+  @override
   String get sort_oldest => 'Сначала старые';
 
   @override

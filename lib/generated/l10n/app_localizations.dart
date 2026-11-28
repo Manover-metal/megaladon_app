@@ -3142,6 +3142,24 @@ abstract class AppLocalizations {
   /// **'Newest first'**
   String get sort_newest;
 
+  /// No description provided for @sort_direction.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get sort_direction;
+
+  /// No description provided for @sort_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get sort_desc;
+
+  /// No description provided for @sort_asc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get sort_asc;
+
   /// No description provided for @sort_oldest.
   ///
   /// In en, this message translates to:

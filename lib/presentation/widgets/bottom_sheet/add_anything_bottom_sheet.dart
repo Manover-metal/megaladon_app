@@ -5,76 +5,82 @@ import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/auth/auth_bloc.dart';
 import 'package:megaladon/logic/screens/profile/profile_screen_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
-import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
+import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
 import 'package:megaladon/presentation/widgets/message/auth_message.dart';
-import 'package:megaladon/presentation/widgets/text/title.dart';
 
+/// Меню «Создать»: услуга (только исполнителю или магазину), объявление,
+/// заказ. Тот же каркас, что у шторок фильтра, без сброса и кнопки.
 class AddAnythingBottomSheet extends StatelessWidget {
   const AddAnythingBottomSheet({super.key});
 
-  Null Function() _createAdvert(BuildContext context) => () {
-        context.router.navigate(const CreateAdRoute());
-      };
-
-  Null Function() _createService(BuildContext context) => () {
-        context.router.navigate(const CreateServiceRoute());
-      };
-
-  Null Function() _createOrder(BuildContext context) => () {
-        context.router.navigate(const CreateOrderRoute());
-      };
+  Future<void> show(BuildContext context) => showSheet<void>(context, this);
 
   @override
-  Widget build(BuildContext context) => Container(
-        color: Theme.of(context).colorScheme.surface,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        child: SafeArea(
-          child: BlocBuilder<AuthBloc, AuthState>(
-            builder: (context, state) {
-              if (state is AuthLoginState) {
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TitleApp(AppLocalizations.of(context)!.create),
-                    const Divider(
-                      thickness: 1,
-                      height: 20,
-                    ),
-                    BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
-                        builder: (context, state) => Visibility(
-                              visible: state.user?.executor != null ||
-                                  state.user?.store != null,
-                              child: ElevatedButtonApp(
-                                text: AppLocalizations.of(context)!.service,
-                                onPressed: _createService(context),
-                              ),
-                            )),
-                    ElevatedButtonApp(
-                      text: AppLocalizations.of(context)!.ad,
-                      onPressed: _createAdvert(context),
-                    ),
-                    ElevatedButtonApp(
-                      text: AppLocalizations.of(context)!.order2,
-                      onPressed: _createOrder(context),
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                  ],
-                );
-              } else {
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AuthMessage(
-                      continueText: AppLocalizations.of(context)!
-                          .to_create_an_ad_or_order,
-                    ),
-                  ],
-                );
-              }
-            },
-          ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) => FilterSheetScaffold(
+        title: l10n.create,
+        children: [
+          if (state is AuthLoginState) ...[
+            BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
+              builder: (context, state) => Visibility(
+                visible:
+                    state.user?.executor != null || state.user?.store != null,
+                child: _CreateTile(
+                  icon: Icons.handyman_outlined,
+                  title: l10n.service,
+                  route: const CreateServiceRoute(),
+                ),
+              ),
+            ),
+            _CreateTile(
+              icon: Icons.sell_outlined,
+              title: l10n.ad,
+              route: const CreateAdRoute(),
+            ),
+            _CreateTile(
+              icon: Icons.assignment_outlined,
+              title: l10n.order2,
+              route: const CreateOrderRoute(),
+            ),
+          ] else
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: AuthMessage(continueText: l10n.to_create_an_ad_or_order),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CreateTile extends StatelessWidget {
+  const _CreateTile(
+      {required this.icon, required this.title, required this.route});
+  final IconData icon;
+  final String title;
+  final PageRouteInfo route;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: scheme.tertiary,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: scheme.onTertiary),
         ),
-      );
+        alignment: Alignment.center,
+        child: Icon(icon, color: scheme.primary),
+      ),
+      title: Text(title),
+      trailing: Icon(Icons.chevron_right, color: scheme.secondary),
+      onTap: () => context.router.navigate(route),
+    );
+  }
 }

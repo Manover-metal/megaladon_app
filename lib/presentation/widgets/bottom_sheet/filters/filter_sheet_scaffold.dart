@@ -2,26 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/form/field_style.dart';
 
-/// Каркас шторки фильтров: ручка, заголовок со «Сбросить» справа,
-/// прокручиваемое тело и кнопка «Применить», прижатая к низу. Шторка не
-/// выше 88 % экрана, кнопка не уезжает под клавиатуру. Поля внутри —
-/// в нейтральном оформлении [FieldStyle], чтобы семь янтарных рамок подряд
-/// не превращались в решётку.
+/// Каркас шторки: ручка, заголовок со «Сбросить» справа, прокручиваемое
+/// тело и кнопка «Применить», прижатая к низу. Шторка не выше 88 % экрана,
+/// кнопка не уезжает под клавиатуру. Поля внутри — в нейтральном оформлении
+/// [FieldStyle], чтобы семь янтарных рамок подряд не превращались в решётку.
+///
+/// Сброс и кнопка необязательны: меню «Создать» — тот же каркас без них.
 class FilterSheetScaffold extends StatelessWidget {
   const FilterSheetScaffold({
     required this.title,
-    required this.resetLabel,
-    required this.applyLabel,
-    required this.onReset,
-    required this.onApply,
     required this.children,
     super.key,
+    this.resetLabel,
+    this.applyLabel,
+    this.onReset,
+    this.onApply,
   });
   final String title;
-  final String resetLabel;
-  final String applyLabel;
-  final VoidCallback onReset;
-  final VoidCallback onApply;
+  final String? resetLabel;
+  final String? applyLabel;
+  final VoidCallback? onReset;
+  final VoidCallback? onApply;
   final List<Widget> children;
 
   @override
@@ -50,7 +51,7 @@ class FilterSheetScaffold extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 8, 2),
+              padding: EdgeInsets.fromLTRB(20, 10, onReset == null ? 20 : 8, 2),
               child: Row(
                 children: [
                   Expanded(
@@ -63,13 +64,14 @@ class FilterSheetScaffold extends StatelessWidget {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: onReset,
-                    child: Text(
-                      resetLabel,
-                      style: TextStyle(fontSize: 14, color: scheme.secondary),
+                  if (onReset != null)
+                    TextButton(
+                      onPressed: onReset,
+                      child: Text(
+                        resetLabel!,
+                        style: TextStyle(fontSize: 14, color: scheme.secondary),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -83,19 +85,22 @@ class FilterSheetScaffold extends StatelessWidget {
                 ),
               ),
             ),
-            Container(
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: scheme.onTertiary)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-                  child:
-                      ElevatedButtonApp(text: applyLabel, onPressed: onApply),
+            if (onApply != null)
+              Container(
+                decoration: BoxDecoration(
+                  border: Border(top: BorderSide(color: scheme.onTertiary)),
                 ),
-              ),
-            ),
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+                    child: ElevatedButtonApp(
+                        text: applyLabel!, onPressed: onApply!),
+                  ),
+                ),
+              )
+            else
+              const SafeArea(top: false, child: SizedBox(height: 8)),
           ],
         ),
       ),
@@ -145,3 +150,16 @@ class FilterChoiceChips<T> extends StatelessWidget {
         ],
       );
 }
+
+/// Один из способов показать шторку на этом каркасе: без собственного фона и
+/// тени, чтобы скруглённый верх каркаса был виден.
+Future<T?> showSheet<T>(BuildContext context, Widget sheet) =>
+    showModalBottomSheet<T>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      elevation: 0,
+      backgroundColor: Colors.transparent,
+      builder: (_) => sheet,
+    );
