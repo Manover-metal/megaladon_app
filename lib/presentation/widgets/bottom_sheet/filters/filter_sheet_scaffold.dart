@@ -31,10 +31,14 @@ class FilterSheetScaffold extends StatelessWidget {
     final scheme = theme.colorScheme;
     final maxHeight = MediaQuery.sizeOf(context).height * 0.88;
 
-    return ClipRRect(
+    // Material, а не Container с цветом: SheetTile — это ListTile, он рисует
+    // подложку и ripple на ближайшем Material; цветной контейнер поверх
+    // прятал их (Flutter об этом предупреждает в debug).
+    return Material(
+      color: scheme.surface,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      clipBehavior: Clip.antiAlias,
       child: Container(
-        color: scheme.surface,
         constraints: BoxConstraints(maxHeight: maxHeight),
         padding:
             EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),

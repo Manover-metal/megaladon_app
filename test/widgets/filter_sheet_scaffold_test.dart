@@ -66,4 +66,28 @@ void main() {
     expect(find.byType(TextButton), findsNothing);
     expect(find.byType(ElevatedButtonApp), findsNothing);
   });
+
+  testWidgets('SheetTile внутри каркаса рисуется без предупреждения о Material',
+      (tester) async {
+    var tapped = false;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: FilterSheetScaffold(
+          title: 'Меню',
+          children: [
+            SheetTile(
+              icon: Icons.add,
+              title: 'Пункт',
+              onTap: () => tapped = true,
+            ),
+          ],
+        ),
+      ),
+    ));
+    await tester.tap(find.text('Пункт'));
+    await tester.pump();
+    expect(tapped, isTrue);
+    // ListTile под цветным Container репортит FlutterError — тест бы упал.
+    expect(tester.takeException(), isNull);
+  });
 }
