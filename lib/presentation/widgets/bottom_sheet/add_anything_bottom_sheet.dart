@@ -27,22 +27,23 @@ class AddAnythingBottomSheet extends StatelessWidget {
               builder: (context, state) => Visibility(
                 visible:
                     state.user?.executor != null || state.user?.store != null,
-                child: _CreateTile(
+                child: SheetTile(
                   icon: Icons.handyman_outlined,
                   title: l10n.service,
-                  route: const CreateServiceRoute(),
+                  onTap: () =>
+                      context.router.navigate(const CreateServiceRoute()),
                 ),
               ),
             ),
-            _CreateTile(
+            SheetTile(
               icon: Icons.sell_outlined,
               title: l10n.ad,
-              route: const CreateAdRoute(),
+              onTap: () => context.router.navigate(const CreateAdRoute()),
             ),
-            _CreateTile(
+            SheetTile(
               icon: Icons.assignment_outlined,
               title: l10n.order2,
-              route: const CreateOrderRoute(),
+              onTap: () => context.router.navigate(const CreateOrderRoute()),
             ),
           ] else
             Padding(
@@ -51,36 +52,6 @@ class AddAnythingBottomSheet extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-}
-
-class _CreateTile extends StatelessWidget {
-  const _CreateTile(
-      {required this.icon, required this.title, required this.route});
-  final IconData icon;
-  final String title;
-  final PageRouteInfo route;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: scheme.tertiary,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: scheme.onTertiary),
-        ),
-        alignment: Alignment.center,
-        child: Icon(icon, color: scheme.primary),
-      ),
-      title: Text(title),
-      trailing: Icon(Icons.chevron_right, color: scheme.secondary),
-      onTap: () => context.router.navigate(route),
     );
   }
 }

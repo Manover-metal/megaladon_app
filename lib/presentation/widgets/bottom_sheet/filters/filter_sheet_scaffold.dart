@@ -163,3 +163,43 @@ Future<T?> showSheet<T>(BuildContext context, Widget sheet) =>
       backgroundColor: Colors.transparent,
       builder: (_) => sheet,
     );
+
+/// Строка меню в шторке: иконка в квадрате, название, шеврон. Меню
+/// «Создать», «Пожаловаться / Заблокировать».
+class SheetTile extends StatelessWidget {
+  const SheetTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    super.key,
+    this.color,
+  });
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+
+  /// Цвет иконки и названия; по умолчанию янтарная иконка и обычный текст.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: scheme.tertiary,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: scheme.onTertiary),
+        ),
+        alignment: Alignment.center,
+        child: Icon(icon, color: color ?? scheme.primary),
+      ),
+      title: Text(title, style: color == null ? null : TextStyle(color: color)),
+      trailing: Icon(Icons.chevron_right, color: scheme.secondary),
+      onTap: onTap,
+    );
+  }
+}

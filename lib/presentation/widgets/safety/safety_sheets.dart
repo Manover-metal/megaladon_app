@@ -6,9 +6,8 @@ import 'package:megaladon/data/models/user_model.dart';
 import 'package:megaladon/data/repositories/safety_repository.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
-import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
-import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
-import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
+import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
+import 'package:megaladon/presentation/widgets/form/field/text_field.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 
 String _errorText(BuildContext context, Object error) {
@@ -27,11 +26,9 @@ Future<void> showUserActionsSheet(
   ReportTarget target = ReportTarget.user,
   int? targetId,
 }) =>
-    showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      useSafeArea: true,
-      builder: (_) => BlocProvider.value(
+    showSheet<void>(
+      context,
+      BlocProvider.value(
         value: context.read<BlocksCubit>(),
         child: _UserActionsSheet(
           user: user,
@@ -109,24 +106,21 @@ class _UserActionsSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final blocked = context.watch<BlocksCubit>().state.isBlocked(user.id);
 
-    return Container(
-      color: Theme.of(context).colorScheme.surface,
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          OutlinedButtonApp(
-            text: l10n.safetyReport,
-            onPressed: () => _report(context),
-          ),
-          const SizedBox(height: 5),
-          ElevatedButtonApp(
-            text: blocked ? l10n.safetyUnblock : l10n.safetyBlock,
-            onPressed: () => _toggleBlock(context, blocked),
-          ),
-        ],
-      ),
+    return FilterSheetScaffold(
+      title: user.name,
+      children: [
+        SheetTile(
+          icon: Icons.flag_outlined,
+          title: l10n.safetyReport,
+          onTap: () => _report(context),
+        ),
+        SheetTile(
+          icon: blocked ? Icons.lock_open_outlined : Icons.block_outlined,
+          title: blocked ? l10n.safetyUnblock : l10n.safetyBlock,
+          color: blocked ? null : Theme.of(context).colorScheme.error,
+          onTap: () => _toggleBlock(context, blocked),
+        ),
+      ],
     );
   }
 }
@@ -138,12 +132,9 @@ Future<void> showReportSheet(
   ReportTarget target = ReportTarget.user,
   int? targetId,
 }) =>
-    showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      useSafeArea: true,
-      isScrollControlled: true,
-      builder: (_) => _ReportSheet(
+    showSheet<void>(
+      context,
+      _ReportSheet(
         user: user,
         target: target,
         targetId: targetId,
@@ -226,62 +217,36 @@ class _ReportSheetState extends State<_ReportSheet> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
-    return Padding(
-      // Поднимаем шторку над клавиатурой, когда пишут комментарий.
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Container(
-        color: theme.colorScheme.surface,
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.safetyReportTitle,
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: theme.textTheme.bodyMedium?.color,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final reason in ReportReason.values)
-                  ChoiceChip(
-                    label: Text(_reasonLabel(reason, l10n)),
-                    selected: _reason == reason,
-                    onSelected: (_) => setState(() {
-                      _reason = reason;
-                      _reasonError = null;
-                    }),
-                  ),
-              ],
-            ),
-            if (_reasonError != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  _reasonError!,
-                  style:
-                      TextStyle(color: theme.colorScheme.error, fontSize: 12),
-                ),
-              ),
-            const SizedBox(height: 8),
-            DescriptionFieldApp(
-              controller: _comment,
-              label: l10n.safetyCommentHint,
-            ),
-            const SizedBox(height: 10),
-            ElevatedButtonApp(
-              text: l10n.safetyReportSubmit,
-              onPressed: _submit,
-            ),
-          ],
+    return FilterSheetScaffold(
+      title: l10n.safetyReportTitle,
+      applyLabel: l10n.safetyReportSubmit,
+      onApply: _submit,
+      children: [
+        const SizedBox(height: 6),
+        FilterChoiceChips<ReportReason?>(
+          values: ReportReason.values,
+          selected: _reason,
+          label: (reason) => _reasonLabel(reason!, l10n),
+          onSelected: (reason) => setState(() {
+            _reason = reason;
+            _reasonError = null;
+          }),
         ),
-      ),
+        if (_reasonError != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              _reasonError!,
+              style: TextStyle(color: theme.colorScheme.error, fontSize: 12),
+            ),
+          ),
+        const SizedBox(height: 8),
+        TextFieldApp(
+          controller: _comment,
+          hintText: l10n.safetyCommentHint,
+          maxLines: 3,
+        ),
+      ],
     );
   }
 }
