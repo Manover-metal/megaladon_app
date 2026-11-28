@@ -1056,6 +1056,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get file_open_error => 'Could not open the file';
 
   @override
+  String get chatDelete => 'Delete chat';
+
+  @override
+  String get chatDeleteTitle => 'Delete chat?';
+
+  @override
+  String get chatDeleteBody =>
+      'The conversation disappears only for you. If the other person writes again, the chat comes back with the new messages.';
+
+  @override
+  String get chatDeleted => 'Chat deleted';
+
+  @override
   String get file => 'File';
 
   @override

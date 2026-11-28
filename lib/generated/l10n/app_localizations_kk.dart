@@ -1056,6 +1056,19 @@ class AppLocalizationsKk extends AppLocalizations {
   String get file_open_error => 'Файлды ашу мүмкін болмады';
 
   @override
+  String get chatDelete => 'Чатты жою';
+
+  @override
+  String get chatDeleteTitle => 'Чатты жою керек пе?';
+
+  @override
+  String get chatDeleteBody =>
+      'Хат алмасу тек сізде жойылады. Әңгімелесуші қайта жазса, чат жаңа хабарламалармен қайта пайда болады.';
+
+  @override
+  String get chatDeleted => 'Чат жойылды';
+
+  @override
   String get file => 'Файл';
 
   @override

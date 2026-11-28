@@ -1060,6 +1060,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get file_open_error => 'Не удалось открыть файл';
 
   @override
+  String get chatDelete => 'Удалить чат';
+
+  @override
+  String get chatDeleteTitle => 'Удалить чат?';
+
+  @override
+  String get chatDeleteBody =>
+      'Переписка исчезнет только у вас. Если собеседник напишет снова, чат появится с новыми сообщениями.';
+
+  @override
+  String get chatDeleted => 'Чат удалён';
+
+  @override
   String get file => 'Файл';
 
   @override

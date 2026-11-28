@@ -20,6 +20,7 @@ import 'package:megaladon/logic/screens/profile/profile_screen_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/chat/attach_source_modal.dart';
 import 'package:megaladon/presentation/widgets/chat/chat_app_bar_title.dart';
+import 'package:megaladon/presentation/widgets/chat/delete_chat.dart';
 import 'package:megaladon/presentation/widgets/image_viewer.dart';
 import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/safety/safety_sheets.dart';
@@ -158,25 +159,32 @@ class _DetailsChatScreenState extends State<DetailsChatScreen> {
         .toColor();
   }
 
-  /// Меню «Пожаловаться / Заблокировать» на собеседника. Удалённый аккаунт
-  /// жаловаться не на кого.
+  /// Меню «Удалить чат / Пожаловаться / Заблокировать». На удалённый аккаунт
+  /// жаловаться не на кого — остаётся только удаление.
   void _companionActions() {
     final companion = _chatOf(context.read<ChatCubit>().state).companion ??
         widget.chat.companion;
-    if (companion == null || companion.isDeleted) return;
     showUserActionsSheet(
       context,
       user: UserModel(
-        id: companion.id,
-        name: companion.name,
+        id: companion?.id ?? 0,
+        name: companion?.name ?? '',
         countOrders: null,
         phone: null,
-        photo: companion.photoUrl,
+        photo: companion?.photoUrl,
         city: null,
         executor: null,
         store: null,
+        isDeleted: companion == null || companion.isDeleted,
       ),
+      onDeleteChat: _deleteChat,
     );
+  }
+
+  Future<void> _deleteChat() async {
+    if (await deleteChatFlow(context, widget.chat.id) && mounted) {
+      context.router.pop();
+    }
   }
 
   @override

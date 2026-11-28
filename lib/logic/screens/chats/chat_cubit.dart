@@ -369,6 +369,25 @@ class ChatCubit extends Cubit<ChatState> with WidgetsBindingObserver {
     emit(state.copyWith(errorMessages: map));
   }
 
+  // --- Удаление ------------------------------------------------------------
+
+  /// Удалить чат «у себя». Из списка он уходит сразу, не дожидаясь сети;
+  /// если сервер отказал — список перечитывается и чат возвращается, ошибка
+  /// уходит вызывающему, чтобы показать её человеку.
+  Future<void> deleteChat(int chatId) async {
+    if (state.activeChatId == chatId) closeChat();
+    emit(state.copyWith(
+      chats: state.chats.where((c) => c.id != chatId).toList(),
+    ));
+    _markedReadUpTo.remove(chatId);
+    try {
+      await _repository.delete(chatId);
+    } catch (error) {
+      await fetchChats(silent: true);
+      rethrow;
+    }
+  }
+
   // --- Создание чатов ------------------------------------------------------
 
   /// «Написать» / «Чат»: создаёт (или переиспользует) личный чат с

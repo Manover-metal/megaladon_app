@@ -2050,6 +2050,30 @@ abstract class AppLocalizations {
   /// **'Could not open the file'**
   String get file_open_error;
 
+  /// No description provided for @chatDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat'**
+  String get chatDelete;
+
+  /// No description provided for @chatDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat?'**
+  String get chatDeleteTitle;
+
+  /// No description provided for @chatDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation disappears only for you. If the other person writes again, the chat comes back with the new messages.'**
+  String get chatDeleteBody;
+
+  /// No description provided for @chatDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat deleted'**
+  String get chatDeleted;
+
   /// No description provided for @file.
   ///
   /// In en, this message translates to:

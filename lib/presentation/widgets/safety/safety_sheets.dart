@@ -19,12 +19,14 @@ String _errorText(BuildContext context, Object error) {
 }
 
 /// Меню «Пожаловаться / Заблокировать» на чужого пользователя. Открывается из
-/// шапки профиля, заказа, объявления и чата.
+/// шапки профиля, заказа, объявления и чата. В чате первым пунктом идёт
+/// [onDeleteChat]; на удалённый аккаунт жаловаться не на кого, остаётся он один.
 Future<void> showUserActionsSheet(
   BuildContext context, {
   required UserModel user,
   ReportTarget target = ReportTarget.user,
   int? targetId,
+  VoidCallback? onDeleteChat,
 }) =>
     showSheet<void>(
       context,
@@ -34,6 +36,7 @@ Future<void> showUserActionsSheet(
           user: user,
           target: target,
           targetId: targetId,
+          onDeleteChat: onDeleteChat,
           // Снекбары и диалоги показываем на экране под шторкой — она к тому
           // моменту уже закрыта.
           host: context,
@@ -47,12 +50,14 @@ class _UserActionsSheet extends StatelessWidget {
     required this.target,
     required this.targetId,
     required this.host,
+    this.onDeleteChat,
   });
 
   final UserModel user;
   final ReportTarget target;
   final int? targetId;
   final BuildContext host;
+  final VoidCallback? onDeleteChat;
 
   Future<void> _report(BuildContext context) async {
     Navigator.of(context).pop();
@@ -109,17 +114,28 @@ class _UserActionsSheet extends StatelessWidget {
     return FilterSheetScaffold(
       title: user.name,
       children: [
-        SheetTile(
-          icon: Icons.flag_outlined,
-          title: l10n.safetyReport,
-          onTap: () => _report(context),
-        ),
-        SheetTile(
-          icon: blocked ? Icons.lock_open_outlined : Icons.block_outlined,
-          title: blocked ? l10n.safetyUnblock : l10n.safetyBlock,
-          color: blocked ? null : Theme.of(context).colorScheme.error,
-          onTap: () => _toggleBlock(context, blocked),
-        ),
+        if (onDeleteChat != null)
+          SheetTile(
+            icon: Icons.delete_outline,
+            title: l10n.chatDelete,
+            onTap: () {
+              Navigator.of(context).pop();
+              onDeleteChat!();
+            },
+          ),
+        if (!user.isDeleted) ...[
+          SheetTile(
+            icon: Icons.flag_outlined,
+            title: l10n.safetyReport,
+            onTap: () => _report(context),
+          ),
+          SheetTile(
+            icon: blocked ? Icons.lock_open_outlined : Icons.block_outlined,
+            title: blocked ? l10n.safetyUnblock : l10n.safetyBlock,
+            color: blocked ? null : Theme.of(context).colorScheme.error,
+            onTap: () => _toggleBlock(context, blocked),
+          ),
+        ],
       ],
     );
   }

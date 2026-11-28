@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/chats/chat_cubit.dart';
 import 'package:megaladon/presentation/widgets/card/chat_card.dart';
+import 'package:megaladon/presentation/widgets/chat/delete_chat.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/message/error_message.dart';
 import 'package:megaladon/presentation/widgets/message/stock_message.dart';
@@ -60,9 +61,16 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                     children: [
                       if (state.chats.isEmpty)
                         StockMessage(name: AppLocalizations.of(context)!.chats),
-                      ...state.chats
-                          .map((chat) => ChatCard(chat: chat))
-                          .toList(),
+                      // Свайп влево — удалить чат «у себя».
+                      for (final chat in state.chats)
+                        Dismissible(
+                          key: ValueKey('chat-${chat.id}'),
+                          direction: DismissDirection.endToStart,
+                          confirmDismiss: (_) =>
+                              deleteChatFlow(context, chat.id),
+                          background: _DeleteBackground(),
+                          child: ChatCard(chat: chat),
+                        ),
                       if (state.status == ChatScreenMainStatus.loading)
                         const Loader(padding: 10)
                       else if (state.status == ChatScreenMainStatus.error)
@@ -75,4 +83,24 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
           ),
         ),
       );
+}
+
+/// Красная подложка под уезжающей карточкой: корзина у правого края.
+class _DeleteBackground extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        decoration: BoxDecoration(
+          color: scheme.error,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(Icons.delete_outline, color: scheme.onError),
+      ),
+    );
+  }
 }

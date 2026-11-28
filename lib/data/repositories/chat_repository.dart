@@ -30,6 +30,11 @@ class ChatRepository {
             : null;
       });
 
+  // Удаляет чат «у себя»: на сервере это soft delete членства, собеседник
+  // переписку не теряет.
+  Future<void> delete(int chatId) =>
+      ApiService.I.delete<dynamic>('/chat/$chatId');
+
   // Помечает прочитанными сообщения собеседника в чате [chatId].
   Future<void> markRead(int chatId) =>
       ApiService.I.post<dynamic>('/chat/$chatId/read');
