@@ -103,22 +103,19 @@ class FilterSheetScaffold extends StatelessWidget {
   }
 }
 
-/// Подпись секции в шторке: маленькая серая, как заголовки разделов на
-/// детальных экранах. Прежние 20 px янтарным спорили с полями.
+/// Подпись секции в шторке: та же, что подпись поля у CategoryPicker и
+/// TextFieldApp — обычный шрифт цвета `secondary`. Отступы повторяют
+/// поле: 5 сверху от предыдущего поля (у него свои 5 снизу), 5 до рамки.
 class FilterSectionLabel extends StatelessWidget {
   const FilterSectionLabel(this.text, {super.key});
   final String text;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 14, bottom: 6),
+        padding: const EdgeInsets.only(top: 10, bottom: 5),
         child: Text(
           text,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: Theme.of(context).colorScheme.secondary,
-          ),
+          style: TextStyle(color: Theme.of(context).colorScheme.secondary),
         ),
       );
 }

@@ -41,11 +41,14 @@ void main() {
     expect(find.text('Применить'), findsOneWidget);
   });
 
-  testWidgets('подпись секции рисуется маленьким серым текстом',
+  testWidgets('подпись секции — как подпись поля: обычный шрифт, secondary',
       (tester) async {
     await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: FilterSectionLabel('Цена, ₸'))));
     final text = tester.widget<Text>(find.text('Цена, ₸'));
-    expect(text.style!.fontSize, 13);
+    final scheme = Theme.of(tester.element(find.text('Цена, ₸'))).colorScheme;
+    expect(text.style!.fontSize, isNull);
+    expect(text.style!.fontWeight, isNull);
+    expect(text.style!.color, scheme.secondary);
   });
 }
