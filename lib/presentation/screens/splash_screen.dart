@@ -77,127 +77,117 @@ class _SplashScreenState extends State<SplashScreen> {
                       AdRouter(),
                       ProfileRouter(),
                     ],
+                    // Плавающая пилюля: отдельная от контента панель с тенью,
+                    // «+» — её центральный пункт, а не FAB поверх пустой доли.
                     bottomNavigationBuilder: (context, tabsRouter) => SafeArea(
                       top: false,
-                      child: Stack(
-                        alignment: Alignment.bottomCenter,
-                        children: [
-                          SizedBox(
-                              // Иконка (25) + подпись (10pt) + индикатор активного таба
-                              // с отступами. Табы делят ширину поровну через Expanded,
-                              // пятая доля — пустая, под центральной кнопкой «+».
-                              height: 66,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: IntroStepBuilder(
-                                        builder: (context, key) => Tab(
-                                              key: key,
-                                              icon: IconPack.basket,
-                                              label:
-                                                  AppLocalizations.of(context)!
-                                                      .tabOrders,
-                                              isActive:
-                                                  0 == tabsRouter.activeIndex,
-                                              click:
-                                                  _handleClick(tabsRouter, 0),
-                                              doubleClick: _doubleTap(
-                                                  context,
-                                                  const InitialRouter(
-                                                      children: [
-                                                        OrderRouter()
-                                                      ])),
-                                            ),
-                                        order: 1,
-                                        group: _introGroup,
-                                        overlayBuilder: (params) => Text(
-                                            AppLocalizations.of(context)!
-                                                .introOrders),
-                                        onWidgetLoad: _introStart(context)),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                        child: Container(
+                          height: 64,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.tertiary,
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(
+                                color:
+                                    Theme.of(context).colorScheme.onTertiary),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x1F1E293B),
+                                blurRadius: 24,
+                                offset: Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: IntroStepBuilder(
+                                    builder: (context, key) => Tab(
+                                          key: key,
+                                          icon: IconPack.basket,
+                                          label: AppLocalizations.of(context)!
+                                              .tabOrders,
+                                          isActive: 0 == tabsRouter.activeIndex,
+                                          click: _handleClick(tabsRouter, 0),
+                                          doubleClick: _doubleTap(
+                                              context,
+                                              const InitialRouter(
+                                                  children: [OrderRouter()])),
+                                        ),
+                                    order: 1,
+                                    group: _introGroup,
+                                    overlayBuilder: (params) => Text(
+                                        AppLocalizations.of(context)!
+                                            .introOrders),
+                                    onWidgetLoad: _introStart(context)),
+                              ),
+                              Expanded(
+                                child: IntroStepBuilder(
+                                  builder: (context, key) => Tab(
+                                    key: key,
+                                    icon: IconPack.market,
+                                    label:
+                                        AppLocalizations.of(context)!.tabStores,
+                                    isActive: 1 == tabsRouter.activeIndex,
+                                    click: _handleClick(tabsRouter, 1),
+                                    doubleClick: _doubleTap(
+                                        context,
+                                        const InitialRouter(
+                                            children: [StoreRouter()])),
                                   ),
-                                  Expanded(
-                                    child: IntroStepBuilder(
-                                      builder: (context, key) => Tab(
-                                        key: key,
-                                        icon: IconPack.market,
-                                        label: AppLocalizations.of(context)!
-                                            .tabStores,
-                                        isActive: 1 == tabsRouter.activeIndex,
-                                        click: _handleClick(tabsRouter, 1),
-                                        doubleClick: _doubleTap(
-                                            context,
-                                            const InitialRouter(
-                                                children: [StoreRouter()])),
-                                      ),
-                                      order: 2,
-                                      group: _introGroup,
-                                      overlayBuilder: (params) => Text(
-                                          AppLocalizations.of(context)!
-                                              .introStores),
-                                    ),
-                                  ),
-                                  const Expanded(child: SizedBox.shrink()),
-                                  Expanded(
-                                    child: IntroStepBuilder(
-                                      builder: (context, key) => Tab(
-                                        key: key,
-                                        icon: Icons
-                                            .account_balance_wallet_outlined,
-                                        label: AppLocalizations.of(context)!
-                                            .tabAds,
-                                        isActive: 2 == tabsRouter.activeIndex,
-                                        click: _handleClick(tabsRouter, 2),
-                                        doubleClick: _doubleTap(
-                                            context,
-                                            const InitialRouter(
-                                                children: [AdRouter()])),
-                                      ),
-                                      order: 3,
-                                      group: _introGroup,
-                                      overlayBuilder: (params) => Text(
-                                          AppLocalizations.of(context)!
-                                              .introAds),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: IntroStepBuilder(
-                                      builder: (context, key) => Tab(
-                                        key: key,
-                                        icon: IconPack.profile,
-                                        label: AppLocalizations.of(context)!
-                                            .tabProfile,
-                                        isActive: 3 == tabsRouter.activeIndex,
-                                        click: _handleClick(tabsRouter, 3),
-                                        doubleClick: _doubleTap(
-                                            context,
-                                            const InitialRouter(
-                                                children: [ProfileRouter()])),
-                                      ),
-                                      order: 4,
-                                      group: _introGroup,
-                                      overlayBuilder: (params) => Text(
-                                          AppLocalizations.of(context)!
-                                              .introProfile),
-                                    ),
-                                  ),
-                                ],
-                              )),
-                          Positioned(
-                            child: Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: FloatingActionButton(
-                                onPressed: _add(context),
-                                backgroundColor:
-                                    Theme.of(context).colorScheme.primary,
-                                child: Icon(
-                                  Icons.add,
-                                  color: Theme.of(context).colorScheme.surface,
-                                  size: 40,
+                                  order: 2,
+                                  group: _introGroup,
+                                  overlayBuilder: (params) => Text(
+                                      AppLocalizations.of(context)!
+                                          .introStores),
                                 ),
                               ),
-                            ),
-                          )
-                        ],
+                              Expanded(
+                                  child: _AddButton(onPressed: _add(context))),
+                              Expanded(
+                                child: IntroStepBuilder(
+                                  builder: (context, key) => Tab(
+                                    key: key,
+                                    icon: Icons.account_balance_wallet_outlined,
+                                    label: AppLocalizations.of(context)!.tabAds,
+                                    isActive: 2 == tabsRouter.activeIndex,
+                                    click: _handleClick(tabsRouter, 2),
+                                    doubleClick: _doubleTap(
+                                        context,
+                                        const InitialRouter(
+                                            children: [AdRouter()])),
+                                  ),
+                                  order: 3,
+                                  group: _introGroup,
+                                  overlayBuilder: (params) => Text(
+                                      AppLocalizations.of(context)!.introAds),
+                                ),
+                              ),
+                              Expanded(
+                                child: IntroStepBuilder(
+                                  builder: (context, key) => Tab(
+                                    key: key,
+                                    icon: IconPack.profile,
+                                    label: AppLocalizations.of(context)!
+                                        .tabProfile,
+                                    isActive: 3 == tabsRouter.activeIndex,
+                                    click: _handleClick(tabsRouter, 3),
+                                    doubleClick: _doubleTap(
+                                        context,
+                                        const InitialRouter(
+                                            children: [ProfileRouter()])),
+                                  ),
+                                  order: 4,
+                                  group: _introGroup,
+                                  overlayBuilder: (params) => Text(
+                                      AppLocalizations.of(context)!
+                                          .introProfile),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   )))));
@@ -222,42 +212,71 @@ class Tab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isActive
-        ? Theme.of(context).colorScheme.primary
-        : Theme.of(context).colorScheme.onSecondary;
+    final scheme = Theme.of(context).colorScheme;
+    // Неактивный — серый secondary, а не onSecondary: в светлой теме тот
+    // равен primary, и активный таб от остальных было не отличить.
+    final color = isActive ? scheme.primary : scheme.secondary;
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: click,
       onDoubleTap: doubleClick,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 25),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: color,
-                fontSize: 10,
-                height: 1.2,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+      child: Center(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          constraints: const BoxConstraints(minWidth: 60),
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+          decoration: BoxDecoration(
+            color: isActive
+                ? scheme.primary.withValues(alpha: 0.12)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color, size: 22),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 10,
+                  height: 1.2,
+                  fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
+                ),
               ),
-            ),
-            const SizedBox(height: 3),
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              height: 3,
-              width: 20,
-              decoration: BoxDecoration(
-                color: isActive ? color : Colors.transparent,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «+» в центре пилюли: янтарный круг 48, открывает меню «Создать».
+class _AddButton extends StatelessWidget {
+  const _AddButton({required this.onPressed});
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Center(
+      child: Material(
+        color: scheme.primary,
+        shape: const CircleBorder(),
+        elevation: 4,
+        shadowColor: scheme.primary.withValues(alpha: 0.35),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onPressed,
+          child: SizedBox(
+            width: 48,
+            height: 48,
+            child: Icon(Icons.add, color: scheme.onPrimary, size: 26),
+          ),
         ),
       ),
     );
