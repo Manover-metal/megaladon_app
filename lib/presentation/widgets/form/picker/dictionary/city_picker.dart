@@ -76,11 +76,7 @@ class _CityPickerState extends State<CityPicker> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.label,
-                  style:
-                      TextStyle(color: Theme.of(context).colorScheme.secondary),
-                ),
+                FieldLabel(widget.label),
                 const SizedBox(height: 5),
                 Container(
                   width: double.infinity,

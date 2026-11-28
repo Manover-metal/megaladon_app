@@ -27,10 +27,7 @@ class OfferPriceTypePicker extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (label != null) ...[
-            Text(
-              label!,
-              style: TextStyle(color: Theme.of(context).colorScheme.secondary),
-            ),
+            FieldLabel(label!),
             const SizedBox(height: 5),
           ],
           Container(

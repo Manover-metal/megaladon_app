@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/form/field_style.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:megaladon/presentation/widgets/bottom_sheet/filters/filter_sheet_scaffold.dart';
 
@@ -41,14 +42,11 @@ void main() {
     expect(find.text('Применить'), findsOneWidget);
   });
 
-  testWidgets('подпись секции — как подпись поля: обычный шрифт, secondary',
+  testWidgets('подпись секции — та же FieldLabel, что над полями',
       (tester) async {
     await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: FilterSectionLabel('Цена, ₸'))));
-    final text = tester.widget<Text>(find.text('Цена, ₸'));
-    final scheme = Theme.of(tester.element(find.text('Цена, ₸'))).colorScheme;
-    expect(text.style!.fontSize, isNull);
-    expect(text.style!.fontWeight, isNull);
-    expect(text.style!.color, scheme.secondary);
+    expect(find.byType(FieldLabel), findsOneWidget);
+    expect(find.text('ЦЕНА, ₸'), findsOneWidget);
   });
 }

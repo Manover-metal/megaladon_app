@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/form/field_style.dart';
 import 'package:megaladon/data/models/contact_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/widgets/form/field/phone_field.dart';
@@ -148,11 +149,7 @@ class _ContactTypePickerState extends State<ContactTypePicker> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    widget.label,
-                    style: TextStyle(
-                        color: Theme.of(context).colorScheme.secondary),
-                  ),
+                  FieldLabel(widget.label),
                   const SizedBox(height: 5),
                   Container(
                     width: double.infinity,

@@ -88,11 +88,7 @@ class _CategoryPickerState extends State<CategoryPicker> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.label,
-                  style:
-                      TextStyle(color: Theme.of(context).colorScheme.secondary),
-                ),
+                FieldLabel(widget.label),
                 const SizedBox(height: 5),
                 Container(
                   width: double.infinity,
@@ -137,8 +133,8 @@ class CategoryMultiPickerController extends ValueNotifier<List<CategoryModel>> {
 }
 
 /// Несколько конечных категорий: выбор на [CategorySelectionScreen] с
-/// галочками, выбранные — чипами с крестиком. Подпись поля даёт обёртка
-/// (AuthFieldGroup), [label] — заголовок экрана выбора.
+/// галочками, выбранные — чипами с крестиком под кнопкой. [label] — подпись
+/// поля и заголовок экрана выбора.
 class CategoryMultiPicker extends StatefulWidget {
   const CategoryMultiPicker(
       {required this.label,
@@ -191,18 +187,7 @@ class _CategoryMultiPickerState extends State<CategoryMultiPicker> {
           builder: (context, categories, child) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (categories.isNotEmpty)
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (final c in categories)
-                      InputChip(
-                        label: Text(c.name),
-                        onDeleted: () => widget.controller._remove(c),
-                      ),
-                  ],
-                ),
+              FieldLabel(widget.label),
               const SizedBox(height: 5),
               GestureDetector(
                 onTap: _handleClick,
@@ -225,6 +210,21 @@ class _CategoryMultiPickerState extends State<CategoryMultiPicker> {
                   ),
                 ),
               ),
+              if (categories.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final c in categories)
+                        InputChip(
+                          label: Text(c.name),
+                          onDeleted: () => widget.controller._remove(c),
+                        ),
+                    ],
+                  ),
+                ),
               if (widget.errorText != null) _ErrorText(widget.errorText!),
             ],
           ),

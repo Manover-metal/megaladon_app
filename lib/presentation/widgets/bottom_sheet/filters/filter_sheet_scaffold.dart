@@ -103,9 +103,8 @@ class FilterSheetScaffold extends StatelessWidget {
   }
 }
 
-/// Подпись секции в шторке: та же, что подпись поля у CategoryPicker и
-/// TextFieldApp — обычный шрифт цвета `secondary`. Отступы повторяют
-/// поле: 5 сверху от предыдущего поля (у него свои 5 снизу), 5 до рамки.
+/// Подпись секции в шторке — та же [FieldLabel], что над полями; отступы
+/// повторяют поле: 5 от предыдущего (у него свои 5 снизу), 5 до рамки.
 class FilterSectionLabel extends StatelessWidget {
   const FilterSectionLabel(this.text, {super.key});
   final String text;
@@ -113,10 +112,7 @@ class FilterSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 10, bottom: 5),
-        child: Text(
-          text,
-          style: TextStyle(color: Theme.of(context).colorScheme.secondary),
-        ),
+        child: FieldLabel(text),
       );
 }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/form/field_style.dart';
 import 'package:megaladon/data/models/request/index_period_enum.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 
@@ -84,11 +85,7 @@ class _IndexPeriodPickerState extends State<IndexPeriodPicker> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.label,
-                  style:
-                      TextStyle(color: Theme.of(context).colorScheme.secondary),
-                ),
+                FieldLabel(widget.label),
                 const SizedBox(height: 5),
                 Container(
                   width: double.infinity,

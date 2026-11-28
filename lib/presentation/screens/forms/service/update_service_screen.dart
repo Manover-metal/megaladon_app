@@ -12,7 +12,6 @@ import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/form/update/service/service_update_form_cubit.dart';
 import 'package:megaladon/logic/screens/orders/my/order_screen_my_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
-import 'package:megaladon/presentation/widgets/auth/auth_scaffold.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
@@ -156,20 +155,14 @@ class _UpdateServiceScreenState extends State<UpdateServiceScreen> {
                                 errorText: state.title.displayError
                                     ?.localize(AppLocalizations.of(context)!),
                               ),
-                              AuthFieldGroup(
-                                title: AppLocalizations.of(context)!
-                                    .serviceCategories,
-                                children: [
-                                  CategoryMultiPicker(
-                                      kind: CategoryKind.service,
-                                      label: AppLocalizations.of(context)!
-                                          .serviceCategories,
-                                      controller: _categoriesController,
-                                      errorText: state.categories.displayError
-                                          ?.localize(
-                                              AppLocalizations.of(context)!)),
-                                ],
-                              ),
+                              CategoryMultiPicker(
+                                  kind: CategoryKind.service,
+                                  label: AppLocalizations.of(context)!
+                                      .serviceCategories,
+                                  controller: _categoriesController,
+                                  errorText: state.categories.displayError
+                                      ?.localize(
+                                          AppLocalizations.of(context)!)),
                               CityPicker(
                                   label:
                                       AppLocalizations.of(context)!.choose_city,

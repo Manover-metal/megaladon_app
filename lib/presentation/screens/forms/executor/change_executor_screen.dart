@@ -127,28 +127,13 @@ class _ChangeExecutorScreenState extends State<ChangeExecutorScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
-                AuthFieldGroup(
-                  title: l10n.services,
-                  children: [
-                    CategoryMultiPicker(
-                      label: l10n.services,
-                      controller: _serviceController,
-                      kind: CategoryKind.service,
-                    ),
-                  ],
+                const SizedBox(height: 15),
+                CategoryMultiPicker(
+                  label: l10n.services,
+                  controller: _serviceController,
+                  kind: CategoryKind.service,
+                  errorText: formState.services.displayError?.localize(l10n),
                 ),
-                if (formState.services.displayError != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6, left: 4),
-                    child: Text(
-                      formState.services.displayError!.localize(l10n),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
               ],
             ),
           ),

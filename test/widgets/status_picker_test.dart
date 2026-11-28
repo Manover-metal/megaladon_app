@@ -80,7 +80,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text(label), findsOneWidget);
+    expect(find.text(label.toUpperCase()), findsOneWidget);
     expect(find.text('In work'), findsOneWidget);
   });
 }

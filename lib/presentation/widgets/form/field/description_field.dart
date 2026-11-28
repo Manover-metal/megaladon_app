@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/form/field_style.dart';
 
 class DescriptionFieldApp extends StatelessWidget {
   const DescriptionFieldApp(
@@ -14,10 +15,7 @@ class DescriptionFieldApp extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (label != null)
-              Text(label!,
-                  style: TextStyle(
-                      color: Theme.of(context).colorScheme.secondary)),
+            if (label != null) FieldLabel(label!),
             if (label != null) const SizedBox(height: 5),
             Container(
               width: double.infinity,

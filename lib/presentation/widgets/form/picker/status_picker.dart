@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/form/field_style.dart';
 import 'package:megaladon/data/models/order_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 
@@ -109,11 +110,7 @@ class _StatusPickerState extends State<StatusPicker> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.label,
-                  style:
-                      TextStyle(color: Theme.of(context).colorScheme.secondary),
-                ),
+                FieldLabel(widget.label),
                 const SizedBox(height: 5),
                 Container(
                   width: double.infinity,

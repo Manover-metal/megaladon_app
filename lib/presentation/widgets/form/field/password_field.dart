@@ -22,10 +22,7 @@ class _PasswordFieldAppState extends State<PasswordFieldApp> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.label != null)
-              Text(widget.label!,
-                  style: TextStyle(
-                      color: Theme.of(context).colorScheme.secondary)),
+            if (widget.label != null) FieldLabel(widget.label!),
             if (widget.label != null) const SizedBox(height: 5),
             Container(
               width: double.infinity,

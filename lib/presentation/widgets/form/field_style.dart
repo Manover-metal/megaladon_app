@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:megaladon/presentation/widgets/section/content_section.dart';
 
 /// Оформление полей ввода внутри поддерева.
 ///
@@ -41,4 +42,16 @@ class FieldStyle extends InheritedWidget {
 
   @override
   bool updateShouldNotify(FieldStyle oldWidget) => oldWidget.neutral != neutral;
+}
+
+/// Подпись над полем ввода или пикером: та же, что заголовок группы полей
+/// ([SectionTitle]) — капителью, мелко, цветом `secondary`. Одна подпись на
+/// все поля, пикеры и секции фильтра; раньше поля подписывались обычным
+/// текстом, и рядом с группой «УСЛУГИ» это выглядело двумя разными шрифтами.
+class FieldLabel extends StatelessWidget {
+  const FieldLabel(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => SectionTitle(text);
 }
