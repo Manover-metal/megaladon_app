@@ -131,7 +131,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+                    // Снизу ещё и под плавающее меню (extendBody).
+                    padding: EdgeInsets.fromLTRB(
+                        20, 10, 20, 24 + MediaQuery.paddingOf(context).bottom),
                     sliver: _sliver(context, state),
                   ),
                 ],

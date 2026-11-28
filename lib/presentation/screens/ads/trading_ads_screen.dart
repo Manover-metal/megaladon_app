@@ -167,6 +167,8 @@ class _TradingAdsScreenState extends State<TradingAdsScreen>
                     controller: _scrollServiceController,
                     child: SingleChildScrollView(
                       controller: _scrollServiceController,
+                      padding: EdgeInsets.only(
+                          bottom: MediaQuery.paddingOf(context).bottom),
                       child: Container(
                         constraints: BoxConstraints(
                             minHeight: MediaQuery.of(context).size.height),
@@ -202,6 +204,8 @@ class _TradingAdsScreenState extends State<TradingAdsScreen>
                     controller: _scrollAdvertController,
                     child: SingleChildScrollView(
                       controller: _scrollAdvertController,
+                      padding: EdgeInsets.only(
+                          bottom: MediaQuery.paddingOf(context).bottom),
                       child: Container(
                         constraints: BoxConstraints(
                             minHeight: MediaQuery.of(context).size.height),

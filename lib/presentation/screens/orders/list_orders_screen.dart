@@ -114,6 +114,9 @@ class _ListOrdersScreenState extends State<ListOrdersScreen> {
               controller: _scrollController,
               child: SingleChildScrollView(
                 controller: _scrollController,
+                // Под плавающим меню: тело растянуто под него (extendBody).
+                padding: EdgeInsets.only(
+                    bottom: MediaQuery.paddingOf(context).bottom),
                 child: Container(
                   constraints: BoxConstraints(
                       minHeight: MediaQuery.of(context).size.height),
