@@ -1264,20 +1264,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подписки доступны исполнителям и магазинам. Заполните профиль исполнителя или магазина, чтобы выбрать тариф.';
 
   @override
-  String cardPriceUpTo(String amount) {
-    return 'до $amount ₸';
-  }
-
-  @override
   String cardDays(String days) {
     return '$days дн.';
   }
-
-  @override
-  String get priceRecommendedNote => 'рекомендуемая';
-
-  @override
-  String get priceMaxLabel => 'Максимум';
 
   @override
   String get deadlineLabel => 'Срок';

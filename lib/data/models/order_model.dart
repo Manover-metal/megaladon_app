@@ -63,7 +63,6 @@ class OrderModel extends Equatable {
       required this.statusName,
       required this.createdAt,
       required this.countOffers,
-      this.priceRecommended,
       this.priceMax,
       this.executionDays,
       this.user,
@@ -86,7 +85,6 @@ class OrderModel extends Equatable {
   /// Цены хранятся числом: строку из них делает представление. Раньше
   /// модель держала уже отформатированный текст, и его приходилось разбирать
   /// обратно — например, чтобы подставить цену в форму редактирования.
-  final double? priceRecommended;
   final double? priceMax;
   final int? executionDays;
   final UserModel? user;
@@ -117,7 +115,6 @@ class OrderModel extends Equatable {
   /// Цены с разделителями разрядов — то, что показывают карточка и экран.
   /// Ноль бэкенд присылает вместо «не указана», поэтому показывать его как
   /// цену нельзя: для пустой и нулевой цены текста нет.
-  String? get priceRecommendedText => _priceText(priceRecommended);
 
   String? get priceMaxText => _priceText(priceMax);
 
@@ -132,9 +129,6 @@ class OrderModel extends Equatable {
         id: data['id'] as int,
         title: data['title'] as String,
         description: (data['description'] as String?) ?? '',
-        priceRecommended: data['price_recommended'] != null
-            ? Parser.toDouble(data['price_recommended'])
-            : null,
         priceMax: data['price_max'] != null
             ? Parser.toDouble(data['price_max'])
             : null,
@@ -191,9 +185,6 @@ class OrderModel extends Equatable {
       id: data['id'] as int,
       title: data['title'] as String,
       description: (data['description'] as String?) ?? '',
-      priceRecommended: data['price_recommended'] != null
-          ? Parser.toDouble(data['price_recommended'])
-          : null,
       priceMax:
           data['price_max'] != null ? Parser.toDouble(data['price_max']) : null,
       executionDays: data['execution_days'] != null
@@ -233,7 +224,6 @@ class OrderModel extends Equatable {
         statusName,
         createdAt,
         countOffers,
-        priceRecommended,
         priceMax,
         executionDays,
         user,

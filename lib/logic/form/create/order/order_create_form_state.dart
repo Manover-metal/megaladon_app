@@ -45,7 +45,6 @@ class OrderCreateFormState extends Equatable {
           DescriptionFormModel? description,
           TitleFormModel? title,
           PriceFormModel? priceMax,
-          PriceFormModel? priceRecommended,
           ExecutionDaysFormModel? executionDays,
           OrderCategoryFormModel? category,
           CityFormModel? city,

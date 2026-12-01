@@ -2386,29 +2386,11 @@ abstract class AppLocalizations {
   /// **'Subscriptions are available to executors and stores. Fill in your executor or store profile to pick a plan.'**
   String get subscriptionNoFaces;
 
-  /// No description provided for @cardPriceUpTo.
-  ///
-  /// In en, this message translates to:
-  /// **'up to {amount} ₸'**
-  String cardPriceUpTo(String amount);
-
   /// No description provided for @cardDays.
   ///
   /// In en, this message translates to:
   /// **'{days} d.'**
   String cardDays(String days);
-
-  /// No description provided for @priceRecommendedNote.
-  ///
-  /// In en, this message translates to:
-  /// **'recommended'**
-  String get priceRecommendedNote;
-
-  /// No description provided for @priceMaxLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum'**
-  String get priceMaxLabel;
 
   /// No description provided for @deadlineLabel.
   ///

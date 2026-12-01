@@ -1261,20 +1261,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Subscriptions are available to executors and stores. Fill in your executor or store profile to pick a plan.';
 
   @override
-  String cardPriceUpTo(String amount) {
-    return 'up to $amount ₸';
-  }
-
-  @override
   String cardDays(String days) {
     return '$days d.';
   }
-
-  @override
-  String get priceRecommendedNote => 'recommended';
-
-  @override
-  String get priceMaxLabel => 'Maximum';
 
   @override
   String get deadlineLabel => 'Deadline';

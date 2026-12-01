@@ -7,12 +7,10 @@ class OrderCreateRequestParams {
       required this.categoryId,
       required this.cityId,
       required this.files,
-      this.priceRecommended,
       this.priceMax,
       this.executionDays});
   final String title;
   final String description;
-  final int? priceRecommended;
   final int? priceMax;
   final int? executionDays;
   final int categoryId;
@@ -23,7 +21,6 @@ class OrderCreateRequestParams {
     var data = FormData.fromMap({
       'title': title,
       'description': description,
-      'price_recommended': priceRecommended,
       'price_max': priceMax,
       'execution_days': executionDays,
       'category_id': categoryId,

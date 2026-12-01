@@ -864,14 +864,6 @@
   "subscriptionTerms": "Subscription terms",
   "subscriptionPlansEmpty": "No plans available yet",
   "subscriptionNoFaces": "Subscriptions are available to executors and stores. Fill in your executor or store profile to pick a plan.",
-  "cardPriceUpTo": "up to {amount} ₸",
-  "@cardPriceUpTo": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "cardDays": "{days} d.",
   "@cardDays": {
     "placeholders": {
@@ -880,8 +872,6 @@
       }
     }
   },
-  "priceRecommendedNote": "recommended",
-  "priceMaxLabel": "Maximum",
   "deadlineLabel": "Deadline",
   "offersLabel": "Offers",
   "priceFromAmount": "from {amount} ₸",

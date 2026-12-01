@@ -1261,20 +1261,9 @@ class AppLocalizationsKk extends AppLocalizations {
       'Жазылымдар орындаушылар мен дүкендерге қолжетімді. Тариф таңдау үшін орындаушы немесе дүкен профилін толтырыңыз.';
 
   @override
-  String cardPriceUpTo(String amount) {
-    return '$amount ₸ дейін';
-  }
-
-  @override
   String cardDays(String days) {
     return '$days күн';
   }
-
-  @override
-  String get priceRecommendedNote => 'ұсынылған';
-
-  @override
-  String get priceMaxLabel => 'Максимум';
 
   @override
   String get deadlineLabel => 'Мерзімі';
