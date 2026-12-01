@@ -39,7 +39,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.text('Завершить работу?'), findsOneWidget);
-    expect(find.textContaining('вернуть его в работу'), findsOneWidget);
+    expect(find.textContaining('Отменить нельзя'), findsOneWidget);
     await tester.tap(find.text('Отмена'));
     await tester.pumpAndSettle();
     expect(result, isFalse);

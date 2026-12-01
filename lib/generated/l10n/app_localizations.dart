@@ -2077,7 +2077,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderCompleteBody.
   ///
   /// In en, this message translates to:
-  /// **'The order becomes «Completed» and cannot be reopened. After that you can leave a review for the executor.'**
+  /// **'The order becomes «Completed». This cannot be undone.'**
   String get orderCompleteBody;
 
   /// No description provided for @chatDeleted.

@@ -1076,7 +1076,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get orderCompleteBody =>
-      'Заказ перейдёт в статус «Выполнен», вернуть его в работу будет нельзя. После этого вы сможете оставить отзыв исполнителю.';
+      'Заказ перейдёт в «Выполнен». Отменить нельзя.';
 
   @override
   String get chatDeleted => 'Чат удалён';

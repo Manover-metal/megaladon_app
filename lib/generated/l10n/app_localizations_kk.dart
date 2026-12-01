@@ -1072,7 +1072,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get orderCompleteBody =>
-      'Тапсырыс «Орындалды» мәртебесіне өтеді, оны қайта жұмысқа қайтару мүмкін болмайды. Содан кейін орындаушыға пікір қалдыра аласыз.';
+      'Тапсырыс «Орындалды» болады. Қайтару мүмкін емес.';
 
   @override
   String get chatDeleted => 'Чат жойылды';

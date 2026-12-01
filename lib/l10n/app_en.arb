@@ -744,7 +744,7 @@
   "chatDeleteBody": "The conversation disappears only for you. If the other person writes again, the chat comes back with the new messages.",
   "orderCompleteTitle": "Finish the work?",
   "@orderCompleteTitle": {},
-  "orderCompleteBody": "The order becomes «Completed» and cannot be reopened. After that you can leave a review for the executor.",
+  "orderCompleteBody": "The order becomes «Completed». This cannot be undone.",
   "@orderCompleteBody": {},
   "chatDeleted": "Chat deleted",
   "@chat_unknown_companion": {},

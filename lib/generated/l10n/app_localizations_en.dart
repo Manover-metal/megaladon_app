@@ -1072,7 +1072,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderCompleteBody =>
-      'The order becomes «Completed» and cannot be reopened. After that you can leave a review for the executor.';
+      'The order becomes «Completed». This cannot be undone.';
 
   @override
   String get chatDeleted => 'Chat deleted';
