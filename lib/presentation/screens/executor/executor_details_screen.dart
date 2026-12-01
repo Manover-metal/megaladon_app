@@ -13,6 +13,7 @@ import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/rating/rating_stars.dart';
 import 'package:megaladon/presentation/widgets/review/user_reviews_section.dart';
 import 'package:megaladon/presentation/widgets/section/content_section.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 
 class DetailsExecutorScreen extends StatefulWidget {
   const DetailsExecutorScreen({required this.executorId, super.key});
@@ -65,7 +66,7 @@ class _DetailsExecutorScreenState extends State<DetailsExecutorScreen> {
             BlocBuilder<ExecutorScreenDetailsCubit, ExecutorScreenDetailsState>(
           builder: (context, state) {
             if (state is! ExecutorScreenDetailsSuccess) {
-              return const SizedBox.shrink();
+              return const EmptyBottomBar();
             }
 
             return _ContactBar(
@@ -344,7 +345,7 @@ class _ContactBar extends StatelessWidget {
               executor.isDeleted ||
               stateUser.user == null ||
               stateUser.user!.id == userId) {
-            return const SizedBox.shrink();
+            return const EmptyBottomBar();
           }
 
           final scheme = Theme.of(context).colorScheme;

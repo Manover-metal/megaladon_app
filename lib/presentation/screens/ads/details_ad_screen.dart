@@ -26,6 +26,7 @@ import 'package:megaladon/presentation/widgets/section/content_section.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 import 'package:megaladon/presentation/widgets/text/hint_text.dart';
 import 'package:megaladon/presentation/widgets/tiles/user_tile.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class DetailsAdScreen extends StatefulWidget {
@@ -181,7 +182,7 @@ class _DetailsAdScreenState extends State<DetailsAdScreen> {
               BlocBuilder<AdvertScreenDetailsCubit, AdvertScreenDetailsState>(
             builder: (context, state) {
               if (state is! AdvertScreenDetailsSuccess) {
-                return const SizedBox.shrink();
+                return const EmptyBottomBar();
               }
 
               return _ContactBar(
@@ -510,7 +511,7 @@ class _ContactBar extends StatelessWidget {
               author == null ||
               author.isDeleted ||
               author.id == stateUser.user?.id) {
-            return const SizedBox.shrink();
+            return const EmptyBottomBar();
           }
 
           final access = _access(context, stateUser, author);

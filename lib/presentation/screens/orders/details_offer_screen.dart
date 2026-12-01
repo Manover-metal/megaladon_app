@@ -19,6 +19,7 @@ import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/review/user_reviews_section.dart';
 import 'package:megaladon/presentation/widgets/section/content_section.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 
 class DetailsOfferScreen extends StatefulWidget {
   const DetailsOfferScreen(
@@ -110,7 +111,7 @@ class _DetailsOfferScreenState extends State<DetailsOfferScreen> {
               BlocBuilder<OfferScreenDetailsCubit, OfferScreenDetailsState>(
             builder: (context, state) {
               if (state is! OfferScreenDetailsSuccess || _isOwn(state.offer)) {
-                return const SizedBox.shrink();
+                return const EmptyBottomBar();
               }
 
               return _DecisionBar(
@@ -338,7 +339,7 @@ class _DecisionBar extends StatelessWidget {
 
     // Удалённый аккаунт назначить исполнителем нельзя (бэкенд такой запрос
     // отклоняет), и написать ему тоже некуда.
-    if (executor == null || executor.isDeleted) return const SizedBox.shrink();
+    if (executor == null || executor.isDeleted) return const EmptyBottomBar();
 
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;

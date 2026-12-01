@@ -19,6 +19,7 @@ import 'package:megaladon/presentation/widgets/review/user_reviews_section.dart'
 import 'package:megaladon/presentation/widgets/safety/safety_sheets.dart';
 import 'package:megaladon/presentation/widgets/section/content_section.dart';
 import 'package:megaladon/presentation/widgets/text/hint_text.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class UserProfileScreen extends StatelessWidget {
@@ -92,7 +93,7 @@ class _UserProfileViewState extends State<_UserProfileView> {
       ),
       bottomNavigationBar: BlocBuilder<UserProfileCubit, UserProfileState>(
         builder: (context, state) => state.user == null
-            ? const SizedBox.shrink()
+            ? const EmptyBottomBar()
             : _ContactBar(user: state.user!),
       ),
     );
@@ -305,7 +306,7 @@ class _ContactBar extends StatelessWidget {
     final contactBlocked =
         blocked || (executor != null && !executor.hasActiveSubscription);
 
-    if (user.phone == null && isGuest) return const SizedBox.shrink();
+    if (user.phone == null && isGuest) return const EmptyBottomBar();
 
     return Container(
       decoration: BoxDecoration(

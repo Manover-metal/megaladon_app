@@ -25,6 +25,7 @@ import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 import 'package:megaladon/presentation/widgets/contact/contact_link.dart';
 import 'package:megaladon/core/utils/phone_format.dart';
 import 'package:megaladon/data/models/contact_model.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class DetailsStoreScreen extends StatefulWidget {
@@ -101,7 +102,7 @@ class _DetailsStoreScreenState extends State<DetailsStoreScreen> {
               BlocBuilder<StoreScreenDetailsCubit, StoreScreenDetailsState>(
             builder: (context, state) {
               if (state is! StoreScreenDetailsSuccess) {
-                return const SizedBox.shrink();
+                return const EmptyBottomBar();
               }
 
               return _StoreActionBar(

@@ -28,6 +28,7 @@ import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 import 'package:megaladon/presentation/widgets/text/hint_text.dart';
 import 'package:megaladon/presentation/widgets/tiles/executor_tile.dart';
 import 'package:megaladon/presentation/widgets/tiles/user_tile.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 
 class DetailsOrderScreen extends StatefulWidget {
   const DetailsOrderScreen({required this.orderId, super.key});
@@ -70,7 +71,10 @@ class _DetailsOrderScreenState extends State<DetailsOrderScreen> {
   /// открывает ChatOpenListener; заготовку ChatCubit подставит, только если
   /// с этим заказчиком ещё не общались.
   Future<void> _toChat(OrderModel order) async {
-    final companionId = order.user?.id;
+    // Заказчику собеседник — назначенный исполнитель, остальным — заказчик.
+    final me = context.read<ProfileScreenCubit>().state.user;
+    final companionId =
+        order.user?.id == me?.id ? order.executor?.userId : order.user?.id;
     if (companionId == null) return;
     await context.read<ChatCubit>().openChatWith(
           companionId,
@@ -243,7 +247,7 @@ class _DetailsOrderScreenState extends State<DetailsOrderScreen> {
               BlocBuilder<OrderScreenDetailsCubit, OrderScreenDetailsState>(
             builder: (context, state) {
               final order = state.order;
-              if (order == null) return const SizedBox.shrink();
+              if (order == null) return const EmptyBottomBar();
 
               final myOfferId = state.myOfferId;
 
@@ -461,6 +465,58 @@ class _ActionBar extends StatelessWidget {
       }
     }
 
+    // Заказ в работе: заказчик и назначенный исполнитель переписываются
+    // напрямую. Подписку здесь уже не проверяем — исполнитель выбран, а
+    // бэкенд чат по подписке не режет.
+    if (order.status == OrderStatus.hasExecutor) {
+      final executor = order.executor;
+      final isExecutor = executor?.userId == user.id;
+      if (isOwner) {
+        final canChat = executor?.userId != null && !executor!.isDeleted;
+        return [
+          Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: ElevatedButtonApp(
+                    text: l10n.to_finish_work, onPressed: onComplete),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButtonApp(
+                  text: l10n.chat,
+                  onPressed: canChat ? onChat : null,
+                ),
+              ),
+            ],
+          ),
+        ];
+      }
+      if (isExecutor) {
+        final canChat = order.user?.isDeleted != true;
+        return [
+          Row(
+            children: [
+              if (myOfferId != null) ...[
+                Expanded(
+                  flex: 2,
+                  child: ElevatedButtonApp(
+                      text: l10n.viewMyOffer, onPressed: onViewOffer),
+                ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: OutlinedButtonApp(
+                  text: l10n.chat,
+                  onPressed: canChat ? onChat : null,
+                ),
+              ),
+            ],
+          ),
+        ];
+      }
+    }
+
     // Уже откликался: второго отклика бэкенд не примет, а изменить отклик
     // нельзя — вместо «Предложить услуги» даём посмотреть свой. Чат — как
     // и раньше: пока заказ активен, заказчик не удалён и есть подписка.
@@ -541,11 +597,6 @@ class _ActionBar extends StatelessWidget {
           ),
         ];
       }
-      if (order.status == OrderStatus.hasExecutor) {
-        return [
-          ElevatedButtonApp(text: l10n.to_finish_work, onPressed: onComplete),
-        ];
-      }
     }
 
     return const [];
@@ -556,7 +607,7 @@ class _ActionBar extends StatelessWidget {
       BlocBuilder<ProfileScreenCubit, ProfileScreenState>(
         builder: (context, stateUser) {
           final children = _children(context, stateUser);
-          if (children.isEmpty) return const SizedBox.shrink();
+          if (children.isEmpty) return const EmptyBottomBar();
 
           final scheme = Theme.of(context).colorScheme;
 
