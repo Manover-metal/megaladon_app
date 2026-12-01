@@ -131,7 +131,7 @@ class OrderModel extends Equatable {
   static OrderModel fromJsonMini(Map<String, dynamic> data) => OrderModel(
         id: data['id'] as int,
         title: data['title'] as String,
-        description: data['description'] as String,
+        description: (data['description'] as String?) ?? '',
         priceRecommended: data['price_recommended'] != null
             ? Parser.toDouble(data['price_recommended'])
             : null,
@@ -190,7 +190,7 @@ class OrderModel extends Equatable {
     return OrderModel(
       id: data['id'] as int,
       title: data['title'] as String,
-      description: data['description'] as String,
+      description: (data['description'] as String?) ?? '',
       priceRecommended: data['price_recommended'] != null
           ? Parser.toDouble(data['price_recommended'])
           : null,

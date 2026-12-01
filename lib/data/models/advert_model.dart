@@ -24,7 +24,7 @@ class AdvertModel extends Equatable {
   factory AdvertModel.fromJsonAll(Map<String, dynamic> data) => AdvertModel(
       id: data['id'] as int,
       title: data['title'] as String,
-      description: data['description'] as String,
+      description: (data['description'] as String?) ?? '',
       price: data['price'] != null ? Parser.toInt(data['price']) : null,
       media: data['media'] != null ? FileModel.listFromJson(data['media']) : [],
       category: data['category'] != null

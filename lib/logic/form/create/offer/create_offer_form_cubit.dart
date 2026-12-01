@@ -28,7 +28,7 @@ class CreateOfferFormCubit extends Cubit<CreateOfferFormState> {
     required String date,
   }) {
     // Описание в отклике необязательно — проверяем только лимит длины.
-    var descriptionForm = DescriptionFormModel.dirtyOptional(description);
+    var descriptionForm = DescriptionFormModel.dirty(description);
     var priceFormModel = PriceFormModel.dirty(price);
     var cityForm = CityFormModel.dirty(city?.id);
     var dateForm = DateOfferFormModel.dirty(date);
