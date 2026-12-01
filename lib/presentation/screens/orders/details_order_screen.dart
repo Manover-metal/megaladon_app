@@ -361,6 +361,7 @@ class _Participant extends StatelessWidget {
               padding: EdgeInsets.only(top: gap),
               child: ContentSection(
                 title: l10n.customer,
+                padding: EdgeInsets.zero,
                 child: UserTile(
                   user: order.user!,
                   // Условие «не я» уже обеспечено внешним if — здесь
@@ -382,6 +383,7 @@ class _Participant extends StatelessWidget {
               padding: EdgeInsets.only(top: gap),
               child: ContentSection(
                 title: l10n.executorLabel,
+                padding: EdgeInsets.zero,
                 child: ExecutorTile(
                   executor: order.executor!,
                   // Заказчик рядом открывается, а исполнитель — нет: тут

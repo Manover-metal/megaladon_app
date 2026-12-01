@@ -78,7 +78,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 children: [
                   const SizedBox(height: 20),
                   if (widget.order.executor != null) ...[
-                    ExecutorTile(executor: widget.order.executor!),
+                    ExecutorTile(
+                        executor: widget.order.executor!,
+                        padding: EdgeInsets.zero),
                     const SizedBox(height: 20),
                   ],
                   StarPicker(controller: controller),

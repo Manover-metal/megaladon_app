@@ -36,15 +36,21 @@ class CardBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
 
-    return Container(
-      width: double.infinity,
-      padding: padding,
-      decoration: BoxDecoration(
-        color: scheme.tertiary,
+    // Material, а не Container: InkWell внутри (плитка участника) рисует
+    // волну на ближайшем Material — под Container она была бы невидима,
+    // а здесь ещё и обрезается по скруглению.
+    return Material(
+      color: scheme.tertiary,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: scheme.onTertiary),
+        side: BorderSide(color: scheme.onTertiary),
       ),
-      child: child,
+      clipBehavior: Clip.antiAlias,
+      child: Container(
+        width: double.infinity,
+        padding: padding,
+        child: child,
+      ),
     );
   }
 }

@@ -476,6 +476,7 @@ class _Author extends StatelessWidget {
 
           return ContentSection(
             title: l10n.executorLabel,
+            padding: EdgeInsets.zero,
             child: UserTile(
               user: author,
               onTap: openable
