@@ -10,6 +10,7 @@ import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/bottom_sheet/add_anything_bottom_sheet.dart';
 import 'package:megaladon/presentation/widgets/chat/chat_open_listener.dart';
 import 'package:megaladon/presentation/widgets/drawer/drawer_app.dart';
+import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 import 'package:megaladon/presentation/widgets/notifications/push_open_listener.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -90,8 +91,12 @@ class _SplashScreenState extends State<SplashScreen> {
                         AnimatedBuilder(
                       animation: context.router.root,
                       builder: (context, _) {
+                        // На вложенных экранах панели нет, но системный
+                        // отступ снизу надо вернуть: при extendBody тело
+                        // получает ровно высоту этого виджета, и голый
+                        // SizedBox.shrink оставлял SafeArea экранов ни с чем.
                         if (!_onTabRoot(tabsRouter)) {
-                          return const SizedBox.shrink();
+                          return const EmptyBottomBar();
                         }
                         final bg = Theme.of(context).scaffoldBackgroundColor;
                         // Зона меню непрозрачная: контент растворяется в

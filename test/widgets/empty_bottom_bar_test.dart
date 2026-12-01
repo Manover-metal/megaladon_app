@@ -21,4 +21,26 @@ void main() {
     final screen = tester.getRect(find.byType(Scaffold));
     expect(screen.bottom - body.bottom, inset);
   });
+
+  // Вкладки живут в Scaffold с extendBody: тело получает нижний отступ,
+  // равный высоте нижней панели. Скрытая панель должна отдавать системный
+  // отступ, иначе SafeArea вложенных экранов (кнопки заказа) — пустышка.
+  testWidgets('при extendBody тело видит системный отступ', (tester) async {
+    const inset = 34.0;
+    double? seen;
+    await tester.pumpWidget(MediaQuery(
+      data: const MediaQueryData(padding: EdgeInsets.only(bottom: inset)),
+      child: MaterialApp(
+        home: Scaffold(
+          extendBody: true,
+          body: Builder(builder: (context) {
+            seen = MediaQuery.paddingOf(context).bottom;
+            return const SizedBox.expand();
+          }),
+          bottomNavigationBar: const EmptyBottomBar(),
+        ),
+      ),
+    ));
+    expect(seen, inset);
+  });
 }
