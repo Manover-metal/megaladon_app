@@ -315,7 +315,7 @@
   "add_order_category": "Добавить категорию заказа",
   "select": "Выбрать",
   "contact_name": "Имя контакта",
-  "posted_projects": "Размещено проектов: ",
+  "placed_projects": "Выставлено проектов: {count}",
   "customer2": "Заказчик: ",
   "no_description": "Нет описания",
   "customer": "Заказчик",

@@ -315,7 +315,7 @@
   "add_order_category": "Тапсырыс санатын қосу",
   "select": "таңдау",
   "contact_name": "Контакт атауы",
-  "posted_projects": "Жобалар орналастырылды: ",
+  "placed_projects": "Қойылған жобалар: {count}",
   "customer2": "Тапсырыс беруші: ",
   "no_description": "Сипаттамасы жоқ",
   "customer": "Тапсырыс беруші",

@@ -238,8 +238,7 @@ class _Header extends StatelessWidget {
 
     final caption = [
       if (user.city != null) user.city!.name,
-      if (user.countOrders != null)
-        l10n.userProfileCompletedOrders(user.countOrders!),
+      if (user.countOrders != null) l10n.placed_projects(user.countOrders!),
       if (user.createdAt != null)
         l10n.userProfileMemberSince(
             DateFormat('MM.yyyy').format(user.createdAt!)),

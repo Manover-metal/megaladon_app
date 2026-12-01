@@ -60,12 +60,9 @@ class ExecutorTile extends StatelessWidget {
                       // показываем только имя-заглушку.
                       if (!executor.isDeleted) ...[
                         if (executor.countOrders != null) ...[
-                          Text.rich(TextSpan(children: [
-                            TextSpan(
-                                text: AppLocalizations.of(context)!
-                                    .posted_projects),
-                            TextSpan(text: executor.countOrders.toString())
-                          ])),
+                          Text(AppLocalizations.of(context)!
+                              .userProfileCompletedOrders(
+                                  executor.countOrders!)),
                           const SizedBox(
                             height: 5,
                           ),

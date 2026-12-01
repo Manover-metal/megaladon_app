@@ -732,7 +732,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get contact_name => 'Контакт атауы';
 
   @override
-  String get posted_projects => 'Жобалар орналастырылды: ';
+  String placed_projects(int count) {
+    return 'Қойылған жобалар: $count';
+  }
 
   @override
   String get customer2 => 'Тапсырыс беруші: ';

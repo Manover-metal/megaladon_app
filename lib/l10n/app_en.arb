@@ -520,8 +520,14 @@
   "@select": {},
   "contact_name": "Contact name",
   "@contact_name": {},
-  "posted_projects": "Posted projects: ",
-  "@posted_projects": {},
+  "placed_projects": "Placed projects: {count}",
+  "@placed_projects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customer2": "Customer: ",
   "@customer2": {},
   "no_description": "No description",

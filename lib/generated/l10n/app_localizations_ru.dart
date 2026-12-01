@@ -732,7 +732,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get contact_name => 'Имя контакта';
 
   @override
-  String get posted_projects => 'Размещено проектов: ';
+  String placed_projects(int count) {
+    return 'Выставлено проектов: $count';
+  }
 
   @override
   String get customer2 => 'Заказчик: ';

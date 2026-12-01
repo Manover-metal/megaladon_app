@@ -731,7 +731,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contact_name => 'Contact name';
 
   @override
-  String get posted_projects => 'Posted projects: ';
+  String placed_projects(int count) {
+    return 'Placed projects: $count';
+  }
 
   @override
   String get customer2 => 'Customer: ';

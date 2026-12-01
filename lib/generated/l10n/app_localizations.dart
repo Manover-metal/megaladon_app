@@ -1468,11 +1468,11 @@ abstract class AppLocalizations {
   /// **'Contact name'**
   String get contact_name;
 
-  /// No description provided for @posted_projects.
+  /// No description provided for @placed_projects.
   ///
   /// In en, this message translates to:
-  /// **'Posted projects: '**
-  String get posted_projects;
+  /// **'Placed projects: {count}'**
+  String placed_projects(int count);
 
   /// No description provided for @customer2.
   ///

@@ -59,12 +59,8 @@ class UserTile extends StatelessWidget {
                       // У удалённого аккаунта счётчика заказов нет — иначе в строке
                       // оказалось бы «null».
                       if (user.countOrders != null)
-                        Text.rich(TextSpan(children: [
-                          TextSpan(
-                              text: AppLocalizations.of(context)!
-                                  .posted_projects),
-                          TextSpan(text: user.countOrders.toString())
-                        ]))
+                        Text(AppLocalizations.of(context)!
+                            .placed_projects(user.countOrders!))
                     ],
                   ),
                 )
