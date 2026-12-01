@@ -98,25 +98,29 @@ class Avatar extends StatelessWidget {
   /// Цвет строго `onSecondaryContainer`, а не `secondary`: в тёмной теме
   /// `secondary` и `secondaryContainer` заданы одним и тем же #C7C4C2, и
   /// инициалы сливались с фоном круга — текст в дереве был, а на экране нет.
+  ///
+  /// Центрируем сами: как errorWidget у CachedNetworkImage заглушка ложится
+  /// в левый верхний угол — у пользователя с битой ссылкой на фото буква
+  /// была в углу, а не по центру.
   Widget _placeholder(ColorScheme scheme) {
     final initials = _initials;
 
-    if (initials.isEmpty && fallbackIcon != null) {
-      return Icon(
-        fallbackIcon,
-        size: size * 0.5,
-        color: scheme.onSecondaryContainer,
-      );
-    }
+    final Widget child = initials.isEmpty && fallbackIcon != null
+        ? Icon(
+            fallbackIcon,
+            size: size * 0.5,
+            color: scheme.onSecondaryContainer,
+          )
+        : Text(
+            initials.isEmpty ? '?' : initials,
+            style: TextStyle(
+              fontSize: size * 0.36,
+              fontWeight: FontWeight.w700,
+              color: scheme.onSecondaryContainer,
+            ),
+          );
 
-    return Text(
-      initials.isEmpty ? '?' : initials,
-      style: TextStyle(
-        fontSize: size * 0.36,
-        fontWeight: FontWeight.w700,
-        color: scheme.onSecondaryContainer,
-      ),
-    );
+    return SizedBox(width: size, height: size, child: Center(child: child));
   }
 }
 
