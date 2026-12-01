@@ -37,7 +37,8 @@ void main() {
     expect(result.selection, const TextSelection.collapsed(offset: 9));
   });
 
-  test('PriceInputFormatter сохраняет позицию курсора при вводе в середине', () {
+  test('PriceInputFormatter сохраняет позицию курсора при вводе в середине',
+      () {
     const formatter = PriceInputFormatter();
     // Было '1 000', пользователь вставил '5' после первой цифры: '15 000',
     // курсор стоит после '5' (offset 2).

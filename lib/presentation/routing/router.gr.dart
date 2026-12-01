@@ -348,6 +348,12 @@ class _$AppRouter extends RootStackRouter {
         child: const ChangeStoreScreen(),
       );
     },
+    ChangeProfileRoute.name: (routeData) {
+      return MaterialPageX<dynamic>(
+        routeData: routeData,
+        child: const ChangeProfileScreen(),
+      );
+    },
     ListChatsRoute.name: (routeData) {
       return MaterialPageX<dynamic>(
         routeData: routeData,
@@ -544,6 +550,12 @@ class _$AppRouter extends RootStackRouter {
                 RouteConfig(
                   ChangeStoreRoute.name,
                   path: 'change-store-screen',
+                  parent: ProfileRouter.name,
+                  guards: [authGuard],
+                ),
+                RouteConfig(
+                  ChangeProfileRoute.name,
+                  path: 'change-profile-screen',
                   parent: ProfileRouter.name,
                   guards: [authGuard],
                 ),
@@ -1583,6 +1595,18 @@ class ChangeStoreRoute extends PageRouteInfo<void> {
         );
 
   static const String name = 'ChangeStoreRoute';
+}
+
+/// generated route for
+/// [ChangeProfileScreen]
+class ChangeProfileRoute extends PageRouteInfo<void> {
+  const ChangeProfileRoute()
+      : super(
+          ChangeProfileRoute.name,
+          path: 'change-profile-screen',
+        );
+
+  static const String name = 'ChangeProfileRoute';
 }
 
 /// generated route for

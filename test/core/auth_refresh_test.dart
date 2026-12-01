@@ -17,8 +17,7 @@ class _Storage extends LocaleStorage {
   Future<String?> getString(String key) async => values[key];
 
   @override
-  Future<void> setString(String key, String value) async =>
-      values[key] = value;
+  Future<void> setString(String key, String value) async => values[key] = value;
 
   @override
   Future<bool?> getBool(String key) async => null;
@@ -29,8 +28,8 @@ class _Storage extends LocaleStorage {
   @override
   Future<void> remove(String key) async => values.remove(key);
 
-  void session(String token, [String? refresh]) => values['auth'] =
-      jsonEncode({'token': token, 'refresh_token': refresh});
+  void session(String token, [String? refresh]) =>
+      values['auth'] = jsonEncode({'token': token, 'refresh_token': refresh});
 
   Map<String, dynamic>? get saved => values['auth'] == null
       ? null
@@ -189,7 +188,8 @@ void main() {
         (i) => ApiService.I
             .get<dynamic>('/x/$i')
             .then<int?>((r) => r.statusCode)
-            .catchError((Object e) => (e as DioException).response?.statusCode)));
+            .catchError(
+                (Object e) => (e as DioException).response?.statusCode)));
     await pumpEventQueue();
 
     expect(results, everyElement(401));

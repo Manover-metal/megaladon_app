@@ -2,8 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:megaladon/data/models/chat/chat_model.dart';
 import 'package:megaladon/data/models/chat/message_model.dart';
 
-MessageModel _msg(int id) =>
-    MessageModel(id: id, createdAt: DateTime(2026, 1, 1).add(Duration(minutes: id)), text: 'm$id');
+MessageModel _msg(int id) => MessageModel(
+    id: id,
+    createdAt: DateTime(2026, 1, 1).add(Duration(minutes: id)),
+    text: 'm$id');
 
 ChatModel _chat(List<MessageModel> messages) =>
     ChatModel(id: 1, messages: messages);

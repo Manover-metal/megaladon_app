@@ -28,15 +28,16 @@ class _Storage extends LocaleStorage {
 class _Server implements HttpClientAdapter {
   bool? enabled; // null — сети нет
   @override
-  Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? s,
-      Future<void>? c) async {
+  Future<ResponseBody> fetch(
+      RequestOptions o, Stream<Uint8List>? s, Future<void>? c) async {
     if (enabled == null) {
       throw DioException.connectionError(requestOptions: o, reason: 'offline');
     }
     return ResponseBody.fromString(
-        jsonEncode({'subscriptions_enabled': enabled}), 200, headers: {
-      Headers.contentTypeHeader: [Headers.jsonContentType]
-    });
+        jsonEncode({'subscriptions_enabled': enabled}), 200,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType]
+        });
   }
 
   @override
@@ -86,7 +87,8 @@ void main() {
     final expired = ExecutorModel(
         id: 1,
         name: 'МеталлПро',
-        subscriptionExpiredAt: DateTime.now().subtract(const Duration(days: 1)));
+        subscriptionExpiredAt:
+            DateTime.now().subtract(const Duration(days: 1)));
 
     AppConfig.subscriptionsEnabled.value = false;
     expect(executor.hasActiveSubscription, isTrue);
@@ -99,8 +101,8 @@ void main() {
 
   testWidgets('SubscriptionsVisible прячет и показывает без перезапуска',
       (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-        home: SubscriptionsVisible(child: Text('Подписки'))));
+    await tester.pumpWidget(
+        const MaterialApp(home: SubscriptionsVisible(child: Text('Подписки'))));
     expect(find.text('Подписки'), findsNothing);
 
     AppConfig.subscriptionsEnabled.value = true;

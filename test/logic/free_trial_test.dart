@@ -81,7 +81,7 @@ void main() {
   group('Android: выбор предложения', () {
     test('предложение с бесплатной фазой важнее базового плана', () {
       final picked = PaymentOptionsCubit.pickProducts(
-          _android(trialOffered: true))['executor_1m']!
+              _android(trialOffered: true))['executor_1m']!
           as GooglePlayProductDetails;
 
       expect(picked.offerToken, 'token-trial');
@@ -92,7 +92,7 @@ void main() {
 
     test('пробного нет (уже пользовался) — базовый план', () {
       final picked = PaymentOptionsCubit.pickProducts(
-          _android(trialOffered: false))['executor_1m']!
+              _android(trialOffered: false))['executor_1m']!
           as GooglePlayProductDetails;
       expect(picked.offerToken, 'token-base');
       expect(recurringPrice(picked), '5 000 ₸');
@@ -105,31 +105,34 @@ void main() {
       final cubit = PaymentOptionsCubit(
         repository: _Repo(),
         platform: TargetPlatform.android,
-        queryProducts: (_) async =>
-            PaymentOptionsCubit.pickProducts(_android(trialOffered: trialOffered)),
+        queryProducts: (_) async => PaymentOptionsCubit.pickProducts(
+            _android(trialOffered: trialOffered)),
       );
       await cubit.load([_plan(trial: trialMonths)]);
       return cubit.state;
     }
 
-    test('Google предложил бесплатную фазу и тариф с пробным — 3 мес.', () async {
+    test('Google предложил бесплатную фазу и тариф с пробным — 3 мес.',
+        () async {
       final state = await load(trialOffered: true, trialMonths: 3);
       expect(state.trialMonthsFor(_plan(trial: 3), TargetPlatform.android), 3);
     });
 
     test('Google не предложил — пробного не показываем', () async {
       final state = await load(trialOffered: false, trialMonths: 3);
-      expect(
-          state.trialMonthsFor(_plan(trial: 3), TargetPlatform.android), isNull);
+      expect(state.trialMonthsFor(_plan(trial: 3), TargetPlatform.android),
+          isNull);
     });
 
-    test('в админке пробный не заведён — не показываем, даже если есть в Google',
+    test(
+        'в админке пробный не заведён — не показываем, даже если есть в Google',
         () async {
       final state = await load(trialOffered: true);
       expect(state.trialMonthsFor(_plan(), TargetPlatform.android), isNull);
     });
 
-    test('iOS: право спрашиваем у Apple только для тарифов с пробным', () async {
+    test('iOS: право спрашиваем у Apple только для тарифов с пробным',
+        () async {
       final asked = <String>[];
       final cubit = PaymentOptionsCubit(
         repository: _Repo(),
@@ -160,7 +163,8 @@ void main() {
       ]);
 
       expect(asked, ['executor_1m']);
-      expect(cubit.state.trialMonthsFor(_plan(trial: 3), TargetPlatform.iOS), 3);
+      expect(
+          cubit.state.trialMonthsFor(_plan(trial: 3), TargetPlatform.iOS), 3);
     });
   });
 

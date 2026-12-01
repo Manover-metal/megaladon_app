@@ -51,13 +51,12 @@ void main() {
 
   test('422 от бэка — ошибка с его текстом', () async {
     final cubit = SubscribeCubit(
-        repository: _FakeRepository(status: 422),
-        platform: TargetPlatform.iOS);
+        repository: _FakeRepository(status: 422), platform: TargetPlatform.iOS);
 
     await cubit.requestManager(_plan);
 
     final state = cubit.state as SubscribeError;
-    expect(state.error.messages.first,
-        'Оплата через менеджера сейчас недоступна');
+    expect(
+        state.error.messages.first, 'Оплата через менеджера сейчас недоступна');
   });
 }

@@ -256,6 +256,12 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get edit;
 
+  /// No description provided for @edit_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get edit_profile;
+
   /// No description provided for @delete.
   ///
   /// In en, this message translates to:
@@ -2044,12 +2050,6 @@ abstract class AppLocalizations {
   /// **'Unknown companion'**
   String get chat_unknown_companion;
 
-  /// No description provided for @file_open_error.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not open the file'**
-  String get file_open_error;
-
   /// No description provided for @chatDelete.
   ///
   /// In en, this message translates to:
@@ -2073,6 +2073,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chat deleted'**
   String get chatDeleted;
+
+  /// No description provided for @file_open_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file'**
+  String get file_open_error;
 
   /// No description provided for @file.
   ///
@@ -3160,12 +3166,6 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get filter_reset;
 
-  /// No description provided for @sort_newest.
-  ///
-  /// In en, this message translates to:
-  /// **'Newest first'**
-  String get sort_newest;
-
   /// No description provided for @sort_direction.
   ///
   /// In en, this message translates to:
@@ -3183,6 +3183,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ascending'**
   String get sort_asc;
+
+  /// No description provided for @sort_newest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sort_newest;
 
   /// No description provided for @sort_oldest.
   ///
@@ -3315,31 +3321,31 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This user has restricted contact with you'**
   String get blockedMeHint;
-}
-  @override
-  Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
-  }
-
 
   /// No description provided for @priceTenge.
   ///
   /// In en, this message translates to:
   /// **'Price, ₸'**
   String get priceTenge;
-  @override
+}
 
 class _AppLocalizationsDelegate
     extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
-  bool isSupported(Locale locale) =>
-      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {

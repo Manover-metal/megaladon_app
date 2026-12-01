@@ -18,13 +18,11 @@ void main() {
 
     test('ignores order when comparing to the full set', () {
       expect(
-        StatusPickerController.seedFrom(
-            const [
-              OrderStatus.completed,
-              OrderStatus.active,
-              OrderStatus.hasExecutor,
-            ],
-            all),
+        StatusPickerController.seedFrom(const [
+          OrderStatus.completed,
+          OrderStatus.active,
+          OrderStatus.hasExecutor,
+        ], all),
         isNull,
       );
     });

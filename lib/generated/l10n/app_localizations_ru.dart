@@ -91,6 +91,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get edit => 'Изменить';
 
   @override
+  String get edit_profile => 'Изменить профиль';
+
+  @override
   String get delete => 'Удалить';
 
   @override
@@ -1057,9 +1060,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chat_unknown_companion => 'Неизвестный собеседник';
 
   @override
-  String get file_open_error => 'Не удалось открыть файл';
-
-  @override
   String get chatDelete => 'Удалить чат';
 
   @override
@@ -1071,6 +1071,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chatDeleted => 'Чат удалён';
+
+  @override
+  String get file_open_error => 'Не удалось открыть файл';
 
   @override
   String get file => 'Файл';
@@ -1698,9 +1701,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get filter_reset => 'Сбросить';
 
   @override
-  String get sort_newest => 'Сначала новые';
-
-  @override
   String get sort_direction => 'Порядок';
 
   @override
@@ -1708,6 +1708,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sort_asc => 'По возрастанию';
+
+  @override
+  String get sort_newest => 'Сначала новые';
 
   @override
   String get sort_oldest => 'Сначала старые';
@@ -1784,7 +1787,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get blockedMeHint => 'Пользователь ограничил связь с вами';
-}
 
   @override
   String get priceTenge => 'Цена, ₸';
+}

@@ -23,8 +23,7 @@ class _Storage extends LocaleStorage {
   Future<String?> getString(String key) async => values[key];
 
   @override
-  Future<void> setString(String key, String value) async =>
-      values[key] = value;
+  Future<void> setString(String key, String value) async => values[key] = value;
 
   @override
   Future<bool?> getBool(String key) async => null;
@@ -46,8 +45,8 @@ void main() {
   Future<void> pump(WidgetTester tester, {required bool loggedIn}) async {
     final storage = _Storage();
     if (loggedIn) {
-      storage.values['auth'] = jsonEncode(
-          AuthModel(token: '1|t', refreshToken: 'r').toJson());
+      storage.values['auth'] =
+          jsonEncode(AuthModel(token: '1|t', refreshToken: 'r').toJson());
     }
     final auth = AuthBloc(
       authRepository: AuthRepository(localeStorage: storage),
@@ -79,13 +78,16 @@ void main() {
   testWidgets('гостю блок уведомлений не показывается', (tester) async {
     await pump(tester, loggedIn: false);
     final l10n = await AppLocalizations.delegate.load(const Locale('ru'));
-    expect(find.text(l10n.settingsGroupNotifications.toUpperCase()), findsNothing);
-    expect(find.text(l10n.settingsGroupAppearance.toUpperCase()), findsOneWidget);
+    expect(
+        find.text(l10n.settingsGroupNotifications.toUpperCase()), findsNothing);
+    expect(
+        find.text(l10n.settingsGroupAppearance.toUpperCase()), findsOneWidget);
   });
 
   testWidgets('авторизованному блок уведомлений показывается', (tester) async {
     await pump(tester, loggedIn: true);
     final l10n = await AppLocalizations.delegate.load(const Locale('ru'));
-    expect(find.text(l10n.settingsGroupNotifications.toUpperCase()), findsOneWidget);
+    expect(find.text(l10n.settingsGroupNotifications.toUpperCase()),
+        findsOneWidget);
   });
 }

@@ -62,8 +62,8 @@ class ImageService {
   }
 
   /// Несколько документов; пустой список при отмене.
-  static Future<List<PlatformFile>> getDocuments() async => Future.wait(
-      (await openFiles(acceptedTypeGroups: const [_documentGroup]))
+  static Future<List<PlatformFile>> getDocuments() async =>
+      Future.wait((await openFiles(acceptedTypeGroups: const [_documentGroup]))
           .map(_toPlatformFile));
 
   /// PDF с содержимым; null при отмене.

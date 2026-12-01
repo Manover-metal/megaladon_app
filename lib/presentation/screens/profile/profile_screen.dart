@@ -377,6 +377,16 @@ class _AccountTab extends StatelessWidget {
           child: Column(
             children: [
               SettingsRow(
+                icon: Icons.edit_outlined,
+                title: l10n.edit_profile,
+                trailing: const SettingsChevron(),
+                onTap: () =>
+                    context.router.navigate(const InitialRouter(children: [
+                  ProfileRouter(children: [ChangeProfileRoute()])
+                ])),
+              ),
+              const SettingsRowDivider(),
+              SettingsRow(
                 icon: Icons.phone_iphone,
                 title: l10n.change_phone_number,
                 trailing: const SettingsChevron(),

@@ -40,6 +40,7 @@ import 'package:megaladon/presentation/screens/profile/blocked_users_screen.dart
 import 'package:megaladon/presentation/screens/profile/change_password_screen.dart';
 import 'package:megaladon/presentation/screens/profile/change_phone_end_screen.dart';
 import 'package:megaladon/presentation/screens/profile/change_phone_start_screen.dart';
+import 'package:megaladon/presentation/screens/profile/change_profile_screen.dart';
 import 'package:megaladon/presentation/screens/profile/my_reviews_screen.dart';
 import 'package:megaladon/presentation/screens/profile/profile_screen.dart';
 import 'package:megaladon/presentation/screens/profile/settings_screen.dart';
@@ -58,6 +59,7 @@ const List<AutoRoute> profile = [
   AutoRoute(page: SettingsScreen),
   AutoRoute(page: ChangeExecutorScreen, guards: [AuthGuard]),
   AutoRoute(page: ChangeStoreScreen, guards: [AuthGuard]),
+  AutoRoute(page: ChangeProfileScreen, guards: [AuthGuard]),
   AutoRoute(page: ListChatsScreen, guards: [AuthGuard]),
   AutoRoute(page: MyReviewsScreen, guards: [AuthGuard]),
   AutoRoute(page: StoreMyReviewsScreen, guards: [AuthGuard]),

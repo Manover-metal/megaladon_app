@@ -91,6 +91,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get edit => 'Өзгерту';
 
   @override
+  String get edit_profile => 'Профильді өзгерту';
+
+  @override
   String get delete => 'Жою';
 
   @override
@@ -1053,9 +1056,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get chat_unknown_companion => 'Белгісіз әңгімелесуші';
 
   @override
-  String get file_open_error => 'Файлды ашу мүмкін болмады';
-
-  @override
   String get chatDelete => 'Чатты жою';
 
   @override
@@ -1067,6 +1067,9 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get chatDeleted => 'Чат жойылды';
+
+  @override
+  String get file_open_error => 'Файлды ашу мүмкін болмады';
 
   @override
   String get file => 'Файл';
@@ -1695,9 +1698,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get filter_reset => 'Тазарту';
 
   @override
-  String get sort_newest => 'Алдымен жаңалары';
-
-  @override
   String get sort_direction => 'Реті';
 
   @override
@@ -1705,6 +1705,9 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get sort_asc => 'Өсу бойынша';
+
+  @override
+  String get sort_newest => 'Алдымен жаңалары';
 
   @override
   String get sort_oldest => 'Алдымен ескілері';
@@ -1781,7 +1784,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get blockedMeHint => 'Пайдаланушы сізбен байланысты шектеді';
-}
 
   @override
   String get priceTenge => 'Бағасы, ₸';
+}

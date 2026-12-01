@@ -19,6 +19,13 @@ class UserRepository {
       ApiService.I.get('/user/$id/public').then((value) =>
           UserModel.fromJson(value.data['user'] as Map<String, dynamic>));
 
+  Future<UserModel> changeProfile({required String name, int? cityId}) =>
+      ApiService.I.put<Map<String, dynamic>>('/user/profile', data: {
+        'name': name,
+        'city_id': cityId,
+      }).then((value) =>
+          UserModel.fromJson(value.data!['user'] as Map<String, dynamic>));
+
   Future changePhoto(FormData data) => ApiService.I
       .post('/user/update-photo', data: data)
       .then((value) => value.data);
