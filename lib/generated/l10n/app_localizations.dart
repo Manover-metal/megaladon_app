@@ -2068,6 +2068,18 @@ abstract class AppLocalizations {
   /// **'The conversation disappears only for you. If the other person writes again, the chat comes back with the new messages.'**
   String get chatDeleteBody;
 
+  /// No description provided for @orderCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the work?'**
+  String get orderCompleteTitle;
+
+  /// No description provided for @orderCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order becomes «Completed» and cannot be reopened. After that you can leave a review for the executor.'**
+  String get orderCompleteBody;
+
   /// No description provided for @chatDeleted.
   ///
   /// In en, this message translates to:

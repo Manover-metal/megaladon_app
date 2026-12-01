@@ -1068,6 +1068,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The conversation disappears only for you. If the other person writes again, the chat comes back with the new messages.';
 
   @override
+  String get orderCompleteTitle => 'Finish the work?';
+
+  @override
+  String get orderCompleteBody =>
+      'The order becomes «Completed» and cannot be reopened. After that you can leave a review for the executor.';
+
+  @override
   String get chatDeleted => 'Chat deleted';
 
   @override

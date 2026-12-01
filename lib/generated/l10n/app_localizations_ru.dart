@@ -1072,6 +1072,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Переписка исчезнет только у вас. Если собеседник напишет снова, чат появится с новыми сообщениями.';
 
   @override
+  String get orderCompleteTitle => 'Завершить работу?';
+
+  @override
+  String get orderCompleteBody =>
+      'Заказ перейдёт в статус «Выполнен», вернуть его в работу будет нельзя. После этого вы сможете оставить отзыв исполнителю.';
+
+  @override
   String get chatDeleted => 'Чат удалён';
 
   @override

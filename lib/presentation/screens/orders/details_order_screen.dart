@@ -17,6 +17,7 @@ import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/attachments_view.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
+import 'package:megaladon/presentation/widgets/dialogs/confirm_dialog.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/message/error_message.dart';
 import 'package:megaladon/presentation/widgets/navigate/header.dart';
@@ -60,12 +61,20 @@ class _DetailsOrderScreenState extends State<DetailsOrderScreen> {
     context.router.push(ListExecutorsRoute(orderId: widget.orderId));
   }
 
-  /// Future до конца перехода — кнопка держит крутилку. К отзыву ведём
-  /// только если заказ действительно завершён.
-  /// Отдаём кнопке Future запроса — она держит крутилку и не шлёт второй
-  /// запрос. К отзыву ведёт _listener по статусу completed.
-  Future<void> _complete() =>
-      context.read<OrderScreenDetailsCubit>().complete();
+  /// Завершение необратимо — сначала подтверждение. Дальше отдаём кнопке
+  /// Future запроса: она держит крутилку и не шлёт второй. К отзыву ведёт
+  /// _listener по статусу completed.
+  Future<void> _complete() async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await confirmDialog(
+      context,
+      title: l10n.orderCompleteTitle,
+      body: l10n.orderCompleteBody,
+      confirmLabel: l10n.to_finish_work,
+    );
+    if (!ok || !mounted) return;
+    await context.read<OrderScreenDetailsCubit>().complete();
+  }
 
   /// Отдаём кнопке Future запроса — «Чат» держит крутилку. Переписку
   /// открывает ChatOpenListener; заготовку ChatCubit подставит, только если

@@ -4,32 +4,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/data/models/error_model.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/chats/chat_cubit.dart';
+import 'package:megaladon/presentation/widgets/dialogs/confirm_dialog.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 
 /// «Удалить чат?» — объясняет, что переписка пропадёт только у себя.
-Future<bool> confirmDeleteChat(BuildContext context) async {
+Future<bool> confirmDeleteChat(BuildContext context) {
   final l10n = AppLocalizations.of(context)!;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      title: Text(l10n.chatDeleteTitle),
-      content: Text(l10n.chatDeleteBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(dialog).pop(false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(dialog).pop(true),
-          child: Text(
-            l10n.delete,
-            style: TextStyle(color: Theme.of(dialog).colorScheme.error),
-          ),
-        ),
-      ],
-    ),
+  return confirmDialog(
+    context,
+    title: l10n.chatDeleteTitle,
+    body: l10n.chatDeleteBody,
+    confirmLabel: l10n.delete,
+    destructive: true,
   );
-  return ok ?? false;
 }
 
 /// Подтверждение, запрос, снекбар. Возвращает true, если чат удалён.

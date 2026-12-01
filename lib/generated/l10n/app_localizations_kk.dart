@@ -1068,6 +1068,13 @@ class AppLocalizationsKk extends AppLocalizations {
       'Хат алмасу тек сізде жойылады. Әңгімелесуші қайта жазса, чат жаңа хабарламалармен қайта пайда болады.';
 
   @override
+  String get orderCompleteTitle => 'Жұмысты аяқтау керек пе?';
+
+  @override
+  String get orderCompleteBody =>
+      'Тапсырыс «Орындалды» мәртебесіне өтеді, оны қайта жұмысқа қайтару мүмкін болмайды. Содан кейін орындаушыға пікір қалдыра аласыз.';
+
+  @override
   String get chatDeleted => 'Чат жойылды';
 
   @override
