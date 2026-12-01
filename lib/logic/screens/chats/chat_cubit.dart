@@ -410,7 +410,7 @@ class ChatCubit extends Cubit<ChatState> with WidgetsBindingObserver {
         openRequest: ChatOpenRequest(
           id: ++_openRequestSeq,
           chat: chat,
-          draftMessage: chat.lastMessage == null ? greeting : null,
+          draftMessage: chat.hasMessages ? null : greeting,
         ),
       ));
     } catch (error) {

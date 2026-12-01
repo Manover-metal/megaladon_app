@@ -6,6 +6,7 @@ class ChatModel extends Equatable {
     required this.id,
     this.messages = const [],
     this.lastMessage,
+    this.hasMessages = false,
     this.companion,
     this.unreadCount = 0,
   });
@@ -16,6 +17,11 @@ class ChatModel extends Equatable {
   /// новые снизу) — так их и рисует экран переписки.
   final List<MessageModel> messages;
   final String? lastMessage;
+
+  /// В чате уже есть сообщения. Отдельно от [lastMessage]: у сообщения-файла
+  /// текста нет, и по нему чат выглядел бы пустым — так приветствие из
+  /// заказа подставлялось в уже идущую переписку.
+  final bool hasMessages;
 
   /// Второй участник чата (с кем идёт переписка) — для шапки экрана.
   final ChatCompanion? companion;
@@ -33,6 +39,7 @@ class ChatModel extends Equatable {
         lastMessage: data['lastMessage'] is List
             ? null
             : data['lastMessage']?['message'] as String?,
+        hasMessages: data['lastMessage'] is Map,
         companion: data['companion'] is Map<String, dynamic>
             ? ChatCompanion.fromJson(data['companion'] as Map<String, dynamic>)
             : null,
@@ -48,6 +55,7 @@ class ChatModel extends Equatable {
   ChatModel copyWith({
     List<MessageModel>? messages,
     String? lastMessage,
+    bool? hasMessages,
     ChatCompanion? companion,
     int? unreadCount,
   }) =>
@@ -55,6 +63,7 @@ class ChatModel extends Equatable {
         id: id,
         messages: messages ?? this.messages,
         lastMessage: lastMessage ?? this.lastMessage,
+        hasMessages: hasMessages ?? this.hasMessages,
         companion: companion ?? this.companion,
         unreadCount: unreadCount ?? this.unreadCount,
       );
@@ -76,7 +85,7 @@ class ChatModel extends Equatable {
 
   @override
   List<Object?> get props =>
-      [id, messages, lastMessage, companion, unreadCount];
+      [id, messages, lastMessage, hasMessages, companion, unreadCount];
 }
 
 /// Краткая инфа о собеседнике из ответа бэкенда (UserPresenter::short()).

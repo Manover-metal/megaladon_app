@@ -46,4 +46,16 @@ void main() {
     expect(merged.messages.length, 2);
     expect(identical(original, merged), isFalse);
   });
+
+  test('hasMessages — по наличию последнего сообщения, не по его тексту', () {
+    // Бэкенд отдаёт [] вместо null, когда сообщений нет.
+    expect(ChatModel.parse({'id': 1, 'lastMessage': []}).hasMessages, isFalse);
+    // Сообщение-файл: текста нет, но переписка уже идёт.
+    final file = ChatModel.parse({
+      'id': 1,
+      'lastMessage': {'id': 5, 'user_id': 2, 'message': null, 'file': '/f.pdf'}
+    });
+    expect(file.hasMessages, isTrue);
+    expect(file.lastMessage, isNull);
+  });
 }
