@@ -4,7 +4,7 @@ class CityModel {
   final String name;
 
   static CityModel fromJson(Map<String, dynamic> data) {
-    late final String name;
+    var name = '';
 
     if (data['title'] is String) {
       name = data['title'] as String;

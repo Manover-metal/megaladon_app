@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +14,7 @@ import 'package:megaladon/presentation/widgets/chat/chat_open_listener.dart';
 import 'package:megaladon/presentation/widgets/drawer/drawer_app.dart';
 import 'package:megaladon/presentation/widgets/empty_bottom_bar.dart';
 import 'package:megaladon/presentation/widgets/notifications/push_open_listener.dart';
+import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -57,9 +60,24 @@ class _SplashScreenState extends State<SplashScreen> {
       // (SplashScreen — это InitialRouter). Сбрасываем стек, чтобы не остаться
       // на защищённом экране в роли гостя.
       listenWhen: (prev, curr) => curr is AuthLogoutState,
-      listener: (context, state) => context.router.replaceAll([
-            const InitialRouter(children: [OrderRouter()])
-          ]),
+      listener: (context, state) {
+        // replaceAll не сбрасывает стеки вкладок, если InitialRouter уже
+        // открыт: гость оставался на защищённом экране (например, «Мои
+        // заказы»). Сначала откатываем каждую вкладку к её корню.
+        final tabs =
+            context.router.innerRouterOf<TabsRouter>(InitialRouter.name);
+        for (var i = 0; i < 4; i++) {
+          tabs?.stackRouterOfIndex(i)?.popUntilRoot();
+        }
+        unawaited(context.router.replaceAll([
+          const InitialRouter(children: [OrderRouter()])
+        ]));
+        if (state is AuthLogoutState && state.expired) {
+          CustomSnackBar.warning(
+                  Text(AppLocalizations.of(context)!.session_expired))
+              .view(context);
+        }
+      },
       // «Написать» / «Чат» со всех экранов открывают переписку отсюда —
       // один listener на приложение, см. ChatOpenListener.
       child: PushOpenListener(
@@ -315,15 +333,18 @@ class Tab extends StatelessWidget {
             children: [
               Icon(icon, color: color, size: 22),
               const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 10,
-                  height: 1.2,
-                  fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
+              // Ужимаем, а не режем: «Объявле…» / «Хабарландырулар» не влезали.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 10,
+                    height: 1.2,
+                    fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
+                  ),
                 ),
               ),
             ],

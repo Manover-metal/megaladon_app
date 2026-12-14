@@ -176,7 +176,15 @@ class _DetailsOrderScreenState extends State<DetailsOrderScreen> {
         context.router.navigate(UpdateOrderRoute(order: order));
       };
 
-  Null Function() _toDelete(OrderModel order) => () {
+  Future<void> Function() _toDelete(OrderModel order) => () async {
+        if (!await confirmDialog(context,
+            title: AppLocalizations.of(context)!.deleteListingTitle,
+            body: AppLocalizations.of(context)!.deleteListingBody,
+            confirmLabel: AppLocalizations.of(context)!.delete,
+            destructive: true)) {
+          return;
+        }
+        if (!mounted) return;
         context.read<OrderDeleteCubit>().delete(order.id);
       };
 
@@ -445,7 +453,14 @@ class _ActionBar extends StatelessWidget {
       if (stateUser.status == ProfileScreenStatus.notAuth &&
           order.user?.isDeleted != true &&
           order.status == OrderStatus.active) {
-        return [HintText(l10n.respond_requires_auth_and_executor)];
+        return [
+          HintText(l10n.respond_requires_auth_and_executor),
+          const SizedBox(height: 10),
+          ElevatedButtonApp(
+            onPressed: () => context.router.push(const LoginRoute()),
+            text: l10n.sign_in,
+          ),
+        ];
       }
       return const [];
     }

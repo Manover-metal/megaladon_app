@@ -17,7 +17,7 @@ class RegisterExecutorFormCubit extends Cubit<RegisterExecutorFormState> {
       required String bin,
       required List<CategoryModel> services}) {
     var nameForm = NameFormModel.dirty(name);
-    var binForm = BinFormModel.dirty(bin);
+    var binForm = BinFormModel.dirty(bin, false);
     var servicesForm = MultiServiceTypeFormModel.dirty(services);
 
     var status = Formz.validate([nameForm, binForm, servicesForm]);

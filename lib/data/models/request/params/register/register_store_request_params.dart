@@ -8,13 +8,13 @@ class RegisterStoreRequestParams {
       required this.bin,
       required this.fullAddress,
       required this.city,
-      required this.type,
+      this.type,
       required this.contacts});
   final String name;
   final String bin;
   final String fullAddress;
   final CityModel city;
-  final CompanyTypeModel type;
+  final CompanyTypeModel? type;
   final List<ContactModel> contacts;
 
   Map<String, Object> toData() {
@@ -23,7 +23,6 @@ class RegisterStoreRequestParams {
       'bin': bin,
       'full_address': fullAddress,
       'city_id': city.id,
-      'type_id': type.id,
       'contacts': contacts
           .map((e) => {
                 'type': e.type.name,

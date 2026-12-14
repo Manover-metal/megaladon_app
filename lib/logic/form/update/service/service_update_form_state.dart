@@ -64,5 +64,8 @@ class ServiceUpdateFormState extends Equatable {
           countTry: countTry ?? this.countTry,
           formState: formState ?? this.formState,
           media: media ?? this.media,
-          error: error ?? this.error);
+          error: formState == EnumFormState.fetch ||
+                  formState == EnumFormState.success
+              ? error // новая отправка или успех — старую ошибку не тащим
+              : error ?? this.error);
 }

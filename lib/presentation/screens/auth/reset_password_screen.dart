@@ -1,16 +1,20 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:megaladon/core/locale_storage/secure_locale_storage.dart';
+import 'package:megaladon/data/repositories/auth/auth_repository.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/logic/screens/auth/password_recovery/password_recovery_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
+import 'package:megaladon/presentation/widgets/auth/auth_scaffold.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/password_field.dart';
-import 'package:megaladon/presentation/widgets/form/field/text_field.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
-import 'package:megaladon/presentation/widgets/text/title.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({required this.phone, super.key});
@@ -21,13 +25,51 @@ class ResetPasswordScreen extends StatefulWidget {
 }
 
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
-  late TextEditingController _code;
+  static const _cooldownSeconds = 60;
+
+  late PinInputController _code;
   late TextEditingController _password;
   late TextEditingController _passwordConfirmation;
+  Timer? _timer;
+  int _secondsLeft = _cooldownSeconds;
+
+  void _startCooldown() {
+    _timer?.cancel();
+    setState(() => _secondsLeft = _cooldownSeconds);
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_secondsLeft <= 1) timer.cancel();
+      setState(() => _secondsLeft--);
+    });
+  }
+
+  String get _cooldownLabel =>
+      '${_secondsLeft ~/ 60}:${(_secondsLeft % 60).toString().padLeft(2, '0')}';
+
+  // Повтор идёт мимо общего PasswordRecoveryCubit: его success слушает экран
+  // ввода телефона под нами и снова открыл бы этот экран.
+  Future<void> _resend() async {
+    try {
+      await AuthRepository(localeStorage: SecureLocaleStorageImpl())
+          .forgotPassword(phone: widget.phone);
+      _startCooldown();
+      if (mounted) {
+        CustomSnackBar.success(
+          Text(AppLocalizations.of(context)!.code_sent_again),
+        ).view(context);
+      }
+    } catch (_) {
+      if (mounted) {
+        CustomSnackBar.error(
+          Text(AppLocalizations.of(context)!.unknown_error),
+        ).view(context);
+      }
+    }
+  }
 
   @override
   void initState() {
-    _code = TextEditingController();
+    _code = PinInputController();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startCooldown());
     _password = TextEditingController();
     _passwordConfirmation = TextEditingController();
     super.initState();
@@ -35,6 +77,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   void dispose() {
+    _timer?.cancel();
     _code.dispose();
     _password.dispose();
     _passwordConfirmation.dispose();
@@ -44,13 +87,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   void _submit() {
     final cubit = context.read<PasswordRecoveryCubit>();
     if (cubit.checkStep2(
-      code: _code.value.text,
+      code: _code.text,
       password: _password.value.text,
       passwordConfirmation: _passwordConfirmation.value.text,
     )) {
       cubit.resetPassword(
         phone: widget.phone,
-        code: _code.value.text,
+        code: _code.text,
         password: _password.value.text,
         passwordConfirmation: _passwordConfirmation.value.text,
       );
@@ -68,6 +111,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       context.router
           .popUntil((route) => route.settings.name == LoginRoute.name);
     } else if (state.status == PasswordRecoveryStatus.error2) {
+      _code.clear();
       CustomSnackBar.error(
         Text(state.error?.messages.isNotEmpty == true
             ? state.error!.messages.first
@@ -77,59 +121,70 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: Container(
-              padding: const EdgeInsets.all(20),
-              child: BlocConsumer<PasswordRecoveryCubit, PasswordRecoveryState>(
-                listener: _listener,
-                builder: (context, state) => Column(
-                  children: [
-                    TitleApp(AppLocalizations.of(context)!.password_recovery),
-                    const SizedBox(height: 20),
-                    TextFieldApp(
-                      controller: _code,
-                      label: AppLocalizations.of(context)!
-                          .enter_6digit_code_from_SMS,
-                      errorText: state.code.displayError
-                          ?.localize(AppLocalizations.of(context)!),
-                    ),
-                    PasswordFieldApp(
-                      icon: const Icon(Icons.lock),
-                      label: AppLocalizations.of(context)!.choose_password,
-                      controller: _password,
-                      errorText: state.password.displayError
-                          ?.localize(AppLocalizations.of(context)!),
-                    ),
-                    PasswordFieldApp(
-                      icon: const Icon(Icons.lock),
-                      label: AppLocalizations.of(context)!.confirm_the_password,
-                      controller: _passwordConfirmation,
-                      errorText: state.passwordConfirmation.displayError
-                          ?.localize(AppLocalizations.of(context)!),
-                    ),
-                    const SizedBox(height: 25),
-                    if (state.status == PasswordRecoveryStatus.loading2)
-                      ElevatedButtonApp(
-                        onPressed: () {},
-                        child: Loader(
-                            color: Theme.of(context).colorScheme.surface),
-                      )
-                    else
-                      ElevatedButtonApp(
-                        text: AppLocalizations.of(context)!.reset_password,
-                        onPressed: _submit,
-                      ),
-                    OutlinedButtonApp(
-                      text: AppLocalizations.of(context)!.cancel,
-                      onPressed: () => context.router.pop(),
-                    ),
-                  ],
-                ),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    return BlocConsumer<PasswordRecoveryCubit, PasswordRecoveryState>(
+      listener: _listener,
+      builder: (context, state) => AuthScaffold(
+        title: l10n.password_recovery,
+        children: [
+          AuthHeading(
+              title: l10n.reset_password,
+              subtitle: l10n.recoveryCodeSubtitle(widget.phone)),
+          const SizedBox(height: 20),
+          MaterialPinField(
+            pinController: _code,
+            length: 6,
+            theme: MaterialPinTheme(
+              borderRadius: BorderRadius.circular(10),
+              borderWidth: 1,
+              fillColor: scheme.tertiary,
+              borderColor: scheme.onTertiary,
+              filledBorderColor: scheme.primary,
+              focusedBorderColor: scheme.primary,
+            ),
+            onChanged: (value) {},
+          ),
+          if (state.code.displayError != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                state.code.displayError!.localize(l10n),
+                style: TextStyle(color: scheme.error, fontSize: 12),
               ),
             ),
+          const SizedBox(height: 16),
+          AuthFieldGroup(children: [
+            PasswordFieldApp(
+              label: l10n.choose_password,
+              controller: _password,
+              errorText: state.password.displayError?.localize(l10n),
+            ),
+            PasswordFieldApp(
+              label: l10n.confirm_the_password,
+              controller: _passwordConfirmation,
+              errorText:
+                  state.passwordConfirmation.displayError?.localize(l10n),
+            ),
+          ]),
+          const SizedBox(height: 20),
+          if (state.status == PasswordRecoveryStatus.loading2)
+            ElevatedButtonApp(
+              onPressed: () {},
+              child: Loader(color: Theme.of(context).colorScheme.surface),
+            )
+          else
+            ElevatedButtonApp(text: l10n.reset_password, onPressed: _submit),
+          const SizedBox(height: 8),
+          OutlinedButtonApp(
+            text: _secondsLeft > 0
+                ? l10n.resend_code_in(_cooldownLabel)
+                : l10n.send_code_again,
+            onPressed: _secondsLeft > 0 ? null : _resend,
           ),
-        ),
-      );
+        ],
+      ),
+    );
+  }
 }

@@ -20,23 +20,23 @@ class RegisterStoreFormCubit extends Cubit<RegisterStoreFormState> {
     required String fullAddress,
     required String bin,
     required CityModel? city,
-    required CompanyTypeModel? type,
+    // Тип магазина бэкенд не хранит (колонку type_id удалили в 2023) —
+    // поле убрано из формы, параметр оставлен для совместимости.
+    CompanyTypeModel? type,
     required List<ContactModel> contacts,
   }) {
     var nameForm = NameFormModel.dirty(name);
     var binForm = BinFormModel.dirty(bin);
     var cityForm = CityFormModel.dirty(city?.id);
-    var typeForm = CompanyTypeFormModel.dirty(type?.id);
     var contactsForm = MultiContactFormModel.dirty(contacts);
 
     var status =
-        Formz.validate([nameForm, binForm, cityForm, typeForm, contactsForm]);
+        Formz.validate([nameForm, binForm, cityForm, contactsForm]);
 
     var stateNew = state.copyWith(
         name: nameForm,
         bin: binForm,
         city: cityForm,
-        type: typeForm,
         contacts: contactsForm,
         status: status,
         countTry: state.countTry + 1);

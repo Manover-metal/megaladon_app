@@ -66,5 +66,8 @@ class AdCreateFormState extends Equatable {
           formState: formState ?? this.formState,
           phone: phone ?? this.phone,
           media: media ?? this.media,
-          error: error ?? this.error);
+          error: formState == EnumFormState.fetch ||
+                  formState == EnumFormState.success
+              ? error // новая отправка или успех — старую ошибку не тащим
+              : error ?? this.error);
 }

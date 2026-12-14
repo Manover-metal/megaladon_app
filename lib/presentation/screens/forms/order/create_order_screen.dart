@@ -11,6 +11,7 @@ import 'package:megaladon/logic/form/create/order/order_create_form_cubit.dart';
 import 'package:megaladon/logic/screens/orders/my/order_screen_my_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
+import 'package:megaladon/presentation/widgets/dialogs/unsaved_changes_scope.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
 import 'package:megaladon/presentation/widgets/form/field/number_field.dart';
@@ -124,8 +125,18 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
     super.dispose();
   }
 
+  bool _isDirty() =>
+      _titleController.text.isNotEmpty ||
+      _descriptionController.text.isNotEmpty ||
+      _priceMaxController.text.isNotEmpty ||
+      _executionDaysController.text.isNotEmpty ||
+      _orderCategoryController.value != null ||
+      _fileController.value.isNotEmpty;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => UnsavedChangesScope(
+      isDirty: _isDirty,
+      child: Scaffold(
         appBar: HeaderAppBar(
             isBack: true, title: AppLocalizations.of(context)!.create_an_order),
         body: SingleChildScrollView(
@@ -218,5 +229,5 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
             ),
           ),
         ),
-      );
+      ));
 }

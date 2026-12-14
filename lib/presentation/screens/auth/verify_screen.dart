@@ -116,6 +116,8 @@ class _VerifyScreenState extends State<VerifyScreen> {
             const InitialRouter(children: [ProfileRouter()])
           ]);
         } else if (state is AuthErrorState && isListener) {
+          // Неверный код: очищаем поле, чтобы не стирать цифры руками.
+          _pinController.clear();
           CustomSnackBar.error(
             Text(
               state.error.messages.isNotEmpty

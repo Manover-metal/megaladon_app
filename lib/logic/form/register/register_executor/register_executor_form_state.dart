@@ -4,7 +4,7 @@ class RegisterExecutorFormState extends Equatable {
   const RegisterExecutorFormState(
       {this.status = false,
       this.name = const NameFormModel.pure(),
-      this.bin = const BinFormModel.pure(),
+      this.bin = const BinFormModel.pure(false),
       this.services = const MultiServiceTypeFormModel.pure(),
       this.countTry = 0});
   final bool status;

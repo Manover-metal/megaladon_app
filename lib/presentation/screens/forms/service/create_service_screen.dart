@@ -13,6 +13,7 @@ import 'package:megaladon/logic/screens/service/main/service_screen_main_cubit.d
 import 'package:megaladon/logic/screens/service/my/service_screen_my_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
+import 'package:megaladon/presentation/widgets/dialogs/unsaved_changes_scope.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
 import 'package:megaladon/presentation/widgets/form/field/phone_field.dart';
@@ -122,8 +123,18 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
     super.dispose();
   }
 
+  bool _isDirty() =>
+      _titleController.text.isNotEmpty ||
+      _descriptionController.text.isNotEmpty ||
+      _priceController.text.isNotEmpty ||
+      _phoneController.text.isNotEmpty ||
+      _categoriesController.value.isNotEmpty ||
+      _imageController.value.isNotEmpty;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => UnsavedChangesScope(
+      isDirty: _isDirty,
+      child: Scaffold(
         appBar: HeaderAppBar(
             isBack: true,
             title: AppLocalizations.of(context)!.creating_an_service),
@@ -210,5 +221,5 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
             ),
           ),
         ),
-      );
+      ));
 }

@@ -14,7 +14,7 @@ class AuthModel {
   /// Ключи те же, что в ответе API, поэтому один разбор и для ответа, и для
   /// сохранённой копии.
   static AuthModel fromJson(Map<String, dynamic> json) => AuthModel(
-        token: json['token'] as String,
+        token: json['token'] as String?,
         refreshToken: json['refresh_token'] as String?,
       );
 

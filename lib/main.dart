@@ -304,7 +304,11 @@ class _AppStateState extends State<AppState> {
             builder: (context, child) {
               final data = MediaQuery.of(context);
               return MediaQuery(
-                data: data.copyWith(textScaler: const TextScaler.linear(1)),
+                // Системный размер шрифта учитываем (доступность), но не выше
+                // ×1.3: дальше плотные карточки и нижнее меню не помещаются.
+                data: data.copyWith(
+                    textScaler: data.textScaler
+                        .clamp(minScaleFactor: 1, maxScaleFactor: 1.3)),
                 child: child ?? const SizedBox.shrink(),
               );
             },

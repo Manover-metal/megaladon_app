@@ -15,14 +15,14 @@ class AppLocalizationsKk extends AppLocalizations {
   String get advertStatusRejected => 'Қабылданбады';
 
   @override
-  String get advertModerateTitle => 'Хабарландыру тексеруде';
+  String get advertModerateTitle => 'Жарияланым тексеруде';
 
   @override
   String get advertModerateHint =>
       'Модерациядан кейін ол алаңда пайда болады. Әдетте бұл 24 сағатқа дейін алады.';
 
   @override
-  String get advertRejectedTitle => 'Хабарландыру қабылданбады';
+  String get advertRejectedTitle => 'Жарияланым қабылданбады';
 
   @override
   String advertRejectedReason(String reason) {
@@ -115,7 +115,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get tabStores => 'Металл';
 
   @override
-  String get tabAds => 'Хабарлама';
+  String get tabAds => 'Хабарландырулар';
 
   @override
   String get tabProfile => 'Профиль';
@@ -142,7 +142,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get in_work => 'Жұмыс істеуде';
 
   @override
-  String get archive => 'Архив , (если в гуманитарии, то \"Мұрағат\") ';
+  String get archive => 'Мұрағат';
 
   @override
   String get field_of_activity => 'Қызмет саласы';
@@ -623,7 +623,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get add_price => 'Бағасын (прайсты) қосу';
 
   @override
-  String get settings => 'Параметрлер (орнатқыштар)';
+  String get settings => 'Баптаулар';
 
   @override
   String get language => 'Тіл';
@@ -855,6 +855,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get unknown_error => 'Белгісіз қате';
 
   @override
+  String get network_error =>
+      'Сервермен байланыс жоқ. Интернетті тексеріп, қайталаңыз';
+
+  @override
   String get the_number_of_orders => 'Тапсырыстар саны';
 
   @override
@@ -1014,6 +1018,9 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get form_error_phone_empty => 'Телефон нөмірі толтырылмаған';
+
+  @override
+  String get form_error_phone_invalid => 'Телефон нөмірі толық емес';
 
   @override
   String get form_error_pincode_empty => 'Код толтырылмаған';
@@ -1785,4 +1792,57 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get priceTenge => 'Бағасы, ₸';
+
+  @override
+  String app_version(String version) {
+    return 'Нұсқа $version';
+  }
+
+  @override
+  String get deleteListingTitle => 'Жарияланымды жою керек пе?';
+
+  @override
+  String get deleteListingBody =>
+      'Ол мұрағатқа ауысады, әрекетті болдырмау мүмкін емес.';
+
+  @override
+  String get server_error => 'Сервер қатесі. Кейінірек қайталаңыз';
+
+  @override
+  String get session_expired => 'Сессия аяқталды, қайта кіріңіз';
+
+  @override
+  String get unsavedTitle => 'Сақтамай шығу керек пе?';
+
+  @override
+  String get unsavedBody => 'Енгізілген деректер жойылады.';
+
+  @override
+  String get unsavedLeave => 'Шығу';
+
+  @override
+  String get listEmpty => 'Әзірге мұнда бос';
+
+  @override
+  String get myOrdersEmpty =>
+      'Сізде әлі тапсырыс жоқ. Біріншісін жасау үшін төмендегі «+» батырмасын басыңыз.';
+
+  @override
+  String get respondedEmpty =>
+      'Сіз әлі тапсырыстарға жауап бермедіңіз. Қолайлысын «Тапсырыстар» бөлімінен табыңыз.';
+
+  @override
+  String get tapToRetry => 'Жіберілмеді, қайталау үшін басыңыз';
+
+  @override
+  String get storeAdverts => 'Дүкен хабарландырулары';
+
+  @override
+  String get recoveryPhoneSubtitle =>
+      'Аккаунт тіркелген нөмірді енгізіңіз — коды бар SMS жібереміз.';
+
+  @override
+  String recoveryCodeSubtitle(String phone) {
+    return 'Код $phone нөміріне жіберілді. Оны енгізіп, жаңа құпиясөз ойлап табыңыз.';
+  }
 }

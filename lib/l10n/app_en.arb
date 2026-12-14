@@ -603,6 +603,7 @@
   "additional_data": "Additional data",
   "@additional_data": {},
   "unknown_error": "Unknown error",
+  "network_error": "No connection to the server. Check your internet and try again",
   "@unknown_error": {},
   "the_number_of_orders": "The number of orders",
   "@the_number_of_orders": {},
@@ -711,6 +712,7 @@
   "form_error_password_confirmation_not_match": "Passwords do not match",
   "@form_error_password_confirmation_not_match": {},
   "form_error_phone_empty": "Phone number is empty",
+  "form_error_phone_invalid": "Phone number is incomplete",
   "@form_error_phone_empty": {},
   "form_error_pincode_empty": "Code is empty",
   "@form_error_pincode_empty": {},
@@ -1220,5 +1222,28 @@
   "phoneSubscriptionHint": "The number opens with an executor subscription",
   "blockedByMeHint": "You have blocked this user",
   "blockedMeHint": "This user has restricted contact with you",
-  "priceTenge": "Price, ₸"
+  "priceTenge": "Price, ₸",
+  "app_version": "Version {version}",
+  "@app_version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteListingTitle": "Delete this listing?",
+  "deleteListingBody": "It will be moved to the archive. This cannot be undone.",
+  "server_error": "Server error. Please try again later",
+  "session_expired": "Session expired, please sign in again",
+  "unsavedTitle": "Leave without saving?",
+  "unsavedBody": "The data you entered will be lost.",
+  "unsavedLeave": "Leave",
+  "listEmpty": "Nothing here yet",
+  "myOrdersEmpty": "You have no orders yet. Tap “+” below to create your first one.",
+  "respondedEmpty": "You haven’t responded to any orders yet. Find one in the Orders tab.",
+  "tapToRetry": "Not sent, tap to retry",
+  "storeAdverts": "Store listings",
+  "recoveryPhoneSubtitle": "Enter the phone number your account is registered to — we will text you a code.",
+  "recoveryCodeSubtitle": "The code was sent to {phone}. Enter it and choose a new password.",
+  "@recoveryCodeSubtitle": {"placeholders": {"phone": {"type": "String"}}}
 }

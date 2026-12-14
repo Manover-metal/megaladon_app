@@ -21,14 +21,19 @@ enum BinValidationError implements LocalizableError {
 }
 
 class BinFormModel extends FormzInput<String, BinValidationError> {
-  const BinFormModel.pure() : super.pure('');
-  const BinFormModel.dirty([super.value = '']) : super.dirty();
+  const BinFormModel.pure([this.isRequired = true]) : super.pure('');
+  const BinFormModel.dirty([super.value = '', this.isRequired = true])
+      : super.dirty();
+
+  /// Магазину БИН обязателен, исполнителю — нет (бэк: bin nullable).
+  final bool isRequired;
 
   @override
   BinValidationError? validator(String value) {
     if (value.isEmpty) {
-      return BinValidationError.empty;
-    } else if (value.length < 12) {
+      return isRequired ? BinValidationError.empty : null;
+    } else if (value.replaceAll(RegExp(r"\D"), "").length < 12) {
+      // БИН/ИИН — только цифры.
       return BinValidationError.min;
     } else if (value.length >= 13) {
       return BinValidationError.max;

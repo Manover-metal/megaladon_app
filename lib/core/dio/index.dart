@@ -51,6 +51,8 @@ class ApiService {
 
   static AuthInterceptor get auth => _authInterceptor;
 
+  static Locale get locale => _languageInterceptor.locale;
+
   static void setLocale(Locale locale) =>
       _languageInterceptor.changeLocale(locale);
 

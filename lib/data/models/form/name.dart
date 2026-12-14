@@ -20,7 +20,7 @@ class NameFormModel extends FormzInput<String, NameValidationError> {
 
   @override
   NameValidationError? validator(String value) {
-    if (value.isEmpty) return NameValidationError.empty;
+    if (value.trim().isEmpty) return NameValidationError.empty;
     return null;
   }
 }

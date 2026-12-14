@@ -13,7 +13,7 @@ class FileModel {
       id: data['id'] as int,
       url: data['url'] as String,
       name: (data['url'] as String).split('/').last,
-      active: data['active'] as bool);
+      active: data['active'] as bool? ?? false);
 
   static List<FileModel> listFromJson(data) => (data as List)
       .map<FileModel>(

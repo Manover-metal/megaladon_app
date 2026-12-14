@@ -186,6 +186,7 @@ class _MyAdsScreenState extends State<MyAdsScreen>
                                 ErrorMessage(error: state.error!)
                               else if (state.stock)
                                 StockMessage(
+                                    empty: state.services.isEmpty,
                                     name:
                                         AppLocalizations.of(context)!.services)
                             ],
@@ -221,6 +222,7 @@ class _MyAdsScreenState extends State<MyAdsScreen>
                                 ErrorMessage(error: state.error!)
                               else if (state.stock)
                                 StockMessage(
+                                    empty: state.adverts.isEmpty,
                                     name: AppLocalizations.of(context)!.ads)
                             ],
                           ),

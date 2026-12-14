@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:megaladon/logic/auth/auth_bloc.dart';
+import 'package:megaladon/presentation/routing/router.dart';
 
 class AuthGuard extends AutoRouteGuard {
   AuthGuard(this.context);
@@ -12,7 +13,9 @@ class AuthGuard extends AutoRouteGuard {
     if (context.read<AuthBloc>().state is AuthLoginState) {
       resolver.next(true);
     } else {
-      router.pop();
+      // Гость: вместо молчаливого отказа ведём на вход.
+      resolver.next(false);
+      router.push(const LoginRoute());
     }
   }
 }

@@ -40,6 +40,11 @@ class AuthLoadingState extends AuthState {
 }
 
 class AuthLogoutState extends AuthState {
+  const AuthLogoutState({this.expired = false});
+
+  /// true — выход по 401 (сессия отозвана/истекла), а не по кнопке.
+  final bool expired;
+
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [expired];
 }

@@ -43,6 +43,9 @@ class CreateOfferFormState extends Equatable {
           countTry: countTry ?? this.countTry,
           date: date ?? this.date,
           formState: formState ?? this.formState,
-          error: error ?? this.error,
+          error: formState == EnumFormState.fetch ||
+                  formState == EnumFormState.success
+              ? error // новая отправка или успех — старую ошибку не тащим
+              : error ?? this.error,
           offerId: offerId ?? this.offerId);
 }

@@ -6,6 +6,7 @@ import 'package:megaladon/core/image/platform_file.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:megaladon/presentation/widgets/chat/linkified_text.dart';
 import 'package:megaladon/presentation/widgets/text/hint_text.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/logic/screens/safety/blocks_cubit.dart';
@@ -362,8 +363,16 @@ class _DetailsChatScreenState extends State<DetailsChatScreen> {
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final it = items[index];
-                    return message(
+                    final bubble = message(
                         context, it.model, it.isMe, it.isError, it.isUploading);
+                    // Неотправленный текст: тап — повторная отправка.
+                    if (!it.isError || it.model.text == null) return bubble;
+                    return GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => unawaited(
+                          _cubit.retryMessage(widget.chat.id, it.model)),
+                      child: bubble,
+                    );
                   },
                 ),
               );
@@ -416,6 +425,11 @@ class _DetailsChatScreenState extends State<DetailsChatScreen> {
                       const Icon(Icons.error_outline_rounded,
                           color: Colors.red, size: 14),
                       const SizedBox(width: 4),
+                      Text(
+                        AppLocalizations.of(context)!.tapToRetry,
+                        style: const TextStyle(fontSize: 11, color: Colors.red),
+                      ),
+                      const SizedBox(width: 6),
                     ],
                     Text(
                       time,
@@ -520,7 +534,7 @@ class _DetailsChatScreenState extends State<DetailsChatScreen> {
       );
     }
 
-    return Text(
+    return LinkifiedText(
       message.text ?? '',
       style: Theme.of(context).textTheme.bodyMedium,
     );

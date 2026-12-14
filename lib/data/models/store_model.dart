@@ -19,7 +19,11 @@ class StoreModel {
     this.city,
     this.type,
     this.subscriptionExpiredAt,
+    this.userId,
   });
+
+  /// Владелец магазина — его объявления показываем на странице продавца.
+  final int? userId;
 
   final int id;
   final String fullAddress;
@@ -84,6 +88,7 @@ class StoreModel {
         fullAddress: data['full_address'] as String,
         photo: data['photo_url'] as String?,
         name: data['name'] as String?,
+        userId: data['user_id'] as int?,
         prices: data['prices'] != null
             ? FileModel.listFromJson(data['prices'] as List<dynamic>)
             : [],

@@ -1,3 +1,4 @@
+import 'package:megaladon/presentation/widgets/dialogs/confirm_dialog.dart';
 import 'package:megaladon/data/models/dictionary/moderation_status.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -97,8 +98,17 @@ class _DetailsAdScreenState extends State<DetailsAdScreen> {
         context.router.navigate(UpdateAdRoute(advert: advert));
       };
 
-  Null Function() _toDelete(AdvertModel advert, BuildContext context) => () {
-        context.router.pop();
+  Future<void> Function() _toDelete(AdvertModel advert, BuildContext sheet) =>
+      () async {
+        sheet.router.pop(); // закрываем шторку её контекстом
+        if (!await confirmDialog(context,
+            title: AppLocalizations.of(context)!.deleteListingTitle,
+            body: AppLocalizations.of(context)!.deleteListingBody,
+            confirmLabel: AppLocalizations.of(context)!.delete,
+            destructive: true)) {
+          return;
+        }
+        if (!mounted) return;
         context.read<AdvertDeleteCubit>().delete(advert.id);
       };
 
@@ -106,7 +116,7 @@ class _DetailsAdScreenState extends State<DetailsAdScreen> {
     if (state is AdvertDeleteSuccess) {
       context.router.popUntil((route) => false);
       context.router.navigate(const InitialRouter(children: [
-        OrderRouter(children: [ListMyOrdersRoute()])
+        AdRouter(children: [MyAdsRoute()])
       ]));
     } else if (state is AdvertDeleteError) {
       context.router.pop();

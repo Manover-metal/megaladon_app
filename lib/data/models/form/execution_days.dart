@@ -21,7 +21,8 @@ class ExecutionDaysFormModel
 
   @override
   ExecutionDaysValidationError? validator(String value) {
-    if (value.isEmpty) {
+    if ((int.tryParse(value.trim()) ?? 0) < 1) {
+      // Бэкенд: execution_days min:1.
       return ExecutionDaysValidationError.empty;
     }
     return null;

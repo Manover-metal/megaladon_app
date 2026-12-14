@@ -198,6 +198,9 @@ class _ListMyOrdersScreenState extends State<ListMyOrdersScreen> {
                                   ErrorMessage(error: state.error!)
                                 else if (state.stock)
                                   StockMessage(
+                                      empty: state.orders.isEmpty,
+                                      emptyText: AppLocalizations.of(context)!
+                                          .myOrdersEmpty,
                                       name:
                                           AppLocalizations.of(context)!.orders)
                               ],
@@ -235,6 +238,10 @@ class _ListMyOrdersScreenState extends State<ListMyOrdersScreen> {
                                       ErrorMessage(error: state.errorResponded!)
                                     else if (state.stockResponded)
                                       StockMessage(
+                                          empty: state.ordersResponded.isEmpty,
+                                          emptyText:
+                                              AppLocalizations.of(context)!
+                                                  .respondedEmpty,
                                           name: AppLocalizations.of(context)!
                                               .orders)
                                   ],
@@ -273,7 +280,12 @@ class _BadgedTab extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Flexible(child: Text(text, overflow: TextOverflow.ellipsis)),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(text, maxLines: 1),
+              ),
+            ),
             if (count > 0) ...[
               const SizedBox(width: 6),
               UnreadBadge(count: count),

@@ -185,9 +185,11 @@ class _TradingAdsScreenState extends State<TradingAdsScreen>
                                 const Loader(padding: 10)
                               else if (state.status ==
                                   ServiceScreenMainStatus.error)
-                                ErrorMessage(error: state.error!)
+                                ErrorMessage(
+                                    error: state.error!, onRetry: _onRefresh)
                               else if (state.stock)
                                 StockMessage(
+                                    empty: state.services.isEmpty,
                                     name:
                                         AppLocalizations.of(context)!.services)
                             ],
@@ -221,9 +223,11 @@ class _TradingAdsScreenState extends State<TradingAdsScreen>
                                 const Loader(padding: 10)
                               else if (state.status ==
                                   AdverScreenMainStatus.error)
-                                ErrorMessage(error: state.error!)
+                                ErrorMessage(
+                                    error: state.error!, onRetry: _onRefresh)
                               else if (state.stock)
                                 StockMessage(
+                                    empty: state.adverts.isEmpty,
                                     name: AppLocalizations.of(context)!.ads)
                             ],
                           ),

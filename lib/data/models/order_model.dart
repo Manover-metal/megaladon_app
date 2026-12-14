@@ -121,9 +121,12 @@ class OrderModel extends Equatable {
   static String? _priceText(double? price) =>
       price != null && price > 0 ? Parser.toPrice(price) : null;
 
-  static OrderStatus _statusFrom(Object? code) => code != null
-      ? OrderStatus.values[Parser.toInt(code)]
-      : OrderStatus.nothing;
+  static OrderStatus _statusFrom(Object? code) {
+    final i = code != null ? Parser.toInt(code) : 0;
+    return i >= 0 && i < OrderStatus.values.length
+        ? OrderStatus.values[i]
+        : OrderStatus.nothing;
+  }
 
   static OrderModel fromJsonMini(Map<String, dynamic> data) => OrderModel(
         id: data['id'] as int,

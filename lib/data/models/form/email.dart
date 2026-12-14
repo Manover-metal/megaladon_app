@@ -26,7 +26,7 @@ class EmailFormModel extends FormzInput<String, EmailValidationError> {
     if (value.isEmpty) {
       return EmailValidationError.empty;
     } else if (RegExp(
-                r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                r"^[^\s@]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$")
             .hasMatch(value) ==
         false) {
       return EmailValidationError.notEmail;

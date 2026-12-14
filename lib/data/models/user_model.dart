@@ -41,7 +41,7 @@ class UserModel {
 
   static UserModel fromJson(Map<String, dynamic> data) => UserModel(
       id: data['id'] as int,
-      name: data['name'] as String,
+      name: data['name'] as String? ?? '',
       phone: data['phone'] as String?,
       photo: data['photo_url'] as String? ?? data['image_url'] as String?,
       countOrders: data['count_orders'] as int?,

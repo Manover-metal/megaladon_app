@@ -39,6 +39,7 @@ class _ChangePhoneEndScreenState extends State<ChangePhoneEndScreen> {
       ).view(context);
       context.router.navigate(const InitialRouter(children: [ProfileRouter()]));
     } else if (state.status == ChangePhoneStatus.error2) {
+      _pinController.clear();
       CustomSnackBar.error(
         Text(
           state.error?.messages.isNotEmpty == true

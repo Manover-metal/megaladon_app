@@ -60,7 +60,9 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                   builder: (context, state) => Column(
                     children: [
                       if (state.chats.isEmpty)
-                        StockMessage(name: AppLocalizations.of(context)!.chats),
+                        StockMessage(
+                            empty: state.chats.isEmpty,
+                            name: AppLocalizations.of(context)!.chats),
                       // Свайп влево — удалить чат «у себя».
                       for (final chat in state.chats)
                         Dismissible(

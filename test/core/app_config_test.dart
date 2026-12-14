@@ -50,7 +50,7 @@ void main() {
   final server = _Server();
 
   setUpAll(() {
-    dotenv.testLoad(mergeWith: {'BASE_URL': 'https://example.test/api'});
+    dotenv.loadFromString(isOptional: true, mergeWith: {'BASE_URL': 'https://example.test/api'});
     ApiService.initialize();
     ApiService.I.httpClientAdapter = server;
     getItApp.registerSingleton<LocaleStorage>(storage);

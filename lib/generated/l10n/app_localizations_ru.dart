@@ -15,14 +15,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get advertStatusRejected => 'Отклонено';
 
   @override
-  String get advertModerateTitle => 'Объявление на проверке';
+  String get advertModerateTitle => 'Публикация на проверке';
 
   @override
   String get advertModerateHint =>
       'Оно появится на площадке после модерации. Обычно это занимает до 24 часов.';
 
   @override
-  String get advertRejectedTitle => 'Объявление отклонено';
+  String get advertRejectedTitle => 'Публикация отклонена';
 
   @override
   String advertRejectedReason(String reason) {
@@ -142,7 +142,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get in_work => 'В работе';
 
   @override
-  String get archive => 'Архив ';
+  String get archive => 'Архив';
 
   @override
   String get field_of_activity => 'Сфера деятельности';
@@ -855,6 +855,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unknown_error => 'Неизвестная ошибка';
 
   @override
+  String get network_error =>
+      'Нет связи с сервером. Проверьте интернет и повторите';
+
+  @override
   String get the_number_of_orders => 'Количество заказов';
 
   @override
@@ -1018,6 +1022,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get form_error_phone_empty => 'Номер телефона не заполнен';
+
+  @override
+  String get form_error_phone_invalid => 'Номер телефона заполнен не полностью';
 
   @override
   String get form_error_pincode_empty => 'Код не заполнен';
@@ -1788,4 +1795,57 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get priceTenge => 'Цена, ₸';
+
+  @override
+  String app_version(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get deleteListingTitle => 'Удалить публикацию?';
+
+  @override
+  String get deleteListingBody =>
+      'Её увидят только вы в архиве, отменить действие нельзя.';
+
+  @override
+  String get server_error => 'Ошибка сервера. Попробуйте позже';
+
+  @override
+  String get session_expired => 'Сессия истекла, войдите снова';
+
+  @override
+  String get unsavedTitle => 'Выйти без сохранения?';
+
+  @override
+  String get unsavedBody => 'Введённые данные пропадут.';
+
+  @override
+  String get unsavedLeave => 'Выйти';
+
+  @override
+  String get listEmpty => 'Здесь пока пусто';
+
+  @override
+  String get myOrdersEmpty =>
+      'У вас пока нет заказов. Нажмите «+» внизу, чтобы создать первый.';
+
+  @override
+  String get respondedEmpty =>
+      'Вы ещё не откликались на заказы. Подходящие ищите во вкладке «Заказы».';
+
+  @override
+  String get tapToRetry => 'Не отправлено, нажмите для повтора';
+
+  @override
+  String get storeAdverts => 'Объявления магазина';
+
+  @override
+  String get recoveryPhoneSubtitle =>
+      'Укажите номер, на который зарегистрирован аккаунт — пришлём SMS с кодом.';
+
+  @override
+  String recoveryCodeSubtitle(String phone) {
+    return 'Код отправлен на $phone. Введите его и придумайте новый пароль.';
+  }
 }

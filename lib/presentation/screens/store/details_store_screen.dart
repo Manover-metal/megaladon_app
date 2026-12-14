@@ -8,6 +8,7 @@ import 'package:megaladon/logic/auth/auth_bloc.dart';
 import 'package:megaladon/logic/screens/store/details/store_screen_details_cubit.dart';
 import 'package:megaladon/logic/screens/store/rate/rate_store_cubit.dart';
 import 'package:megaladon/logic/screens/store/reviews/store_reviews_cubit.dart';
+import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/avatar/avatar.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
@@ -147,6 +148,16 @@ class _StoreBody extends StatelessWidget {
                 ? _Hint(l10n.no_price_list)
                 : FileDownloadList(files: store.prices),
           ),
+          if (store.userId != null) ...[
+            SizedBox(height: gap),
+            // Объявления магазина — на странице продавца (вкладка объявлений).
+            // UserProfileRoute лежит в корневом роутере.
+            OutlinedButtonApp(
+              text: l10n.storeAdverts,
+              onPressed: () => context.router.root
+                  .push(UserProfileRoute(userId: store.userId!)),
+            ),
+          ],
           SizedBox(height: gap),
           ContentSection(
             title: l10n.reviews,

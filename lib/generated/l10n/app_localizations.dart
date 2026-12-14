@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1702,6 +1699,12 @@ abstract class AppLocalizations {
   /// **'Unknown error'**
   String get unknown_error;
 
+  /// No description provided for @network_error.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the server. Check your internet and try again'**
+  String get network_error;
+
   /// No description provided for @the_number_of_orders.
   ///
   /// In en, this message translates to:
@@ -1965,6 +1968,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone number is empty'**
   String get form_error_phone_empty;
+
+  /// No description provided for @form_error_phone_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is incomplete'**
+  String get form_error_phone_invalid;
 
   /// No description provided for @form_error_pincode_empty.
   ///
@@ -3321,6 +3330,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price, ₸'**
   String get priceTenge;
+
+  /// No description provided for @app_version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String app_version(String version);
+
+  /// No description provided for @deleteListingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this listing?'**
+  String get deleteListingTitle;
+
+  /// No description provided for @deleteListingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be moved to the archive. This cannot be undone.'**
+  String get deleteListingBody;
+
+  /// No description provided for @server_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later'**
+  String get server_error;
+
+  /// No description provided for @session_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired, please sign in again'**
+  String get session_expired;
+
+  /// No description provided for @unsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get unsavedTitle;
+
+  /// No description provided for @unsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The data you entered will be lost.'**
+  String get unsavedBody;
+
+  /// No description provided for @unsavedLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get unsavedLeave;
+
+  /// No description provided for @listEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get listEmpty;
+
+  /// No description provided for @myOrdersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no orders yet. Tap “+” below to create your first one.'**
+  String get myOrdersEmpty;
+
+  /// No description provided for @respondedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t responded to any orders yet. Find one in the Orders tab.'**
+  String get respondedEmpty;
+
+  /// No description provided for @tapToRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent, tap to retry'**
+  String get tapToRetry;
+
+  /// No description provided for @storeAdverts.
+  ///
+  /// In en, this message translates to:
+  /// **'Store listings'**
+  String get storeAdverts;
+
+  /// No description provided for @recoveryPhoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the phone number your account is registered to — we will text you a code.'**
+  String get recoveryPhoneSubtitle;
+
+  /// No description provided for @recoveryCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The code was sent to {phone}. Enter it and choose a new password.'**
+  String recoveryCodeSubtitle(String phone);
 }
 
 class _AppLocalizationsDelegate

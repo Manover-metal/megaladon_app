@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:megaladon/core/icons/icons.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:megaladon/generated/l10n/app_localizations.dart';
 import 'package:megaladon/presentation/widgets/navigate/header.dart';
 import 'package:megaladon/presentation/widgets/section/content_section.dart';
@@ -51,19 +52,34 @@ class AboutScreen extends StatelessWidget {
       appBar: HeaderAppBar(isBack: true, title: l10n.about_the_application),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        child: CardBox(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final section in sections)
-                _SectionTile(
-                  section: section,
-                  // Последнему отступ снизу не нужен: его добавляет padding
-                  // самой карточки, иначе низ выглядит провисшим.
-                  isLast: section == sections.last,
-                ),
-            ],
-          ),
+        child: Column(
+          children: [
+            CardBox(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final section in sections)
+                    _SectionTile(
+                      section: section,
+                      // Последнему отступ снизу не нужен: его добавляет padding
+                      // самой карточки, иначе низ выглядит провисшим.
+                      isLast: section == sections.last,
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snap) => Text(
+                snap.hasData
+                    ? l10n.app_version(
+                        '${snap.data!.version} (${snap.data!.buildNumber})')
+                    : '',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -121,9 +121,11 @@ class _ListStoresScreenState extends State<ListStoresScreen> {
                               )
                             else if (state.status ==
                                 StoreScreenMainStatus.error)
-                              ErrorMessage(error: state.error!)
+                              ErrorMessage(
+                                  error: state.error!, onRetry: _onRefresh)
                             else if (state.stock)
                               StockMessage(
+                                  empty: state.stores.isEmpty,
                                   name: AppLocalizations.of(context)!.theshops)
                           ],
                         ),

@@ -133,9 +133,11 @@ class _ListOrdersScreenState extends State<ListOrdersScreen> {
                               const Loader(padding: 10)
                             else if (state.status ==
                                 OrderScreenMainStatus.error)
-                              ErrorMessage(error: state.error!)
+                              ErrorMessage(
+                                  error: state.error!, onRetry: _onRefresh)
                             else if (state.stock)
                               StockMessage(
+                                  empty: state.orders.isEmpty,
                                   name: AppLocalizations.of(context)!.orders)
                           ],
                         ),

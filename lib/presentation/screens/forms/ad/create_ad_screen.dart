@@ -13,6 +13,7 @@ import 'package:megaladon/logic/screens/advert/my/advert_screen_my_cubit.dart';
 import 'package:megaladon/logic/screens/orders/my/order_screen_my_cubit.dart';
 import 'package:megaladon/presentation/routing/router.dart';
 import 'package:megaladon/presentation/widgets/buttons/elevated_button.dart';
+import 'package:megaladon/presentation/widgets/dialogs/unsaved_changes_scope.dart';
 import 'package:megaladon/presentation/widgets/buttons/outlined_button.dart';
 import 'package:megaladon/presentation/widgets/form/field/description_field.dart';
 import 'package:megaladon/presentation/widgets/form/field/phone_field.dart';
@@ -122,8 +123,18 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
     super.dispose();
   }
 
+  bool _isDirty() =>
+      _titleController.text.isNotEmpty ||
+      _descriptionController.text.isNotEmpty ||
+      _priceController.text.isNotEmpty ||
+      _phoneController.text.isNotEmpty ||
+      _advertCategoryController.value != null ||
+      _imageController.value.isNotEmpty;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => UnsavedChangesScope(
+      isDirty: _isDirty,
+      child: Scaffold(
         appBar: HeaderAppBar(
             isBack: true, title: AppLocalizations.of(context)!.creating_an_ad),
         body: SingleChildScrollView(
@@ -208,5 +219,5 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
             ),
           ),
         ),
-      );
+      ));
 }

@@ -20,7 +20,7 @@ class TitleFormModel extends FormzInput<String, TitleValidationError> {
 
   @override
   TitleValidationError? validator(String value) {
-    if (value.isEmpty) return TitleValidationError.empty;
+    if (value.trim().isEmpty) return TitleValidationError.empty;
     return null;
   }
 }

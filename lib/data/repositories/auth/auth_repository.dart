@@ -14,6 +14,10 @@ class AuthRepository {
 
   static const _authKey = 'auth';
 
+  // Растёт при write/delete: отложенная перезапись из read() не должна
+  // вернуть токен, удалённый выходом.
+  static int _epoch = 0;
+
   Future<AuthModel> login(
           {required String phone, required String password}) async =>
       ApiService.I.post('/auth/login', data: {
@@ -129,8 +133,10 @@ class AuthRepository {
       _applyToken(auth);
       // Перезапись переводит запись, сохранённую до смены accessibility
       // (unlocked → first_unlock), на новый уровень доступа.
-      unawaited(Future(() => localeStorage.setString(_authKey, json))
-          .catchError((Object _) {}));
+      final epoch = _epoch;
+      unawaited(Future(() async {
+        if (epoch == _epoch) await localeStorage.setString(_authKey, json);
+      }).catchError((Object _) {}));
       return auth;
     } catch (e) {
       return null;
@@ -138,6 +144,7 @@ class AuthRepository {
   }
 
   Future<void> write(AuthModel auth) async {
+    _epoch++;
     _applyToken(auth);
     await localeStorage.setString(_authKey, jsonEncode(auth.toJson()));
   }
@@ -150,6 +157,7 @@ class AuthRepository {
   }
 
   Future<void> delete() async {
+    _epoch++;
     ApiService.auth.token = null;
     await localeStorage.remove(_authKey);
   }

@@ -15,7 +15,6 @@ import 'package:megaladon/presentation/widgets/form/field/number_field.dart';
 import 'package:megaladon/presentation/widgets/form/field/text_field.dart';
 import 'package:megaladon/presentation/widgets/form/multi_picker/contact_multi_picker.dart';
 import 'package:megaladon/presentation/widgets/form/picker/dictionary/city_picker.dart';
-import 'package:megaladon/presentation/widgets/form/picker/dictionary/type_picker.dart';
 import 'package:megaladon/presentation/widgets/loader.dart';
 import 'package:megaladon/presentation/widgets/snackbars/custom_snackbar.dart';
 import 'package:megaladon/presentation/widgets/text/user_agreement_text.dart';
@@ -31,7 +30,6 @@ class _RegisterStoreScreenState extends State<RegisterStoreScreen> {
   late TextEditingController _nameController;
   late TextEditingController _binController;
   late CityPickerController _cityPickerController;
-  late TypePickerController _typePickerController;
   late TextEditingController _fullAddressController;
   late ContactTypeMultiPickerController _contactController;
 
@@ -44,7 +42,6 @@ class _RegisterStoreScreenState extends State<RegisterStoreScreen> {
               bin: _binController.value.text,
               fullAddress: _fullAddressController.value.text,
               city: _cityPickerController.value!,
-              type: _typePickerController.value!,
               contacts:
                   _contactController.value.map((e) => e.getData()).toList()),
         ));
@@ -82,7 +79,6 @@ class _RegisterStoreScreenState extends State<RegisterStoreScreen> {
         fullAddress: _fullAddressController.value.text,
         bin: _binController.value.text,
         city: _cityPickerController.value,
-        type: _typePickerController.value,
         contacts: _contactController.value.map((e) => e.getData()).toList());
   }
 
@@ -92,7 +88,6 @@ class _RegisterStoreScreenState extends State<RegisterStoreScreen> {
     _fullAddressController = TextEditingController();
     _binController = TextEditingController();
     _cityPickerController = CityPickerController();
-    _typePickerController = TypePickerController();
     _contactController = ContactTypeMultiPickerController();
     super.initState();
   }
@@ -103,7 +98,6 @@ class _RegisterStoreScreenState extends State<RegisterStoreScreen> {
     _fullAddressController.dispose();
     _binController.dispose();
     _cityPickerController.dispose();
-    _typePickerController.dispose();
     _contactController.dispose();
     super.dispose();
   }
@@ -133,11 +127,6 @@ class _RegisterStoreScreenState extends State<RegisterStoreScreen> {
                       label: l10n.names,
                       controller: _nameController,
                       errorText: formState.name.displayError?.localize(l10n),
-                    ),
-                    TypePicker(
-                      label: l10n.type,
-                      controller: _typePickerController,
-                      errorText: formState.type.displayError?.localize(l10n),
                     ),
                     NumberFieldApp(
                       label: l10n.bIN,

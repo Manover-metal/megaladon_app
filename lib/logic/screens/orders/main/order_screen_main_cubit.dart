@@ -50,9 +50,12 @@ class OrderScreenMainCubit extends Cubit<OrderScreenMainState> {
       }
     }).catchError((error) {
       if (error is DioException) {
-        emit(state.copyWith(error: ErrorModel.parseDio(error)));
+        emit(state.copyWith(
+            status: OrderScreenMainStatus.error,
+            error: ErrorModel.parseDio(error)));
       } else {
-        emit(state.copyWith(error: ErrorModel.nothing));
+        emit(state.copyWith(
+            status: OrderScreenMainStatus.error, error: ErrorModel.nothing));
       }
     });
   }

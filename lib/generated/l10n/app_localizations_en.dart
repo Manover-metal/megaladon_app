@@ -854,6 +854,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unknown_error => 'Unknown error';
 
   @override
+  String get network_error =>
+      'No connection to the server. Check your internet and try again';
+
+  @override
   String get the_number_of_orders => 'The number of orders';
 
   @override
@@ -1014,6 +1018,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get form_error_phone_empty => 'Phone number is empty';
+
+  @override
+  String get form_error_phone_invalid => 'Phone number is incomplete';
 
   @override
   String get form_error_pincode_empty => 'Code is empty';
@@ -1785,4 +1792,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priceTenge => 'Price, ₸';
+
+  @override
+  String app_version(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get deleteListingTitle => 'Delete this listing?';
+
+  @override
+  String get deleteListingBody =>
+      'It will be moved to the archive. This cannot be undone.';
+
+  @override
+  String get server_error => 'Server error. Please try again later';
+
+  @override
+  String get session_expired => 'Session expired, please sign in again';
+
+  @override
+  String get unsavedTitle => 'Leave without saving?';
+
+  @override
+  String get unsavedBody => 'The data you entered will be lost.';
+
+  @override
+  String get unsavedLeave => 'Leave';
+
+  @override
+  String get listEmpty => 'Nothing here yet';
+
+  @override
+  String get myOrdersEmpty =>
+      'You have no orders yet. Tap “+” below to create your first one.';
+
+  @override
+  String get respondedEmpty =>
+      'You haven’t responded to any orders yet. Find one in the Orders tab.';
+
+  @override
+  String get tapToRetry => 'Not sent, tap to retry';
+
+  @override
+  String get storeAdverts => 'Store listings';
+
+  @override
+  String get recoveryPhoneSubtitle =>
+      'Enter the phone number your account is registered to — we will text you a code.';
+
+  @override
+  String recoveryCodeSubtitle(String phone) {
+    return 'The code was sent to $phone. Enter it and choose a new password.';
+  }
 }

@@ -12,7 +12,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
-    dotenv.testLoad(mergeWith: {'BASE_URL': 'https://example.test/api'});
+    dotenv.loadFromString(isOptional: true, mergeWith: {'BASE_URL': 'https://example.test/api'});
     ApiService.initialize();
   });
 

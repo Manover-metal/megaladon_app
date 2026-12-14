@@ -168,7 +168,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       // «холодного старта». На него реагируют ChatCubit (_dispose),
       // ProfileScreenCubit (notAuth) и навигация в SplashScreen (уход на
       // логин).
-      emit(AuthLogoutState());
+      emit(AuthLogoutState(expired: !event.notifyServer));
     } finally {
       _loggingOut = false;
     }
